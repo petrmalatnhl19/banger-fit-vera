@@ -201,3 +201,6 @@ nav button{min-width:0;min-height:56px;border-radius:15px;position:relative}nav 
 .profile-backup-section,.profile-delete{margin-top:12px;padding:12px;border:1px solid #58436c;border-radius:14px;background:#21172e}.profile-backups p{font-size:13px}.profile-backup-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.profile-backup-buttons button{font-size:13px;padding:8px 5px}
 .profile-backups .secure-card{padding:12px;border-radius:14px}.profile-backups .secure-card .field{font-size:13px}.profile-backups .secure-card input{max-width:100%;min-width:0}.profile-delete{border-color:#83556c}.profile-delete .danger{font-size:13px}.profile-backups #status:empty{display:none}.profile-backups #status{margin:12px 0 0}.profile-about h2{margin:0}.profile-about .row{margin-bottom:10px}.profile-about p{font-size:13px}
 @media(max-width:350px){.profile-view .card{padding:12px}.profile-avatar{width:50px;height:50px;font-size:24px}.profile-plan-link{gap:6px;padding:8px}.profile-plan-link svg{width:18px;height:18px}}
+
+/* 2.2.0 — final usability */
+#profile-status:empty{display:none}#profile-status{font-size:13px;margin:10px 0 0;color:var(--text)}.profile-backups>summary:focus-visible,.plan-editor>summary:focus-visible{outline-offset:3px;border-radius:10px}.profile-backups #status,.profile-backups #encrypted-status{overflow-wrap:anywhere}
