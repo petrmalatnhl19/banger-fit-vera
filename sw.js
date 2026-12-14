@@ -1,4 +1,4 @@
-const CACHE='banger-fit-vera-v24';
+const CACHE='banger-fit-vera-v25';
 const ASSETS=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 const EXERCISE_IMAGES=[
   'march', 'chair', 'wall', 'calf', 'shoulder', 'breath', 'walk', 'bridge',
