@@ -50,3 +50,6 @@ Osobní karta a nastavení zůstávají na hlavní obrazovce Profilu. Běžné i
 
 ## Spolehlivost 2.2.0
 Při neúspěšném zápisu profilu zůstává původní nastavení a aplikace zobrazí chybu. Běžný import ověřuje, že uživatel mezitím nepřešel jinam ani nezměnil data. Neplatný soubor ani zrušený import nenahradí záznamy. Aktualizovány prohlížečové testy rozbalitelného bloku záloh.
+
+## Trenér 3.0.0
+Na obrazovce Dnes nebo v Profilu otevři Můj trenér. Pět dobrovolných otázek lze zodpovědět nebo přeskočit. Odpovědi se uloží pouze po potvrzení, zůstávají místně a jsou součástí exportu. Lze je upravit či odstranit. Dotazník není posouzení kondice a nemění plán ani tréninkovou zátěž. Generování plánu a adaptace nejsou v této verzi součástí.
