@@ -148,6 +148,16 @@ const url=process.env.APP_URL||'http://127.0.0.1:8765/';
     await act('coachbegin');await act('coachanswer:regular');await act('coachcancel');assert.match(await text('.coach-summary'),/Teprve začínám/);
     await act('coachdelete');assert.equal(await page.evaluate(()=>Object.hasOwn(state.profile,'coach')),false);assert.equal(await page.evaluate(()=>JSON.stringify([state.profile.schedule,state.profile.duration,state.history,state.journal])),original);
   });
+  await check('discovery feedback is optional, editable and does not change plan',async()=>{
+    await nav('today');await act('page:coach');const before=await page.evaluate(()=>JSON.stringify([state.profile.schedule,state.profile.duration,state.history,state.journal]));
+    assert.equal(await page.locator('#discoveryform select').count(),4);assert.equal(await page.locator('.discovery-item img').count(),4);
+    await page.locator('#discoveryform [name=walk]').selectOption('comfortable');await page.locator('#discoveryform [name=chair]').selectOption('avoid');
+    await page.locator('#discoveryform button[type=submit]').click();assert.match(await text('#discovery-status'),/Zkušenosti uloženy/);
+    await page.reload();await act('page:coach');assert.equal(await page.locator('#discoveryform [name=chair]').inputValue(),'avoid');assert.equal(await page.locator('#discoveryform [name=breath]').inputValue(),'');
+    await page.setViewportSize({width:320,height:760});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
+    await act('discoverydelete');assert.equal(await page.evaluate(()=>Object.hasOwn(state.profile,'discovery')),false);assert.equal(await page.evaluate(()=>JSON.stringify([state.profile.schedule,state.profile.duration,state.history,state.journal])),before);
+    await page.setViewportSize({width:390,height:844});
+  });
   await check('no uncaught page errors',async()=>assert.deepEqual(errors,[]));
   console.log(count+'/'+count+' browser checks passed');
  }finally{await browser.close()}
