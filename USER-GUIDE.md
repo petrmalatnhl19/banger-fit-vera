@@ -59,3 +59,6 @@ V centru Můj trenér je dobrovolný přehled čtyř běžných druhů pohybu. Z
 
 ## Osobní plán 3.2.0
 Po uložení dotazníku trenér zobrazí návrh opakujícího se týdenního rozpisu. Využívá pouze stávající dny, preference prostředí a pohybu, zkušenosti a časovou volbu. Nezvyšuje délku ani počet dnů. Při nepohodlí nebo zaznamenané bolesti nabízí odpočinek. Návrh lze upravit nebo odmítnout; změna plánu a případné zkrácení preferované délky nastanou jen po výslovném potvrzení. Nejde o zdravotní posouzení.
+
+## Adaptivní trenér 3.3.0
+Dnešní doporučení využívá aktuální energii, záznam bolesti, dnešní náladu a pocit po spánku, dnešní zpětnou vazbu a uložené preference. Týdenní návrh navíc vynechává aktivity s nepohodlím zaznamenaným během posledních 14 kalendářních dnů. Chybějící údaje nejsou hodnoceny. Trenér neprovádí zdravotní posouzení, nezvyšuje zátěž a nemění plán bez potvrzení. Původní kalendář zůstává zachovaný i při doporučení odpočinku na Dnes.
