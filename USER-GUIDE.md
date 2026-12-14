@@ -38,3 +38,6 @@ Přepínačem nahoře zvol Aktivity nebo Knihovnu. V Aktivitách je kontrola ene
 
 ## Knihovna 1.8.1
 Výsledky se mění při psaní. Hvězdička vedle karty přidává nebo odebírá oblíbené, šipka rozbaluje popis. Kategorie mají vlastní jemné odstíny.
+
+## Týdenní plán 1.9.0
+Přehled sedmi dnů používá stejné ilustrace jako Trénink. Dnešní den je zvýrazněný a případné záznamy jsou zobrazené odděleně od plánu. Chceš-li změnit opakující se týdenní rozpis, rozbal Upravit týdenní plán a potvrď Uložit plán. Délka se mění v Profilu. Odpočinek zůstává plnohodnotnou volbou.
