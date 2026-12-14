@@ -1,6 +1,6 @@
 # BANGER FIT – VĚRA
 
-Verze 0.7.0: samostatná česká mobilní wellness aplikace. Bez serveru, externích knihoven a sledování. Profil, plán, historie, 13 pohybových aktivit, časovač, dobrovolné hlasové pokyny a export/import. Nejde o zdravotnickou aplikaci. Cviky nejsou individuálně odborně posouzené. Ikony cviků jsou symboly, nikoli instruktážní animace.
+Verze 0.8.0: samostatná česká mobilní wellness aplikace. Bez serveru, externích knihoven a sledování. Profil, plán, historie, 13 pohybových aktivit, časovač, dobrovolné hlasové pokyny a export/import. Nejde o zdravotnickou aplikaci. Cviky nejsou individuálně odborně posouzené. Ikony cviků jsou symboly, nikoli instruktážní animace.
 
 ## Spuštění
 `python -m http.server 8000` v adresáři projektu. Otevři http://localhost:8000. Pro PWA na telefonu je nutné HTTPS. Na GitHub Pages zvol Settings → Pages → Deploy from a branch → main → / (root). Po zveřejnění ověř instalaci na skutečném zařízení. Při aktualizaci změň název cache v sw.js. Data zůstávají v prohlížeči; používej export pro zálohu.
@@ -25,3 +25,6 @@ Dobrovolný lokální deník nálady, pocitu po spánku a poznámek, inspirace n
 
 ## 0.7.0
 Přehled tohoto týdne, měsíce a celé historie; souhrn skutečných záznamů nálady a pocitu po spánku, poznámky z deníku a stránkovaná historie aktivit. Bez skóre výkonu, žebříčků nebo povinných cílů. Chybějící záznamy se nehodnotí. Formát lokálních dat zůstává stejný.
+
+## 0.8.0
+Lokální zrcadlo posledního úspěšného zápisu (nikoli historie verzí), potvrzení obnovy po poškození primárních dat, blokace automatického přepisu nečitelných záznamů a detekce změny v jiné kartě před zápisem. Zrcadlo se maže při resetu a před novým zápisem. Kopie není nezávislá na úložišti prohlížeče; export mimo prohlížeč zůstává důležitý. PWA používá verzovaný cache-first shell, nový worker přebírá řízení po zavření starých klientů. Skutečné offline nasazení je nutné ověřit na zařízení.

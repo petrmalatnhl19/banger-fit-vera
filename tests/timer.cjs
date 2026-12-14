@@ -1,6 +1,6 @@
 const fs=require('node:fs');const vm=require('node:vm');const assert=require('node:assert/strict');
-let now=100000,active=new Set(),id=0;const stub={innerHTML:'',addEventListener(){}};
-const sandbox={document:{querySelector(){return stub},addEventListener(){}},window:{},navigator:{},location:{protocol:'file:'},localStorage:{getItem(){return null},setItem(){}},Date:class extends Date{static now(){return now}},setInterval(){active.add(++id);return id},clearInterval(i){active.delete(i)},confirm:()=>true};vm.createContext(sandbox);vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'..','app.js'),'utf8'),sandbox);
+let now=100000,active=new Set(),id=0;const store=new Map();let failMirror=false;const stub={innerHTML:'',addEventListener(){}};
+const sandbox={document:{querySelector(){return stub},addEventListener(){}},window:{},navigator:{},location:{protocol:'file:'},localStorage:{getItem(k){return store.get(k)??null},setItem(k,v){if(failMirror&&k.endsWith('-mirror'))throw Error('quota');store.set(k,v)},removeItem(k){store.delete(k)}},Date:class extends Date{static now(){return now}},setInterval(){active.add(++id);return id},clearInterval(i){active.delete(i)},confirm:()=>true};vm.createContext(sandbox);vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'..','app.js'),'utf8'),sandbox);
 const run=s=>vm.runInContext(s,sandbox);let count=0;function check(name,fn){fn();count++;console.log('PASS',name)}
 check('empty local profile',()=>assert.equal(run('state.profile.name'),''));
 check('start and prevent duplicate interval',()=>{run("start('strength');resume();resume()");assert.equal(active.size,1)});
@@ -45,4 +45,12 @@ check('empty reflection has no fabricated data',()=>assert.ok(run("reflectionRow
 check('reflection labels are escaped',()=>assert.ok(run("reflectionRows([{label:'<script>',count:1}]).includes('&lt;script&gt;')")));
 check('progress screen has period filters and journal access',()=>{assert.ok(run("progress().includes('period:month')"));assert.ok(run("progress().includes('page:habits')"))});
 check('existing data survives unchanged schema',()=>assert.ok(run("valid(JSON.parse(JSON.stringify(state)))")));
+check('legacy primary loads without mirror',()=>{store.clear();store.set(run('KEY'),run("JSON.stringify(defaults())"));assert.equal(run('loadState(localStorage).kind'),'primary')});
+check('corrupt primary recovers valid mirror',()=>{store.set(run('BACKUP_KEY'),run("JSON.stringify(defaults())"));store.set(run('KEY'),'{bad');assert.equal(run('loadState(localStorage).kind'),'recovered')});
+check('corrupt primary and mirror are protected',()=>{store.set(run('BACKUP_KEY'),'{bad');assert.equal(run('loadState(localStorage).kind'),'damaged');run("observedRaw=localStorage.getItem(KEY);storageKind='damaged';state=defaults()");assert.equal(run('save()'),false);assert.equal(store.get(run('KEY')),'{bad')});
+check('explicit replacement repairs corrupted data',()=>{assert.equal(run('save({replace:true})'),true);assert.ok(run('decodeState(localStorage.getItem(KEY))'));assert.equal(store.get(run('KEY')),store.get(run('BACKUP_KEY')))});
+check('stale tab cannot overwrite changed primary',()=>{const external=run("JSON.stringify({...defaults(),notes:'external'})");store.set(run('KEY'),external);assert.equal(run('save()'),false);assert.equal(store.get(run('KEY')),external);assert.equal(run('storageKind'),'conflict')});
+check('confirmed recovery saves mirror content',()=>{store.set(run('KEY'),'{broken');run("const recoveredTest=loadState(localStorage);state=recoveredTest.data;observedRaw=recoveredTest.primary;storageKind=recoveredTest.kind");assert.equal(run('save()'),false);assert.equal(run('restoreFromMirror()'),true);assert.equal(store.get(run('KEY')),store.get(run('BACKUP_KEY')))});
+check('mirror failure preserves primary and removes stale mirror',()=>{failMirror=true;run("state.notes='new'");assert.equal(run('save()'),true);assert.equal(run('mirrorOK'),false);assert.equal(store.has(run('BACKUP_KEY')),false);assert.equal(run("decodeState(localStorage.getItem(KEY)).notes"),'new');failMirror=false});
+check('reset removes both local copies',()=>{run('save()');assert.equal(run('resetLocal()'),true);assert.equal(store.has(run('KEY')),false);assert.equal(store.has(run('BACKUP_KEY')),false)});
 console.log(count+'/'+count+' checks passed');
