@@ -1,6 +1,6 @@
 # BANGER FIT – VĚRA
 
-Verze 1.0.0: samostatná česká mobilní wellness aplikace. Bez serveru, externích knihoven a sledování. Profil, plán, historie, 13 pohybových aktivit, časovač, dobrovolné hlasové pokyny a export/import. Nejde o zdravotnickou aplikaci. Cviky nejsou individuálně odborně posouzené. Ikony cviků jsou symboly, nikoli instruktážní animace.
+Verze 1.1.0: samostatná česká mobilní wellness aplikace. Bez serveru, externích knihoven a sledování. Profil, plán, historie, 13 pohybových aktivit, časovač, dobrovolné hlasové pokyny a export/import. Nejde o zdravotnickou aplikaci. Cviky nejsou individuálně odborně posouzené. Ikony cviků jsou symboly, nikoli instruktážní animace.
 
 ## Spuštění
 `python -m http.server 8000` v adresáři projektu. Otevři http://localhost:8000. Pro PWA na telefonu je nutné HTTPS. Na GitHub Pages zvol Settings → Pages → Deploy from a branch → main → / (root). Po zveřejnění ověř instalaci na skutečném zařízení. Při aktualizaci změň název cache v sw.js. Data zůstávají v prohlížeči; používej export pro zálohu.
@@ -38,3 +38,6 @@ Kandidát stabilního vydání. Přidán [uživatelský návod](USER-GUIDE.md) a
 
 ## 1.0.0
 První webové vydání po ověření RC1. [CI RC1](https://github.com/petrmalatnhl19/banger-fit-vera/actions/runs/49253250401): statické kontroly PASS, 60/60 Node regresních kontrol, 9/9 Chromium kontrol včetně offline načtení. [Nasazení RC1](https://github.com/petrmalatnhl19/banger-fit-vera/actions/runs/49253246587): success. Vydání mění označení verze, cache a dokumentaci, nikoli funkční logiku. Nový CI běh a nasazení se ověřují samostatně. Fyzický telefon, instalace a skutečný český hlas dosud nebyly ověřeny; cloudová synchronizace ani odborně ověřené animace nejsou zahrnuty. GitHub Pages z main není blokován výsledkem CI.
+
+## 1.1.0
+Vyhledávání v knihovně bez ohledu na diakritiku, kombinace hledání s kategoriemi, přehled prostředí a pomůcek u všech 13 existujících položek a rozbalitelné popisy před zahájením. Bez změny tréninkových časů nebo datového formátu. Odborně ověřené vizuální ukázky zatím nejsou zahrnuty.

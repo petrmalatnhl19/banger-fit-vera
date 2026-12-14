@@ -15,3 +15,6 @@
 
 /* 0.9.0 flexible plan */
 .schedule-field{display:grid;grid-template-columns: minmax(85px,1fr) minmax(0,1.65fr);align-items:center;gap:12px}.schedule-field select{margin:0;min-width:0}.schedule-field span{font-size:14px}.schedule-field:last-of-type{margin-bottom:20px}@media(max-width:350px){.schedule-field{grid-template-columns:1fr;gap:4px}}#voice-status{font-size:13px;margin:6px 0}
+
+/* 1.1.0 movement library */
+#libraryform{margin:16px 0}.exercise-info{padding:10px 0 6px}.exercise-info p{margin:10px 0;overflow-wrap:anywhere}.phase-list details summary{cursor:pointer;padding:9px 0;min-height:44px}.phase-list .exercise-info{padding:8px 0}.exercise-info .pill{white-space:normal}

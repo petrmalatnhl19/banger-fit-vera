@@ -62,4 +62,11 @@ check('failed schedule save preserves prior profile',()=>{failPrimary=true;asser
 check('schedule editor includes all seven days',()=>assert.equal(run("scheduleEditor().match(/name=\"day[0-6]\"/g).length"),7));
 check('voice unavailable fails safely',()=>{assert.equal(run("voiceAvailable()"),false);assert.equal(run("say('test')"),false)});
 check('voice repeat requires current phase',()=>{run("session=null");assert.equal(run("repeatInstruction()"),false);run("state.check.pain=false;start('walk')");assert.ok(run("currentInstruction().includes('Klidná chůze')"));});
+check('library equipment covers all existing items',()=>assert.ok(run("Object.keys(exercise).every(k=>typeof equipment[k]==='string')")));
+check('search ignores Czech diacritics',()=>assert.equal(run("libraryItems('all','chuze').map(([k])=>k).join(',')"),'walk'));
+check('category and search combine',()=>assert.equal(run("libraryItems('mat','chuze').length"),0));
+check('search finds equipment',()=>assert.ok(run("libraryItems('all','podlozka').some(([k])=>k==='bridge')")));
+check('unknown search returns empty',()=>assert.equal(run("libraryItems('all','zzzzzz').length"),0));
+check('library form renders and escapes search',()=>{run("libraryQuery='<script>'");assert.ok(run("libraryView().includes('&lt;script&gt;')"));assert.equal(run("libraryView().includes('<script>')"),false);run("libraryQuery=''")});
+check('preview includes expandable information',()=>assert.ok(run("activityPreview('walk').includes('Prostředí a pomůcky')")));
 console.log(count+'/'+count+' checks passed');
