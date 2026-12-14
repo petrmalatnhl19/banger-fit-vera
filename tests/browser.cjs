@@ -80,6 +80,24 @@ const url=process.env.APP_URL||'http://127.0.0.1:8765/';
       await page.setViewportSize({width:390,height:844});
     }
   });
+  await check('illustration sizes and independent star controls on mobile',async()=>{
+    for(const width of [320,390]){
+      await page.setViewportSize({width,height:844});await nav('train');await act('trainsection:library');await act('clearsearch');
+      const card=page.locator('[data-exercise="chair"]'),img=card.locator('summary img');
+      await img.scrollIntoViewIfNeeded();await img.evaluate(el=>el.decode());
+      const imageBox=await img.boundingBox(),starBox=await page.locator('[data-act="favorite:chair"]').boundingBox();
+      assert.ok(imageBox.width>=(width===390?96:72));assert.ok(imageBox.x+imageBox.width<starBox.x);
+      await card.locator('summary').click();const art=card.locator('.exercise-detail-art img');
+      await art.scrollIntoViewIfNeeded();await art.evaluate(el=>el.decode());
+      assert.ok(await art.evaluate(el=>el.clientWidth>=el.parentElement.clientWidth-2&&getComputedStyle(el).objectFit==='contain'));
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
+      await act('trainsection:routines');await act('preview:walk');await act('start:walk');
+      assert.ok(await page.locator('.session-art img').evaluate(el=>getComputedStyle(el).objectFit==='contain'));
+      await act('end');await act('discard');
+      assert.ok(await page.locator('.hero img').evaluate(el=>getComputedStyle(el).objectFit==='contain'));
+    }
+    await page.setViewportSize({width:390,height:844});
+  });
   await check('no uncaught page errors',async()=>assert.deepEqual(errors,[]));
   console.log(count+'/'+count+' browser checks passed');
  }finally{await browser.close()}
