@@ -19,4 +19,4 @@ Záznamy jsou uloženy v prohlížeči, ne v GitHubu. Export z Profilu si ulož 
 
 ## Stav vydání
 
-1.2.0 – knihovna s 16 položkami, vyhledáváním, kategoriemi, oblíbenými položkami a orientačními popisy pomůcek. Základ 1.0.0 prošel automatickými regresními a Chromium testy. Skutečné mobilní zařízení, instalaci, hlas a použitelnost je stále nutné ověřit. Cloudová synchronizace ani odborně ověřené animace nejsou zahrnuty.
+1.3.0 – dobrovolné preference prostředí a rychlé odkazy z hlavní obrazovky. Knihovna má 16 položek, vyhledávání a oblíbené položky. Základ 1.0.0 prošel automatickými regresními a Chromium testy. Skutečné mobilní zařízení, instalaci, hlas a použitelnost je stále nutné ověřit. Cloudová synchronizace ani odborně ověřené animace nejsou zahrnuty.

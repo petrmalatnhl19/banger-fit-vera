@@ -21,3 +21,6 @@
 
 /* 1.2.0 favorites */
 .favorite-toggle{width:100%;margin:8px 0 4px;color:var(--accent);text-align:left}.favorite-toggle[aria-pressed=true]{color:#fff4d7;border-color:#967c54;background:#49384a}#favorite-status:empty{display:none}
+
+/* 1.3.0 optional preferences */
+.preferences-card{border-color:#76549a}.preferences-card .field{margin-top:16px}.preferences-card #preferences-status:empty{display:none}.preferences-card .wide{margin-top:6px}#movement-library{scroll-margin-top:12px}
