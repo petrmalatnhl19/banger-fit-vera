@@ -35,6 +35,51 @@ const url=process.env.APP_URL||'http://127.0.0.1:8765/';
   await check('home calendar expands selected day without starting activity',async()=>{await nav('today');await act('homeday:0');assert.equal(await page.locator('[data-act="homeday:0"]').getAttribute('aria-expanded'),'true');assert.match(await text('#home-day-detail'),/Procházka/);assert.equal(await page.locator('#timer').count(),0);await act('homeday:1');assert.match(await text('#home-day-detail'),/Odpočinek/);await act('closeday');assert.equal(await page.locator('#home-day-detail').isVisible(),false);assert.equal(await page.locator('.mood-icon').count(),3);assert.equal(await page.locator('.hero-date').evaluate(el=>getComputedStyle(el).textTransform),'none')});
   await check('training tabs separate routines and library on mobile',async()=>{await nav('train');assert.equal(await page.locator('.routine-select').count(),4);assert.equal(await page.locator('#movement-library').count(),0);await act('trainsection:library');assert.equal(await page.locator('.routine-select').count(),0);await act('clearsearch');assert.equal(await page.locator('#movement-library details').count(),16);await act('trainsection:routines');assert.equal(await page.locator('#pain').count(),1);await act('preview:walk');assert.equal(await page.locator('#activity-preview').count(),1);await act('closepreview')});
   await check('favorite star works on a closed library card',async()=>{await nav('train');await act('trainsection:library');await act('clearsearch');await act('favorite:chair');assert.equal(await page.locator('[data-exercise="chair"]').evaluate(el=>el.open),false);assert.equal(await page.locator('[data-act="favorite:chair"]').getAttribute('aria-pressed'),'true');await act('favorite:chair');assert.equal(await page.locator('[data-act="favorite:chair"]').getAttribute('aria-pressed'),'false')});
+  await check('all illustrated surfaces and exercise phases work offline on mobile',async()=>{
+    const image=async(selector,key)=>{
+      const art=page.locator(selector);
+      await art.scrollIntoViewIfNeeded();
+      await art.evaluate(el=>el.decode());
+      assert.match(await art.getAttribute('src'),new RegExp('/'+key+'[.]webp$'));
+      assert.ok(await art.evaluate(el=>el.naturalWidth===720));
+    };
+    await page.setViewportSize({width:320,height:760});
+    await context.setOffline(true);
+    try{
+      await page.reload();
+      const scheduled=await page.evaluate(()=>activityCovers[typeFor(todayIndex())]??'breath');
+      await image('.hero img',scheduled);
+      await nav('train');
+      await act('trainsection:library');
+      await act('clearsearch');
+      const cards=page.locator('#movement-library details');
+      assert.equal(await cards.count(),16);
+      for(const card of await cards.all()){
+        const key=await card.getAttribute('data-exercise');
+        await image(`[data-exercise="${key}"] summary img`,key);
+      }
+      await page.locator('[data-exercise="chair"] summary').click();
+      await image('[data-exercise="chair"] .exercise-detail-art img','chair');
+      await act('trainsection:routines');
+      await image('[data-act="preview:strength"] img','march');
+      await act('preview:strength');
+      const chairPhase=page.locator('.phase-list details').nth(1);
+      await chairPhase.locator('summary').click();
+      await image('.phase-list details[open] img','chair');
+      await act('start:strength');
+      await image('.session-art img','march');
+      await act('skip');
+      await image('.session-art img','breath');
+      await act('skip');
+      await image('.session-art img','chair');
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
+      await act('end');
+      await act('discard');
+    }finally{
+      await context.setOffline(false);
+      await page.setViewportSize({width:390,height:844});
+    }
+  });
   await check('no uncaught page errors',async()=>assert.deepEqual(errors,[]));
   console.log(count+'/'+count+' browser checks passed');
  }finally{await browser.close()}

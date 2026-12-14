@@ -24,7 +24,7 @@ check('feedback on discomfort recommends rest',()=>assert.ok(run("feedback('Nepo
 check('feedback on fatigue permits rest',()=>assert.ok(run("feedback('Unaveně')").includes('odpočinek')));
 check('feedback does not automatically increase load',()=>assert.ok(run("feedback('Příjemně')").includes('nemusíš zvyšovat')));
 check('phase meter bounds',()=>{assert.equal(run('phaseRemaining(50,100)'),50);assert.equal(run('phaseRemaining(-2,100)'),0);assert.equal(run('phaseRemaining(120,100)'),100);assert.equal(run('phaseRemaining(10,0)'),0)});
-check('activity art for each activity',()=>assert.ok(run("Object.keys(activities).every(k=>activityArt(k).includes('<svg')&&activityArt(k).includes(activityPaths[k]))")));
+check('activity art for each activity',()=>assert.ok(run("Object.keys(activities).every(k=>Object.hasOwn(exercise,activityCovers[k]))")));
 check('navigation icons present',()=>assert.ok(run("Object.keys(navPaths).length===5&&Object.keys(navPaths).every(k=>navIcon(k).includes('aria-hidden'))")));
 check('timer renders live indicator',()=>{run("state.check.pain=false;session=null;start('walk')");assert.ok(run("app.innerHTML.includes('phase-meter')"));assert.ok(run("app.innerHTML.includes('Časovač je pozastavený')"));});
 check('existing backup format remains valid',()=>assert.ok(run("valid(defaults())")));
@@ -106,12 +106,24 @@ check('home mood restores persisted selection',()=>{assert.equal(run("setHomeMoo
 check('home calendar offers seven accessible buttons',()=>{assert.equal(run("weekStrip(new Date(),true).match(/data-act=\"homeday:[0-6]\"/g).length"),7);assert.equal(run("weekStrip().includes('homeday:' )"),false)});
 check('day detail reflects planned activity or rest',()=>{run("state=defaults();homeDay=0");assert.ok(run("homeDayDetail().includes('První krok')"));run("homeDay=1");assert.ok(run("homeDayDetail().includes('Odpočinek / volno')"));run("homeDay=null");assert.ok(run("homeDayDetail().includes('hidden')"))});
 check('mood uses purple-ready vector icons rather than emoji',()=>{assert.ok(run("homeMood().includes('mood-icon')"));assert.equal(run("homeMood().includes('😕')"),false)});
-check('all four routines and rest have distinct artwork',()=>assert.equal(run("new Set([...Object.keys(activities),null].map(homeArt)).size"),5));
+check('all four routines and rest have distinct artwork',()=>assert.equal(run("new Set([...Object.values(activityCovers),'breath']).size"),5));
 check('training switches between compact routines and library',()=>{run("trainSection='routines'");assert.ok(run("train().includes('routine-select')&&train().includes('id=\"pain\"')"));assert.equal(run("train().includes('id=\"movement-library\"')"),false);run("trainSection='library'");assert.ok(run("train().includes('id=\"movement-library\"')"));assert.equal(run("train().includes('routine-select')"),false);run("trainSection='routines'")});
 check('all four routines remain accessible',()=>assert.equal(run("routineCards().match(/data-act=\"preview:/g).length"),4));
-check('library cards contain category artwork and equipment',()=>{run("libraryFilter='all';libraryQuery=''");assert.ok(run("libraryView().includes('library-copy')&&libraryView().includes('Stabilní židle')"));assert.equal(run("Object.keys(exercise).every(k=>libraryItemArt(k).includes('<svg'))"),true)});
+check('library cards contain lazy WebP artwork and equipment',()=>{run("libraryFilter='all';libraryQuery=''");assert.ok(run("libraryView().includes('library-copy')&&libraryView().includes('Stabilní židle')"));assert.equal(run("Object.keys(exercise).every(k=>exerciseArt(k).includes(k+'.webp') && exerciseArt(k).includes('loading=\"lazy\"'))"),true)});
 check('energy panel retains pain guard and all options',()=>{run("state.check.pain=true");assert.ok(run("energyPanel().includes('Dnes aktivitu raději vynech')"));assert.equal(run("energyPanel().match(/data-act=\"energy:/g).length"),3);run("state.check.pain=false")});
-check('all sixteen exercises have distinct decorative symbols',()=>assert.equal(run("new Set(Object.keys(exercise).map(libraryItemArt)).size"),16));
+check('all sixteen exercises have distinct, valid WebP files in the offline precache',()=>{
+  const keys=Array.from(run('Object.keys(exercise)'));
+  const worker=vm.createContext({URL,self:{registration:{scope:'https://example.org/banger-fit-vera/'},addEventListener(){}}});
+  vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'..','sw.js'),'utf8'),worker);
+  const paths=keys.map(key=>`./assets/exercises/${key}.webp`);
+  assert.deepEqual(Array.from(vm.runInContext('EXERCISE_IMAGES',worker)).sort(),paths.sort());
+  for(const path of paths){
+    const data=fs.readFileSync(require('node:path').join(__dirname,'..',path));
+    assert.equal(data.toString('ascii',0,4),'RIFF',path);
+    assert.equal(data.toString('ascii',8,12),'WEBP',path);
+  }
+  assert.equal(new Set(paths.map(path=>fs.readFileSync(require('node:path').join(__dirname,'..',path)).toString('base64'))).size,16);
+});
 check('library live results contain count and independent favorite controls',()=>{run("libraryFilter='all';libraryQuery='chuze'");assert.equal(run("libraryResults().match(/data-exercise=/g).length"),1);assert.ok(run("libraryResults().includes('data-act=\"favorite:walk\"')"));assert.equal(run("libraryView().includes('type=\"submit\"')"),false);run("libraryQuery=''")});
 check('detail includes larger exercise artwork',()=>assert.ok(run("exerciseCard('chair').includes('exercise-detail-art')&&exerciseCard('chair').includes('Stabilní židle')")));
 console.log(count+'/'+count+' checks passed');
