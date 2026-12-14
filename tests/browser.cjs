@@ -158,6 +158,16 @@ const url=process.env.APP_URL||'http://127.0.0.1:8765/';
     await act('discoverydelete');assert.equal(await page.evaluate(()=>Object.hasOwn(state.profile,'discovery')),false);assert.equal(await page.evaluate(()=>JSON.stringify([state.profile.schedule,state.profile.duration,state.history,state.journal])),before);
     await page.setViewportSize({width:390,height:844});
   });
+  await check('personal plan preview never changes data until confirmed',async()=>{
+    await nav('today');await act('page:coach');await act('coachbegin');
+    await act('coachanswer:begin');await act('coachnext');await act('coachanswer:comfortable');await act('coachnext');await act('coachanswer:both');await act('coachnext');await act('coachanswer:walk');await act('coachnext');await act('coachanswer:short');await act('coachnext');
+    const before=await page.evaluate(()=>JSON.stringify([state.profile.schedule,state.profile.duration]));
+    assert.equal(await page.locator('#coachplanform select').count(),7);assert.equal(await page.evaluate(()=>JSON.stringify([state.profile.schedule,state.profile.duration])),before);
+    await page.locator('#coachplanform [name=day0]').selectOption('');
+    await page.locator('#coachplanform button[type=submit]').click();assert.match(await text('#coach-plan-status'),/Osobní plán uložen/);
+    await page.reload();await nav('plan');assert.equal(await page.evaluate(()=>state.profile.schedule[0]),null);assert.equal(await page.evaluate(()=>state.profile.duration),5);
+    await nav('today');await act('page:coach');await act('coachdelete');
+  });
   await check('no uncaught page errors',async()=>assert.deepEqual(errors,[]));
   console.log(count+'/'+count+' browser checks passed');
  }finally{await browser.close()}
