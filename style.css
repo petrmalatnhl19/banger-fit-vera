@@ -9,3 +9,6 @@
 
 /* 0.6.0 journal */
 .field textarea{display:block;width:100%;margin-top:5px;border:1px solid #5b456c;background:#1a1325;border-radius:10px;padding:12px;color:var(--text);font:inherit;resize:vertical;min-height:100px}.field textarea:focus-visible{outline:3px solid #e8d8ff;outline-offset:3px}.journal-tip{margin:16px 0}.journal-note{white-space:pre-wrap;overflow-wrap:anywhere}.meal-ideas{display:grid;gap:8px;margin:12px 0}.meal-ideas>div{background:#1b1427;border:1px solid var(--line);border-radius:14px;padding:12px}.meal-ideas p{color:var(--muted);margin:4px 0 0}.coach button{margin-top:14px}
+
+/* 0.7.0 reflection overview */
+.reflection-card{background:linear-gradient(145deg,#322244,#20172b)}.reflection-row{border-bottom:1px solid var(--line);padding:10px 0}.reflection-row:last-of-type{border-bottom:0}.reflection-heading{margin-top:22px}.reflection-card>.muted{margin:14px 0}.reflection-row .pill{white-space:nowrap}.listitem .journal-note{margin-top:8px}
