@@ -1,8 +1,8 @@
-const CACHE='banger-fit-vera-v8';
+const CACHE='banger-fit-vera-v8-1';
 const ASSETS=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 const SHELL=new Set(ASSETS.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(path=>new Request(path,{cache:'reload'})))))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>/^banger-fit-vera-v\d+$/.test(k)&&k!==CACHE).map(k=>caches.delete(k)))))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>/^banger-fit-vera-v\d+(?:-\d+)?$/.test(k)&&k!==CACHE).map(k=>caches.delete(k)))))});
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
   const url=new URL(e.request.url),scope=new URL(self.registration.scope);

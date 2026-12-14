@@ -19,7 +19,7 @@ function loadState(store){
     return {data:defaults(),primary,kind:primary===null&&mirror===null?'new':'damaged'};
   }catch{return {data:defaults(),primary:null,kind:'unavailable'}}
 }
-const loaded=loadState(localStorage);
+const loaded=(()=>{try{return loadState(localStorage)}catch{return {data:defaults(),primary:null,kind:'unavailable'}}})();
 let state=loaded.data,observedRaw=loaded.primary,storageKind=loaded.kind,storageOK=['primary','new'].includes(loaded.kind),mirrorOK=true;
 function save({replace=false}={}){
   try{
@@ -29,10 +29,11 @@ function save({replace=false}={}){
     if(current!==observedRaw){storageKind='conflict';storageOK=false;return false}
     const raw=JSON.stringify(state);
     // Remove an older mirror first so deleted notes are not kept in a stale copy.
-    localStorage.removeItem(BACKUP_KEY);
+    const preserveMirror=storageKind==='recovered';
+    if(!preserveMirror)localStorage.removeItem(BACKUP_KEY);
     localStorage.setItem(KEY,raw);
     observedRaw=raw;storageKind='primary';storageOK=true;
-    try{localStorage.setItem(BACKUP_KEY,raw);mirrorOK=true}catch{mirrorOK=false}
+    try{if(preserveMirror)localStorage.removeItem(BACKUP_KEY);localStorage.setItem(BACKUP_KEY,raw);mirrorOK=true}catch{mirrorOK=false}
     return true;
   }catch{storageOK=false;return false}
 }
