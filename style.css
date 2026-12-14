@@ -183,3 +183,21 @@ nav button{min-width:0;min-height:56px;border-radius:15px;position:relative}nav 
 .habits-view .journal-card .eyebrow{font-size:10px}.habits-view .journal-card .field{font-size:13px}.habits-view .journal-tip{font-size:13px}.habits-view .meal-ideas{gap:8px}.habits-view .meal-ideas>div{padding:12px}.habits-view .meal-ideas strong{font-size:14px}.habits-view .meal-ideas p{font-size:13px}.habits-view .listitem{font-size:14px}
 @media(min-width:560px){.progress-reflections{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:350px){.progress-view .card,.habits-view .card{padding:12px}.progress-history-item{gap:8px}.progress-period button{font-size:12px}}
+
+/* 2.1.0 — premium local profile */
+.profile-view{padding-top:calc(16px + env(safe-area-inset-top))}
+.profile-view .brand{gap:9px;margin-bottom:15px}.profile-view .brand-mark{width:37px;height:37px;border-radius:12px}.profile-view .brand-mark svg{width:28px;height:28px}
+.profile-view .page-header{margin-bottom:13px}.profile-view .page-header h1{font-size:clamp(28px,6.6vw,36px);margin-bottom:5px}.profile-view .page-header>.muted{font-size:14px}
+.profile-view .card{padding:14px;margin:10px 0;border-radius:19px}.profile-view h2{font-size:18px}
+.profile-identity{display:flex;align-items:center;gap:14px;background:linear-gradient(145deg,#493064,#251a35);border-color:#76549a}
+.profile-avatar{display:grid;place-items:center;flex:none;width:62px;height:62px;border-radius:20px;background:linear-gradient(145deg,#ead8ff,#b28aef);color:#322047;font-size:30px;font-weight:800;overflow:hidden}
+.profile-identity-copy{min-width:0}.profile-identity-copy .eyebrow{margin-bottom:4px}.profile-identity-copy h2{margin-bottom:4px;overflow-wrap:anywhere}.profile-identity-copy .muted{font-size:12px;margin:0}
+.profile-settings .field,.profile-view .preferences-card .field{font-size:13px}.profile-settings .field select,.profile-settings .field input,.profile-view .preferences-card select{font-size:15px}
+.profile-plan-link{display:flex;align-items:center;gap:9px;border:1px solid #624b78;background:#21172e;padding:10px;border-radius:13px;margin:13px 0}
+.profile-plan-link svg{width:22px;height:22px;color:var(--accent);flex:none}.profile-plan-link>div{flex:1;min-width:0}.profile-plan-link strong,.profile-plan-link small{display:block;overflow-wrap:anywhere}.profile-plan-link strong{font-size:13px}.profile-plan-link small{font-size:11px}.profile-plan-link button{font-size:12px;padding:7px;flex:none}
+.profile-voice{margin:14px 0;align-items:center;font-size:14px}.profile-voice small{display:block;font-size:11px}.profile-view .preferences-card p{font-size:13px}
+.profile-backups>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;min-height:44px;list-style:none}
+.profile-backups>summary::-webkit-details-marker{display:none}.profile-backups>summary>span{display:flex;align-items:center;gap:10px;min-width:0;font-size:14px}.profile-backups>summary svg{width:22px;height:22px;flex:none;color:var(--accent)}.profile-backups[open]>summary>svg{transform:rotate(90deg)}
+.profile-backup-section,.profile-delete{margin-top:12px;padding:12px;border:1px solid #58436c;border-radius:14px;background:#21172e}.profile-backups p{font-size:13px}.profile-backup-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.profile-backup-buttons button{font-size:13px;padding:8px 5px}
+.profile-backups .secure-card{padding:12px;border-radius:14px}.profile-backups .secure-card .field{font-size:13px}.profile-backups .secure-card input{max-width:100%;min-width:0}.profile-delete{border-color:#83556c}.profile-delete .danger{font-size:13px}.profile-backups #status:empty{display:none}.profile-backups #status{margin:12px 0 0}.profile-about h2{margin:0}.profile-about .row{margin-bottom:10px}.profile-about p{font-size:13px}
+@media(max-width:350px){.profile-view .card{padding:12px}.profile-avatar{width:50px;height:50px;font-size:24px}.profile-plan-link{gap:6px;padding:8px}.profile-plan-link svg{width:18px;height:18px}}
