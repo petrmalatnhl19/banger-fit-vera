@@ -47,3 +47,6 @@ Přehled obsahuje samostatné karty nálady, pocitu po spánku, posledních pozn
 
 ## Profil 2.1.0
 Osobní karta a nastavení zůstávají na hlavní obrazovce Profilu. Běžné i šifrované zálohy a smazání místních dat najdeš v rozbalitelné sekci Soukromí a zálohy. Pokud aplikace nalezne obnovitelnou místní kopii, sekce se otevře automaticky. Exportované soubory musíš případně odstranit samostatně. Bez účtu a bez cloudové databáze.
+
+## Spolehlivost 2.2.0
+Při neúspěšném zápisu profilu zůstává původní nastavení a aplikace zobrazí chybu. Běžný import ověřuje, že uživatel mezitím nepřešel jinam ani nezměnil data. Neplatný soubor ani zrušený import nenahradí záznamy. Aktualizovány prohlížečové testy rozbalitelného bloku záloh.
