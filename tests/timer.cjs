@@ -69,4 +69,11 @@ check('search finds equipment',()=>assert.ok(run("libraryItems('all','podlozka')
 check('unknown search returns empty',()=>assert.equal(run("libraryItems('all','zzzzzz').length"),0));
 check('library form renders and escapes search',()=>{run("libraryQuery='<script>'");assert.ok(run("libraryView().includes('&lt;script&gt;')"));assert.equal(run("libraryView().includes('<script>')"),false);run("libraryQuery=''")});
 check('preview includes expandable information',()=>assert.ok(run("activityPreview('walk').includes('Prostředí a pomůcky')")));
+check('library expanded without altering routines',()=>{assert.equal(run("Object.keys(exercise).length"),16);assert.ok(run("Object.values(activities).every(a=>a.ex.every(k=>!['hands','wrists','forearms'].includes(k)))"))});
+check('older backup initializes empty favorites',()=>assert.ok(run("(()=>{const a=defaults();delete a.profile.favorites;return valid(a)&&normalized(a).profile.favorites.length===0})()")));
+check('favorites validation rejects duplicates and unknown keys',()=>{assert.equal(run("validFavorites(['walk','walk'])"),false);assert.equal(run("validFavorites(['unknown'])"),false)});
+check('favorite saves and filters correctly',()=>{store.clear();run("state=defaults();observedRaw=null;storageKind='new';session=null");assert.equal(run("toggleFavorite('hands')"),true);assert.equal(run("libraryItems('favorites','').map(([k])=>k).join(',')"),'hands');assert.ok(run("decodeState(localStorage.getItem(KEY)).profile.favorites.includes('hands')"))});
+check('favorite filter combines search',()=>assert.equal(run("libraryItems('favorites','chuze').length"),0));
+check('failed favorite save preserves selection',()=>{failPrimary=true;assert.equal(run("toggleFavorite('hands')"),false);failPrimary=false;assert.ok(run("state.profile.favorites.includes('hands')"))});
+check('favorite removal persists',()=>{assert.equal(run("toggleFavorite('hands')"),true);assert.equal(run("state.profile.favorites.length"),0);assert.ok(run("valid(JSON.parse(JSON.stringify(state)))"))});
 console.log(count+'/'+count+' checks passed');
