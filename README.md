@@ -1,6 +1,6 @@
 # BANGER FIT – VĚRA
 
-Verze 1.3.0: samostatná česká mobilní wellness aplikace. Bez serveru, externích knihoven a sledování. Profil, plán, historie, 16 položek knihovny pohybu, časovač, dobrovolné hlasové pokyny a export/import. Nejde o zdravotnickou aplikaci. Cviky nejsou individuálně odborně posouzené. Ikony cviků jsou symboly, nikoli instruktážní animace.
+Verze 1.4.0: samostatná česká mobilní wellness aplikace. Bez serveru, externích knihoven a sledování. Profil, plán, historie, 16 položek knihovny pohybu, časovač, dobrovolné hlasové pokyny a export/import. Nejde o zdravotnickou aplikaci. Cviky nejsou individuálně odborně posouzené. Ikony cviků jsou symboly, nikoli instruktážní animace.
 
 ## Spuštění
 `python -m http.server 8000` v adresáři projektu. Otevři http://localhost:8000. Pro PWA na telefonu je nutné HTTPS. Na GitHub Pages zvol Settings → Pages → Deploy from a branch → main → / (root). Po zveřejnění ověř instalaci na skutečném zařízení. Při aktualizaci změň název cache v sw.js. Data zůstávají v prohlížeči; používej export pro zálohu.
@@ -47,3 +47,6 @@ Tři nové volitelné položky knihovny (dlaně, zápěstí, předloktí), oblí
 
 ## 1.3.0
 Dobrovolné úvodní nastavení prostředí (doma, venku, bez preference), změna v profilu a rychlé odkazy z hlavní obrazovky na odpovídající filtr knihovny a oblíbené položky. Preference nemění tréninkovou zátěž ani plán. Starší zálohy jsou kompatibilní. Bez nové serverové služby či přenosu dat.
+
+## 1.4.0
+Sjednocený fialový vizuální systém, značka se SVG symbolem, datum na hlavní obrazovce, nové karty a navigace, vylepšené kontrasty a ovládání na malých displejích. Respektuje nastavení omezeného pohybu. Bez změny datového formátu nebo tréninkových sestav. CI doplněno o šířky 320, 390 a 768 px a režim omezeného pohybu; výsledek nového CI je třeba ověřit.

@@ -83,4 +83,8 @@ check('failed preference save restores original choice',()=>{failPrimary=true;as
 check('home filter excludes outdoor activity',()=>{assert.equal(run("libraryItems('home','').length"),15);assert.equal(run("libraryItems('home','').some(([k])=>k==='walk')"),false)});
 check('environment shortcut points to matching category',()=>assert.ok(run("environmentShortcut().includes('openlibrary:outdoor')")));
 check('favorite shortcut renders selected items safely',()=>{run("state.profile.favorites=['hands']");assert.ok(run("favoriteShortcut().includes('Otevírání dlaní')&&favoriteShortcut().includes('openlibrary:favorites')"))});
+check('header uses shared accessible branding',()=>assert.ok(run("head('Test').includes('page-header')&&head('Test').includes('aria-hidden')")));
+check('header escapes personal text',()=>assert.equal(run("head('<script>').includes('<script>')"),false));
+check('home presents date and calendar',()=>assert.ok(run("today().includes('hero-date')&&today().includes('calendar-card')")));
+check('journal uses shared card design',()=>assert.ok(run("habits().includes('journal-card')")));
 console.log(count+'/'+count+' checks passed');
