@@ -29,3 +29,6 @@ Před aktivitou se zobrazí pomůcky a čas. Můžeš zvolit kratší variantu, 
 
 ## Nová sekce Dnes (1.7.0)
 Náladu lze zaznamenat přímo na domovské obrazovce. Zrušení nálady neodstraní poznámku ani údaj o spánku. Rychlé odkazy vedou do deníku, oblíbených, relaxace a plánu. Preference najdeš v profilu přes ikonu nastavení.
+
+## Detaily domovské obrazovky (1.7.1)
+Klepnutím na den v kalendáři otevřeš přehled plánované aktivity a případných záznamů. Opakovaným klepnutím nebo křížkem jej zavřeš. Zobrazení nemění plán ani automaticky nespouští aktivitu.

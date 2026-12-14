@@ -103,4 +103,8 @@ check('clearing home mood preserves remaining journal data',()=>{assert.equal(ru
 check('failed home mood save does not alter journal',()=>{failPrimary=true;assert.equal(run("setHomeMood('hard')"),false);failPrimary=false;assert.equal(run("journalEntry().mood"),'')});
 check('invalid home mood does not change data',()=>assert.equal(run("setHomeMood('unknown')"),false));
 check('home mood restores persisted selection',()=>{assert.equal(run("setHomeMood('neutral')"),true);assert.ok(run("homeMood().includes('data-act=\"homemood:neutral\" aria-pressed=\"true\"')"));assert.equal(run("decodeState(localStorage.getItem(KEY)).journal[0].mood"),'neutral')});
+check('home calendar offers seven accessible buttons',()=>{assert.equal(run("weekStrip(new Date(),true).match(/data-act=\"homeday:[0-6]\"/g).length"),7);assert.equal(run("weekStrip().includes('homeday:' )"),false)});
+check('day detail reflects planned activity or rest',()=>{run("state=defaults();homeDay=0");assert.ok(run("homeDayDetail().includes('První krok')"));run("homeDay=1");assert.ok(run("homeDayDetail().includes('Odpočinek / volno')"));run("homeDay=null");assert.ok(run("homeDayDetail().includes('hidden')"))});
+check('mood uses purple-ready vector icons rather than emoji',()=>{assert.ok(run("homeMood().includes('mood-icon')"));assert.equal(run("homeMood().includes('😕')"),false)});
+check('all four routines and rest have distinct artwork',()=>assert.equal(run("new Set([...Object.keys(activities),null].map(homeArt)).size"),5));
 console.log(count+'/'+count+' checks passed');
