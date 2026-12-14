@@ -1,0 +1,85 @@
+package cz.banger.fit.vera;
+
+import android.view.View;
+import android.view.ViewGroup;
+import android.webkit.WebView;
+import androidx.test.core.app.ActivityScenario;
+import androidx.test.ext.junit.runners.AndroidJUnit4;
+import androidx.test.platform.app.InstrumentationRegistry;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
+import static org.junit.Assert.*;
+
+@RunWith(AndroidJUnit4.class)
+public class AndroidSmokeTest {
+    private static WebView web(View view) {
+        if (view instanceof WebView) return (WebView)view;
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup)view;
+            for (int i=0;i<group.getChildCount();i++) {
+                WebView found = web(group.getChildAt(i));
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+    private static String js(ActivityScenario<MainActivity> scenario, String script) throws Exception {
+        CountDownLatch done = new CountDownLatch(1);
+        AtomicReference<String> result = new AtomicReference<>();
+        scenario.onActivity(activity -> {
+            WebView view = web(activity.findViewById(android.R.id.content));
+            assertNotNull(view);
+            view.evaluateJavascript(script, value -> { result.set(value); done.countDown(); });
+        });
+        assertTrue("WebView response timeout", done.await(10, TimeUnit.SECONDS));
+        return result.get();
+    }
+    private static void waitTrue(ActivityScenario<MainActivity> scenario, String expression) throws Exception {
+        long end = android.os.SystemClock.elapsedRealtime() + 45000;
+        while (android.os.SystemClock.elapsedRealtime() < end) {
+            if ("true".equals(js(scenario, expression))) return;
+            Thread.sleep(250);
+        }
+        fail("WebView assertion timed out: " + expression);
+    }
+    private static void ready(ActivityScenario<MainActivity> scenario) throws Exception {
+        waitTrue(scenario, "document.readyState==='complete' && document.querySelectorAll('#nav button').length===5 && typeof encryptBackup==='function'");
+    }
+    @Test public void offlineShellAndProfile() throws Exception {
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            ready(scenario);
+            assertEquals("true", js(scenario, "location.origin==='https://appassets.androidplatform.net' && isSecureContext && encryptionAvailable()"));
+            assertEquals("true", js(scenario, "nativeBackupAvailable()"));
+            js(scenario, "document.querySelector('[data-page=profile]').click()");
+            waitTrue(scenario, "!!document.querySelector('#encryptedform') && !document.querySelector('#importfile')");
+            assertEquals("true", js(scenario, "document.documentElement.scrollWidth <= innerWidth+2"));
+        }
+    }
+    @Test public void encryptedFormatRoundTripAndWrongPassword() throws Exception {
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            ready(scenario);
+            js(scenario, "window.__androidCrypto='pending'; (async()=>{try{const synthetic=JSON.parse(JSON.stringify(state));synthetic.profile.name='SYNTHETIC ANDROID';const pass='synthetic-test-password';const e=await encryptBackup(synthetic,pass);const restored=await decryptBackup(e,pass);let bad=false;try{await decryptBackup(e,'incorrect-test-password')}catch{bad=true}window.__androidCrypto=validEnvelope(e)&&restored.profile.name==='SYNTHETIC ANDROID'&&bad?'pass':'fail'}catch{window.__androidCrypto='fail'}})();");
+            waitTrue(scenario, "window.__androidCrypto==='pass'");
+        }
+    }
+    @Test public void localStorageSurvivesActivityRecreation() throws Exception {
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            ready(scenario);
+            js(scenario, "localStorage.setItem('__banger_android_test','synthetic')");
+            scenario.recreate();
+            ready(scenario);
+            assertEquals("true", js(scenario, "localStorage.getItem('__banger_android_test')==='synthetic'"));
+            js(scenario, "localStorage.removeItem('__banger_android_test')");
+        }
+    }
+    @Test public void malformedNativeRequestRejected() throws Exception {
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            ready(scenario);
+            js(scenario, "window.__androidInvalid='pending'; nativeBackupRequest('export',{format:'invalid'}).then(()=>window.__androidInvalid='fail',()=>window.__androidInvalid='pass');");
+            waitTrue(scenario, "window.__androidInvalid==='pass'");
+        }
+    }
+}
