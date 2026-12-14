@@ -22,13 +22,47 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
-      - run: gradle -p android :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug --no-daemon --max-workers=2
+          cache-read-only: false
+      - name: Build and lint (retry only transient Maven 429)
+        shell: bash
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            if gradle -p android :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug --no-daemon --max-workers=2 2>&1 | tee /tmp/android-build.log; then
+              exit 0
+            fi
+            if ! grep -Eq 'status code 429|Too Many Requests' /tmp/android-build.log || [ "$attempt" -eq 3 ]; then
+              exit 1
+            fi
+            sleep "$((attempt * 60))"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: banger-fit-android-dev
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: banger-fit-android-instrumentation-apk
+          path: android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+          if-no-files-found: error
+          retention-days: 7
+  emulator:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash -n android/ci/emulator-test.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: banger-fit-android-dev
+          path: android/app/build/outputs/apk/debug/
+      - uses: actions/download-artifact@v4
+        with:
+          name: banger-fit-android-instrumentation-apk
+          path: android/app/build/outputs/apk/androidTest/debug/
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
