@@ -28,4 +28,13 @@ check('activity art for each activity',()=>assert.ok(run("Object.keys(activities
 check('navigation icons present',()=>assert.ok(run("Object.keys(navPaths).length===5&&Object.keys(navPaths).every(k=>navIcon(k).includes('aria-hidden'))")));
 check('timer renders live indicator',()=>{run("state.check.pain=false;session=null;start('walk')");assert.ok(run("app.innerHTML.includes('phase-meter')"));assert.ok(run("app.innerHTML.includes('Časovač je pozastavený')"));});
 check('existing backup format remains valid',()=>assert.ok(run("valid(defaults())")));
+check('legacy backup accepted and migrated',()=>{assert.ok(run("(()=>{const a=defaults();delete a.journal;return valid(a)&&normalized(a).journal.length===0})()"))});
+check('local date validates leap day',()=>{assert.ok(run("validDay('2028-02-29')"));assert.equal(run("validDay('2027-02-29')"),false)});
+check('journal rejects invalid options and long notes',()=>{assert.equal(run("validJournal([{day:'2026-12-14',mood:'bad',sleep:'',note:''}])"),false);assert.equal(run("validJournal([{day:'2026-12-14',mood:'',sleep:'',note:'x'.repeat(501)}])"),false)});
+check('journal rejects duplicate days',()=>assert.equal(run("validJournal([journalEntry(),journalEntry()])"),false));
+check('journal upserts rather than duplicates',()=>{run("state=defaults();setJournal({day:localDay(),mood:'good',sleep:'rested',note:'test'});setJournal({day:localDay(),mood:'neutral',sleep:'',note:'edited'})");assert.equal(run('state.journal.length'),1);assert.equal(run('journalEntry().note'),'edited')});
+check('empty journal entry clears day',()=>{run("setJournal({day:localDay(),mood:'',sleep:'',note:'  '})");assert.equal(run('state.journal.length'),0)});
+check('journal safely escapes markup',()=>{run("setJournal({day:localDay(),mood:'good',sleep:'',note:'</textarea><script>alert(1)</script>'})");assert.ok(run("habits().includes('&lt;/textarea&gt;')"));assert.equal(run("habits().includes('<script>')"),false)});
+check('journal is included in valid backup',()=>assert.ok(run("valid(JSON.parse(JSON.stringify(state)))")));
+check('journal rest advice is optional',()=>assert.ok(run("journalMessage({sleep:'tired'}).includes('Nemusíš nic dohánět')")));
 console.log(count+'/'+count+' checks passed');
