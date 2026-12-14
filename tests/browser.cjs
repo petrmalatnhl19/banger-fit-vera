@@ -107,6 +107,16 @@ const url=process.env.APP_URL||'http://127.0.0.1:8765/';
     await page.reload();await nav('plan');await page.locator('#plan-editor summary').click();assert.equal(await page.locator('[name=day0]').inputValue(),current);
     await page.setViewportSize({width:320,height:760});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));await page.setViewportSize({width:390,height:844});
   });
+  await check('progress design preserves records, filters and notes',async()=>{
+    await nav('progress');await act('period:all');assert.equal(await page.locator('.progress-reflections .reflection-card').count(),2);
+    assert.match(await text('.progress-memories'),/Testovací poznámka/);
+    const history=page.locator('.progress-history-item');assert.ok(await history.count()>0);await history.first().locator('img').evaluate(el=>el.decode());
+    assert.match(await history.first().locator('img').getAttribute('src'),/assets\/exercises\/walk[.]webp$/);
+    for(const period of ['week','month','all']){await act('period:'+period);assert.equal(await page.locator('[data-act="period:'+period+'"]').getAttribute('aria-pressed'),'true')}
+    await page.setViewportSize({width:320,height:760});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
+    await act('page:habits');assert.equal(await page.locator('[name=note]').inputValue(),'Testovací poznámka');
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));await page.setViewportSize({width:390,height:844});
+  });
   await check('no uncaught page errors',async()=>assert.deepEqual(errors,[]));
   console.log(count+'/'+count+' browser checks passed');
  }finally{await browser.close()}
