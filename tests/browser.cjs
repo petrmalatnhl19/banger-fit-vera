@@ -139,6 +139,15 @@ const url=process.env.APP_URL||'http://127.0.0.1:8765/';
     }finally{await page.evaluate(()=>{Storage.prototype.setItem=window.originalStorageSet;delete window.originalStorageSet})}
     await page.reload();await nav('profile');assert.equal(await page.locator('#profileform [name=name]').inputValue(),'Test');
   });
+  await check('optional coach questionnaire persists without changing plan',async()=>{
+    await nav('today');const original=await page.evaluate(()=>JSON.stringify([state.profile.schedule,state.profile.duration,state.history,state.journal]));
+    await act('page:coach');await act('coachbegin');assert.equal(await page.locator('[data-act=coachnext]').isDisabled(),true);
+    await act('coachanswer:begin');await act('coachnext');await act('coachanswer:skip');await act('coachnext');await act('coachanswer:both');await act('coachnext');await act('coachanswer:walk');await act('coachnext');await act('coachanswer:flex');await act('coachnext');
+    assert.match(await text('#coach-status'),/Odpovědi uloženy/);assert.equal(await page.evaluate(()=>JSON.stringify([state.profile.schedule,state.profile.duration,state.history,state.journal])),original);
+    await page.reload();await act('page:coach');assert.match(await text('.coach-summary'),/Procházky/);assert.match(await text('.coach-summary'),/Bez odpovědi/);
+    await act('coachbegin');await act('coachanswer:regular');await act('coachcancel');assert.match(await text('.coach-summary'),/Teprve začínám/);
+    await act('coachdelete');assert.equal(await page.evaluate(()=>Object.hasOwn(state.profile,'coach')),false);assert.equal(await page.evaluate(()=>JSON.stringify([state.profile.schedule,state.profile.duration,state.history,state.journal])),original);
+  });
   await check('no uncaught page errors',async()=>assert.deepEqual(errors,[]));
   console.log(count+'/'+count+' browser checks passed');
  }finally{await browser.close()}
