@@ -20,3 +20,6 @@ Záznamy jsou uloženy v prohlížeči, ne v GitHubu. Export z Profilu si ulož 
 ## Stav vydání
 
 1.4.0 – sjednocený fialový vzhled, dobrovolné preference prostředí a rychlé odkazy z hlavní obrazovky. Knihovna má 16 položek, vyhledávání a oblíbené položky. Základ 1.0.0 prošel automatickými regresními a Chromium testy. Skutečné mobilní zařízení, instalaci, hlas a použitelnost je stále nutné ověřit. Cloudová synchronizace ani odborně ověřené animace nejsou zahrnuty.
+
+## Šifrovaná přenosná záloha (1.5.0)
+V Profilu zvol samostatné heslo nejméně 14 znaků, bezpečně si ho ulož a vytvoř šifrovaný soubor. Pro obnovu vyber tento soubor, zadej stejné heslo a potvrď nahrazení místních údajů. Zapomenuté heslo nelze obnovit. Soubor si můžeš bezpečně uložit mimo prohlížeč; cloudový účet zatím není aktivní. Běžné místní úložiště zůstává nešifrované.

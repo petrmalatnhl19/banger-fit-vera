@@ -51,3 +51,6 @@ nav button{min-width:0;min-height:56px;border-radius:15px;position:relative}nav 
 @media(max-width:370px){main{padding-left:12px;padding-right:12px}.card{padding:15px}.hero{padding:18px}.hero .activity-art{width:64px;height:64px;right:8px}.hero h2,.hero p:not(.pill){max-width:calc(100% - 54px)}.days{gap:3px}.day small{font-size:9px}.nav-label{font-size:10px}.brand-mark{width:42px;height:42px}}
 @media(prefers-reduced-motion:no-preference){button{transition:background-color .15s,border-color .15s,color .15s}button:active{filter:brightness(.93)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* 1.5.0 encrypted portable backup */
+.secure-card{border-color:#73558c}.secure-card form>.wide+.wide{margin-top:8px}.secure-card input[type=file]{font-size:13px;max-width:100%;overflow:hidden}.secure-card #encrypted-status:empty{display:none}

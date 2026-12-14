@@ -87,4 +87,7 @@ check('header uses shared accessible branding',()=>assert.ok(run("head('Test').i
 check('header escapes personal text',()=>assert.equal(run("head('<script>').includes('<script>')"),false));
 check('home presents date and calendar',()=>assert.ok(run("today().includes('hero-date')&&today().includes('calendar-card')")));
 check('journal uses shared card design',()=>assert.ok(run("habits().includes('journal-card')")));
+check('encrypted passphrase length boundaries',()=>{assert.equal(run("validPassphrase('x'.repeat(13))"),false);assert.ok(run("validPassphrase('x'.repeat(14))"));assert.equal(run("validPassphrase('x'.repeat(257))"),false)});
+check('invalid encrypted envelope rejected',()=>{assert.equal(run("validEnvelope({format:ENC_FORMAT})"),false);assert.equal(run("validEnvelope(null)"),false)});
+check('encrypted panel does not claim cloud is active',()=>assert.ok(run("encryptedPanel().includes('Cloudová synchronizace není aktivní')")));
 console.log(count+'/'+count+' checks passed');
