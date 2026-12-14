@@ -62,3 +62,6 @@ Po uložení dotazníku trenér zobrazí návrh opakujícího se týdenního roz
 
 ## Adaptivní trenér 3.3.0
 Dnešní doporučení využívá aktuální energii, záznam bolesti, dnešní náladu a pocit po spánku, dnešní zpětnou vazbu a uložené preference. Týdenní návrh navíc vynechává aktivity s nepohodlím zaznamenaným během posledních 14 kalendářních dnů. Chybějící údaje nejsou hodnoceny. Trenér neprovádí zdravotní posouzení, nezvyšuje zátěž a nemění plán bez potvrzení. Původní kalendář zůstává zachovaný i při doporučení odpočinku na Dnes.
+
+## Trenérské centrum 3.4.0
+Na Dnes je trenér první kartou a nálada je její součástí. Dnešní doporučení používá stejná pravidla jako centrum trenéra. V centru jsou oddělené podsekce Přehled, Osobní plán, Preference a Zkušenosti. Návrh upřednostní oblíbenou aktivitu na jednom stávajícím dni a zachová další vhodné naplánované druhy pohybu. Nepřidává dny ani délku. Ilustrace návrhu reagují na výběr. Používá se nový grafický znak trenéra, nikoliv nový portrét.
