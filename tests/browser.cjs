@@ -168,6 +168,15 @@ const url=process.env.APP_URL||'http://127.0.0.1:8765/';
     await page.reload();await nav('plan');assert.equal(await page.evaluate(()=>state.profile.schedule[0]),null);assert.equal(await page.evaluate(()=>state.profile.duration),5);
     await nav('today');await act('page:coach');await act('coachdelete');
   });
+  await check('daily coach adapts to journal without editing schedule',async()=>{
+    await nav('today');await act('page:coach');await act('coachbegin');
+    await act('coachanswer:begin');await act('coachnext');await act('coachanswer:comfortable');await act('coachnext');await act('coachanswer:both');await act('coachnext');await act('coachanswer:walk');await act('coachnext');await act('coachanswer:flex');await act('coachnext');
+    const before=await page.evaluate(()=>JSON.stringify([state.profile.schedule,state.profile.duration]));
+    await act('page:habits');await page.locator('#journalform [name=sleep]').selectOption('tired');await page.locator('#journalform button[type=submit]').click();
+    await nav('today');assert.match(await text('.hero'),/Den pro odpočinek/);await act('page:coach');assert.match(await text('.coach-daily'),/po spánku cítíš unaveně/);
+    assert.equal(await page.evaluate(()=>JSON.stringify([state.profile.schedule,state.profile.duration])),before);
+    await act('page:habits');await page.locator('#journalform [name=sleep]').selectOption('rested');await page.locator('#journalform button[type=submit]').click();await nav('today');await act('page:coach');await act('coachdelete');
+  });
   await check('no uncaught page errors',async()=>assert.deepEqual(errors,[]));
   console.log(count+'/'+count+' browser checks passed');
  }finally{await browser.close()}
