@@ -206,7 +206,7 @@ nav button{min-width:0;min-height:56px;border-radius:15px;position:relative}nav 
 #profile-status:empty{display:none}#profile-status{font-size:13px;margin:10px 0 0;color:var(--text)}.profile-backups>summary:focus-visible,.plan-editor>summary:focus-visible{outline-offset:3px;border-radius:10px}.profile-backups #status,.profile-backups #encrypted-status{overflow-wrap:anywhere}
 
 /* 3.0.0 — optional adaptive coach onboarding */
-.coach-view{padding-top:calc(16px + env(safe-area-inset-top))}.coach-view .brand{gap:9px;margin-bottom:15px}.coach-view .brand-mark{width:37px;height:37px;border-radius:12px}.coach-view .brand-mark svg{width:28px;height:28px}.coach-view .page-header{margin-bottom:13px}.coach-view .page-header h1{font-size:clamp(28px,6.6vw,36px)}.coach-view .card{padding:14px;border-radius:19px}.coach-home-card{display:flex;align-items:center;gap:12px;background:linear-gradient(145deg,#39284e,#21172e)}.coach-home-card>.exercise-art{width:clamp(76px,25vw,130px);object-fit:contain;flex:none}.coach-home-card>div{min-width:0;flex:1}.coach-home-card .eyebrow{font-size:10px;margin-bottom:5px}.coach-home-card p{font-size:12px;margin:6px 0}.coach-home-card .wide{font-size:12px;padding:8px}.coach-intro .exercise-art{max-height:210px;object-fit:contain;margin-bottom:14px}.coach-intro .wide+.wide{margin-top:8px}.coach-question .bar{margin-bottom:18px}.coach-question h2{font-size:21px;line-height:1.35;margin:12px 0}.coach-options{display:grid;gap:8px;margin:14px 0}.coach-options button{text-align:left;padding:13px;min-height:48px}.coach-options button[aria-pressed=true]{background:#65488a;border-color:#e4c9ff}.coach-controls{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin:14px 0}.coach-view .muted{font-size:13px}.coach-summary{margin:12px 0}.coach-summary dt{font-size:12px;color:var(--muted);margin:10px 0 2px}.coach-summary dd{margin:0 0 8px;padding:7px 10px;border-radius:10px;background:#1a1325;font-size:14px}#coach-status:empty{display:none}#coach-status{font-size:13px;margin:12px 0}.coach-question .eyebrow{margin:0}.coach-question .row{gap:4px}@media(max-width:350px){.coach-home-card{gap:8px}.coach-home-card>.exercise-art{width:72px}.coach-question h2{font-size:19px}}
+.coach-view{padding-top:calc(16px + env(safe-area-inset-top))}.coach-view .brand{gap:9px;margin-bottom:15px}.coach-view .brand-mark{width:37px;height:37px;border-radius:12px}.coach-view .brand-mark svg{width:28px;height:28px}.coach-view .page-header{margin-bottom:13px}.coach-view .page-header h1{font-size:clamp(28px,6.6vw,36px)}.coach-view .card{padding:14px;border-radius:19px}.coach-intro .exercise-art{max-height:210px;object-fit:contain;margin-bottom:14px}.coach-intro .wide+.wide{margin-top:8px}.coach-question .bar{margin-bottom:18px}.coach-question h2{font-size:21px;line-height:1.35;margin:12px 0}.coach-options{display:grid;gap:8px;margin:14px 0}.coach-options button{text-align:left;padding:13px;min-height:48px}.coach-options button[aria-pressed=true]{background:#65488a;border-color:#e4c9ff}.coach-controls{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin:14px 0}.coach-view .muted{font-size:13px}.coach-summary{margin:12px 0}.coach-summary dt{font-size:12px;color:var(--muted);margin:10px 0 2px}.coach-summary dd{margin:0 0 8px;padding:7px 10px;border-radius:10px;background:#1a1325;font-size:14px}#coach-status:empty{display:none}#coach-status{font-size:13px;margin:12px 0}.coach-question .eyebrow{margin:0}.coach-question .row{gap:4px}@media(max-width:350px){.coach-question h2{font-size:19px}}
 
 /* 3.1.0 — optional discovery, no performance test */
 .coach-discovery{background:linear-gradient(145deg,#39284e,#21172e)}
@@ -225,17 +225,65 @@ nav button{min-width:0;min-height:56px;border-radius:15px;position:relative}nav 
 @media(max-width:350px){.coach-plan-day{gap:7px}.coach-plan-day>.exercise-art{width:64px}.coach-plan-day select{font-size:12px;padding-left:7px}}
 
 /* 3.3.0 — daily coach feedback */
-.coach-daily{background:linear-gradient(145deg,#493064,#251a35);border-color:#76549a}.coach-daily-art{display:flex;align-items:center;gap:12px;margin-bottom:12px}.coach-daily-art .exercise-art{width:clamp(72px,24vw,124px);object-fit:contain;flex:none}.coach-daily-art>div{flex:1;min-width:0}.coach-daily-art .eyebrow{font-size:10px;margin-bottom:5px}.coach-daily-art h2{font-size:19px;line-height:1.3;margin:0}.coach-daily-reasons p{font-size:14px;margin:6px 0}.coach-daily .wide{font-size:13px}
+.coach-tabs button:focus-visible{outline-offset:2px}.coach-plan [data-act=coachplanreset]{background:transparent;border-color:#795c94}.coach-plan #coach-plan-status{overflow-wrap:anywhere}
 
-/* 3.4.0 — premium personal coach experience */
-.coach-mark{display:grid;place-items:center;flex:none;width:62px;height:62px;border-radius:20px;background:linear-gradient(145deg,#ecdfff,#b28aef);color:#322047;box-shadow:0 6px 20px #160e2a66}.coach-mark svg{width:42px;height:42px}
-.coach-identity{display:flex;align-items:center;gap:12px}.coach-identity>div{flex:1;min-width:0}.coach-identity .eyebrow{font-size:10px;margin:0 0 5px}.coach-identity h2{margin:0 0 4px;font-size:19px}.coach-identity p{font-size:12px;margin:0}
-.home-view .coach-priority{display:block;background:linear-gradient(145deg,#493064,#251a35);border-color:#76549a;padding:14px}.coach-priority>.embedded-mood{margin:14px 0 8px;padding:0}.coach-priority>.embedded-mood h2{font-size:15px}.coach-priority>.embedded-mood .mood-options button{background:#39294d}.coach-priority>.embedded-mood .mood-options button[aria-pressed=true]{background:#684695}.coach-priority .primary{font-size:14px}
-.home-view .compact-recommendation{display:grid;grid-template-columns:minmax(0,100px) minmax(0,1fr);gap:12px;padding:14px;align-items:center}.home-view .compact-recommendation .exercise-art{grid-column:1;grid-row:1;width:100%;height:auto;max-height:none;object-fit:contain}.home-view .compact-recommendation .hero-copy{grid-column:2;grid-row:1}.home-view .compact-recommendation h2{font-size:18px;margin:4px 0}.home-view .compact-recommendation p{font-size:12px;margin:4px 0}.home-view .compact-recommendation .wide{font-size:12px;padding:7px}.home-view .compact-recommendation .eyebrow{font-size:9px;letter-spacing:1.3px}.home-view .compact-recommendation .pill{font-size:10px}
-.coach-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;padding:5px;border:1px solid #513c65;border-radius:15px;background:#1a1225;margin:12px 0}.coach-tabs button{font-size:13px;font-weight:650;padding:7px 4px;background:transparent;border-color:transparent}.coach-tabs button[aria-pressed=true]{background:#4b3264;border-color:#9673b5}
-.coach-welcome{background:linear-gradient(145deg,#493064,#251a35);border-color:#76549a}.coach-menu{display:grid;gap:8px}.coach-menu-item{display:flex;align-items:center;gap:10px;text-align:left;background:#30213f}.coach-menu-item svg{width:24px;height:24px;flex:none;color:var(--accent)}.coach-menu-item strong,.coach-menu-item small{display:block}.coach-menu-item strong{font-size:14px}.coach-menu-item small{font-size:12px}.coach-daily .wide+.wide{margin-top:7px}
-@media(min-width:560px){.coach-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}.home-view .compact-recommendation{grid-template-columns:minmax(0,150px) minmax(0,1fr)}}
-@media(max-width:350px){.home-view .compact-recommendation{grid-template-columns:76px minmax(0,1fr);gap:8px;padding:12px}.coach-mark{width:50px;height:50px}.coach-mark svg{width:34px;height:34px}}
-
-/* 3.4.1 — coach navigation and draft feedback */
-.coach-tabs button:focus-visible,.coach-menu-item:focus-visible{outline-offset:2px}.coach-plan [data-act=coachplanreset]{background:transparent;border-color:#795c94}.coach-plan #coach-plan-status{overflow-wrap:anywhere}
+/* BANGER COACH */
+.coach-art{display:block;max-width:100%;height:auto;object-fit:cover}
+.home-view .coach-priority{padding:0;overflow:hidden;background:#24182f;border-color:#65497f}
+.coach-home-banner{position:relative;display:grid;align-items:end;isolation:isolate;min-height:clamp(182px,47vw,240px);background:#24152f}
+.coach-home-banner .coach-art{position:absolute;inset:0 0 0 auto;width:70%;height:100%;object-position:center 21%;z-index:-2}
+.coach-home-banner::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#21142c 0%,#21142c 22%,#21142cbd 42%,transparent 71%),linear-gradient(0deg,#24182f 0%,transparent 46%)}
+.coach-home-copy{padding:20px 14px 14px}
+.coach-home-banner h2{font-size:clamp(27px,7vw,43px);font-weight:850;line-height:.96;letter-spacing:-.03em;margin:0 0 11px;color:#fff4ff}
+.coach-home-copy .primary{padding:7px 10px;font-size:12px;min-height:44px}
+.coach-home-advice{display:grid;grid-template-columns:clamp(68px,21vw,116px) minmax(0,1fr);align-items:center;gap:12px;margin:0 12px;padding:10px;border:1px solid #6b517f;border-radius:15px;background:#30213f}
+.coach-home-advice img{width:100%;border-radius:11px}
+.coach-advice-copy .eyebrow{font-size:9px;letter-spacing:1.2px;margin:0 0 3px}
+.coach-advice-copy h2{font-size:18px;line-height:1.25;margin:0 0 5px}
+.coach-advice-copy p{font-size:13px;color:#e3d8ed;margin:0 0 6px}
+.coach-advice-copy p:last-child{margin-bottom:0}
+.coach-duration{display:inline-block;font-size:11px;white-space:nowrap;color:#e8d1ff}
+.coach-action{font-size:12px;padding:6px 10px;color:#f0dfff;background:#3e2a53;border-color:#785992}
+.coach-priority .embedded-mood{margin:0;padding:10px 12px 9px}
+.coach-priority .embedded-mood h2{font-size:14px;margin:0}
+.coach-priority .embedded-mood .mood-options button{background:#332343}
+.coach-priority .embedded-mood .mood-options button[aria-pressed=true]{background:#684695}
+.coach-priority #home-mood-status{margin:4px 0 0}
+.coach-tabs,.coach-period{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px;border:1px solid #533f69;border-radius:15px;background:#1a1225;margin:12px 0}
+.coach-tabs button,.coach-period button{display:flex;align-items:center;justify-content:center;gap:5px;line-height:1.15;font-size:clamp(10px,2.95vw,13px);font-weight:680;padding:6px 3px;background:transparent;border-color:transparent}
+.coach-tabs svg{width:15px;height:15px;flex:none;color:#dfc4ff}
+.coach-tabs button[aria-pressed=true],.coach-period button[aria-pressed=true]{background:#4b3264;border-color:#9673b5}
+.coach-period{grid-template-columns:repeat(2,minmax(0,1fr))}
+.coach-view .coach-welcome,.coach-view .coach-review-head,.coach-view .coach-rest-settings{display:grid;grid-template-columns:clamp(76px,29vw,140px) minmax(0,1fr);align-items:center;gap:13px;padding:10px 14px 10px 10px;background:linear-gradient(135deg,#402c53,#251a34);border-color:#6a4e84}
+.coach-view .coach-welcome:not(.coach-welcome-new){display:block;padding:13px}
+.coach-welcome-new .coach-art,.coach-review-head .coach-art,.coach-rest-settings .coach-art{border-radius:13px;width:100%}
+.coach-identity{display:flex;align-items:center;gap:12px}
+.coach-art-avatar{width:60px;height:60px;border-radius:50%;border:1px solid #a87ed2;flex:none}
+.coach-welcome h2,.coach-rest-settings h2,.coach-review-head h2{font-size:19px;line-height:1.2;margin:0 0 5px}
+.coach-welcome p,.coach-review-head p{margin:0}
+.coach-welcome .coach-action{margin-top:8px}
+.coach-view .coach-daily{display:grid;grid-template-columns:clamp(66px,24vw,125px) minmax(0,1fr);align-items:start;gap:11px;background:linear-gradient(145deg,#382647,#241933);border-color:#664c82}
+.coach-daily img{width:100%;border-radius:12px}
+.coach-inline-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.coach-inline-actions button,.coach-rest-settings button,.coach-favorites button{font-size:12px;padding:6px 9px}
+.coach-knowledge h3,.coach-review h3{margin:16px 0 6px}
+.coach-edit-row{border-top:1px solid #49345d;padding:2px 0}
+.coach-edit-row summary,.coach-review-suggestion summary{cursor:pointer;min-height:44px;padding:9px 2px;color:#eee0fb;overflow-wrap:anywhere}
+.coach-edit-row summary strong{display:block;color:#dcc1fc;font-size:13px;font-weight:650;margin-left:15px}
+.coach-edit-row form{padding:0 8px 8px}
+.coach-edit-row .field{font-size:13px;margin:6px 0}
+.coach-edit-row .field select{min-width:0}
+.coach-edit-row summary:focus-visible,.coach-review-suggestion summary:focus-visible{outline:2px solid #e8d8ff;outline-offset:2px}
+.coach-review ul,.coach-favorites{list-style:none;padding:0;margin:0}
+.coach-review li,.coach-favorites li{border-bottom:1px solid #49345d;padding:6px 0;overflow-wrap:anywhere}
+.coach-review li small{display:block}
+.coach-favorites li{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.coach-review-suggestion{margin-top:12px;border-top:1px solid #715688}
+.coach-review-suggestion p{font-size:14px}
+.coach-question .coach-art-avatar{margin-bottom:10px}
+@media(min-width:560px){
+  .coach-tabs button{font-size:13px}
+  .coach-home-copy{padding-left:22px}
+  .coach-home-advice{margin:0 16px}
+  .coach-priority .embedded-mood{padding:12px 16px}
+}

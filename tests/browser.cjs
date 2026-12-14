@@ -4,7 +4,7 @@ const fs=require('node:fs/promises');
 const {chromium}=require('playwright');
 const url=process.env.APP_URL||'http://127.0.0.1:8765/';
 (async()=>{
- const browser=await chromium.launch({headless:true});
+ const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH||undefined});
  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,acceptDownloads:true});
  const page=await context.newPage();page.setDefaultTimeout(15000);
  const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('dialog',d=>d.accept());
@@ -48,8 +48,9 @@ const url=process.env.APP_URL||'http://127.0.0.1:8765/';
     await context.setOffline(true);
     try{
       await page.reload();
-      const scheduled=await page.evaluate(()=>coachDailyAdvice(state).rest?'breath':activityCovers[typeFor(todayIndex())]??'breath');
-      await image('.hero img',scheduled);
+      const scheduled=await page.evaluate(()=>coachDailyAdvice(state).activity);
+      if(scheduled)await image('.coach-home-advice .exercise-art',await page.evaluate(key=>activityCovers[key],scheduled));
+      else await page.locator('.coach-home-advice .coach-art-rest').evaluate(el=>el.decode());
       await nav('train');
       await act('trainsection:library');
       await act('clearsearch');
@@ -95,7 +96,7 @@ const url=process.env.APP_URL||'http://127.0.0.1:8765/';
       await act('trainsection:routines');await act('preview:walk');await act('start:walk');
       assert.ok(await page.locator('.session-art img').evaluate(el=>getComputedStyle(el).objectFit==='contain'));
       await act('end');await act('discard');
-      assert.ok(await page.locator('.hero img').evaluate(el=>getComputedStyle(el).objectFit==='contain'));
+      assert.ok(await page.locator('.coach-home-banner img').evaluate(el=>el.naturalWidth===560));
     }
     await page.setViewportSize({width:390,height:844});
   });
@@ -173,13 +174,14 @@ const url=process.env.APP_URL||'http://127.0.0.1:8765/';
     await act('coachanswer:begin');await act('coachnext');await act('coachanswer:comfortable');await act('coachnext');await act('coachanswer:both');await act('coachnext');await act('coachanswer:walk');await act('coachnext');await act('coachanswer:flex');await act('coachnext');
     const before=await page.evaluate(()=>JSON.stringify([state.profile.schedule,state.profile.duration]));
     await act('coachsection:overview');await act('page:habits');await page.locator('#journalform [name=sleep]').selectOption('tired');await page.locator('#journalform button[type=submit]').click();
-    await nav('today');assert.match(await text('.hero'),/Den pro odpočinek/);await act('page:coach');assert.match(await text('.coach-daily'),/po spánku cítíš unaveně/);
+    await nav('today');assert.match(await text('.coach-home-advice'),/Den pro odpočinek/);await act('page:coach');assert.match(await text('.coach-daily'),/po spánku cítíš unaveně/);
     assert.equal(await page.evaluate(()=>JSON.stringify([state.profile.schedule,state.profile.duration])),before);
     await act('page:habits');await page.locator('#journalform [name=sleep]').selectOption('rested');await page.locator('#journalform button[type=submit]').click();await nav('today');await act('page:coach');await act('coachsection:preferences');await act('coachdelete');
   });
   await check('coach-first home and compact coach center',async()=>{
     await nav('today');assert.equal(await page.locator('.home-mood').count(),1);assert.equal(await page.locator('.home-coach').count(),0);
-    assert.ok(await page.evaluate(()=>document.querySelector('.coach-priority').getBoundingClientRect().top<document.querySelector('.hero').getBoundingClientRect().top));
+    assert.equal(await page.locator('.coach-priority .coach-home-advice').count(),1);
+    assert.equal(await page.locator('.coach-home-banner .coach-art-portrait').count(),1);
     await act('page:coach');assert.equal(await page.locator('#discoveryform').count(),0);assert.equal(await page.locator('.coach-daily').count(),1);
     await act('coachsection:discovery');assert.equal(await page.locator('#discoveryform select').count(),4);
     await act('coachsection:overview');assert.equal(await page.locator('#discoveryform').count(),0);
@@ -196,6 +198,78 @@ const url=process.env.APP_URL||'http://127.0.0.1:8765/';
     assert.equal(await page.locator(selector).inputValue(),'');assert.equal(await page.evaluate(()=>JSON.stringify([state.profile.schedule,state.profile.duration])),before);
     await act('coachplanreset');assert.equal(await page.locator(selector).inputValue(),initial);
     await act('coachsection:preferences');await act('coachdelete');
+  });
+  await check('all six coach tabs fit at 320, 390 and 768 pixels',async()=>{
+    for(const width of [320,390,768]){
+      await page.setViewportSize({width,height:844});await nav('today');await act('page:coach');
+      for(const tab of ['overview','plan','preferences','discovery','knowledge','review']){
+        await act('coachsection:'+tab);
+        assert.equal(await page.locator('[data-act="coachsection:'+tab+'"]').getAttribute('aria-pressed'),'true');
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),width+' '+tab);
+      }
+    }
+    await page.setViewportSize({width:390,height:844});
+  });
+  await check('editable coach knowledge keeps individual answers and activity records',async()=>{
+    await nav('today');await act('page:coach');await act('coachsection:knowledge');
+    const edit=async(key,value,remove=false)=>{
+      const form=page.locator(`[data-coach-edit="${key}"]`);
+      const details=form.locator('..');
+      if(!await details.evaluate(el=>el.open))await details.locator('summary').click();
+      if(remove)await form.getByRole('button',{name:'Odstranit'}).click();
+      else{await form.locator('select').selectOption(value);await form.getByRole('button',{name:'Uložit'}).click()}
+    };
+    await edit('answer:experience','sometimes');await edit('answer:environment','both');
+    await edit('answer:experience',null,true);
+    await edit('discovery:chair','avoid');
+    await edit('rest','rest');
+    const index=await page.evaluate(()=>state.history.findIndex(h=>h.feel==='Příjemně'));
+    const record=await page.evaluate(i=>{const {feel,...rest}=state.history[i];return rest},index);
+    await edit('feel:'+index,'Nepohodlí');
+    await act('coachsection:review');
+    assert.match(await text('.coach-review'),/Procházka/);
+    assert.match(await text('.coach-review'),/Nepohodlí/);
+    assert.match(await text('.coach-review'),/Vstávání ze židle/);
+    await act('coachweek:-1');
+    assert.doesNotMatch(await text('.coach-review'),/Nepohodlí/);
+    await act('coachweek:0');
+    await act('coachsection:knowledge');await edit('feel:'+index,null,true);
+    await page.reload();await act('page:coach');await act('coachsection:knowledge');
+    assert.deepEqual(await page.evaluate(i=>({profile:state.profile.coach,rest:state.profile.coachRest,record:state.history[i],mirror:JSON.parse(localStorage.getItem(BACKUP_KEY)).history[i].feel}),index),
+      {profile:{experience:'skip',comfort:'skip',environment:'both',activity:'skip',time:'skip'},rest:'rest',record:{...record,feel:''},mirror:''});
+    await edit('rest',null,true);
+    assert.equal(await page.evaluate(()=>state.profile.coachRest),undefined);
+  });
+  await check('coach uses the same recommendation and time cap from home to timer',async()=>{
+    const isolated=await browser.newContext();
+    try{
+      const fresh=await isolated.newPage();
+      await fresh.goto(url);
+      await fresh.evaluate(()=>{
+        setCoach({experience:'sometimes',comfort:'comfortable',environment:'both',activity:'walk',time:'short'});
+        const schedule=Array(7).fill(null);schedule[todayIndex()]='walk';setSchedule(schedule);
+        render();
+      });
+      const heading=await fresh.locator('.coach-home-advice h2').innerText();
+      assert.match(heading,/Procházka 5 min/);
+      await fresh.locator('[data-act="page:coach"]').click();
+      assert.equal(await fresh.locator('.coach-daily h2').innerText(),heading);
+      await fresh.locator('[data-act="preparecoach"]').click();
+      assert.match(await fresh.locator('#activity-preview').innerText(),/5 min/);
+      await fresh.locator('[data-act="start:walk"]').click();
+      assert.equal(await fresh.locator('#timer').innerText(),'5:00');
+      assert.equal(await fresh.evaluate(()=>state.profile.duration),12);
+    }finally{await isolated.close()}
+  });
+  await check('all five coach illustrations are cached and available offline',async()=>{
+    await nav('today');await context.setOffline(true);
+    try{
+      await page.reload();
+      assert.equal(await page.locator('.coach-art-portrait').evaluate(async img=>{await img.decode();return img.naturalWidth}),560);
+      await act('page:coach');await act('coachsection:review');
+      assert.equal(await page.locator('.coach-art-review').evaluate(async img=>{await img.decode();return img.naturalWidth}),470);
+      assert.deepEqual(await page.evaluate(async()=>Promise.all(['avatar','portrait','rest','review','welcome'].map(async name=>(await fetch('./assets/coach/'+name+'.webp')).ok))),[true,true,true,true,true]);
+    }finally{await context.setOffline(false)}
   });
   await check('no uncaught page errors',async()=>assert.deepEqual(errors,[]));
   console.log(count+'/'+count+' browser checks passed');

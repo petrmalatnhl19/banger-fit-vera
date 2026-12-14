@@ -11,3 +11,11 @@ for (const file of ['app.js','style.css','manifest.webmanifest']) assert.ok(html
 const sw=fs.readFileSync('sw.js','utf8');
 for (const file of ['index.html','app.js','style.css','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png']) assert.ok(sw.includes('./'+file));
 console.log('PASS: JS syntax, manifest, app shell and offline asset references');
+const coachImages=['portrait','avatar','welcome','rest','review'];
+assert.ok(sw.includes('./assets/coach/'));
+for(const key of coachImages){
+  assert.ok(sw.includes("'"+key+"'"),'coach image in precache '+key);
+  const bytes=fs.readFileSync('assets/coach/'+key+'.webp');
+  assert.equal(bytes.toString('ascii',8,12),'WEBP');
+  assert.ok(bytes.length<30_000,'coach image budget '+key);
+}

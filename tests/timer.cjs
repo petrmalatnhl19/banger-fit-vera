@@ -140,4 +140,23 @@ check('adaptive history excludes recent discomfort and ignores future records',(
 check('daily coach responds to current journal without changing persistent plan',()=>{run("state=defaults();state.journal=[{day:'2026-12-14',mood:'',sleep:'tired',note:''}]");const before=run("JSON.stringify(state)");assert.equal(run("coachDailyAdvice(state,new Date(2026,11,14,12)).rest"),true);assert.ok(run("coachDailyAdvice(state,new Date(2026,11,14,12)).reasons.join(' ').includes('unaveně')"));assert.equal(run("JSON.stringify(state)"),before)});
 check('daily coach never treats absent or old journal entries as fatigue',()=>{run("state=defaults();state.journal=[{day:'2026-12-13',mood:'hard',sleep:'tired',note:''}]");assert.equal(run("coachDailyAdvice(state,new Date(2026,11,14,12)).rest"),false);assert.equal(run("coachDailyAdvice(state,new Date(2026,11,15,12)).rest"),true)});
 check('coach plan draft is only restored for matching valid proposal',()=>{run("state=defaults();state.profile.coach={experience:'begin',comfort:'comfortable',environment:'both',activity:'walk',time:'flex'}");assert.equal(run("(()=>{const p=coachPlanProposal(state.profile,state.check);const v=[...p.schedule];v[0]=null;return coachPlanValues(p,{key:coachPlanDraftKey(p),values:v})[0]})()"),null);assert.equal(run("(()=>{const p=coachPlanProposal(state.profile,state.check);return coachPlanValues(p,{key:'stale',values:Array(7).fill(null)})[0]})()"),'walk');assert.equal(run("(()=>{const p=coachPlanProposal(state.profile,state.check);return coachPlanValues(p,{key:coachPlanDraftKey(p),values:Array(7).fill('walk')})[1]})()"),null)});
+check('coach cannot substitute a more demanding preset or fill a rest day',()=>{
+  run("state=defaults();state.profile.coach={experience:'begin',comfort:'comfortable',environment:'both',activity:'strength',time:'short'}");
+  assert.equal(run("coachPlanProposal(state.profile,state.check).choices[6].join(',')"),'mobility');
+  assert.equal(run("(()=>{const p=coachPlanProposal(state.profile,state.check);return validCoachPlanValues(p,[...p.schedule.slice(0,6),'strength'])})()"),false);
+  assert.equal(run("coachPlanProposal(state.profile,state.check).choices[1].length"),0);
+});
+check('week review excludes future data, respects local week and tracks only dates of preference edits',()=>{
+  run("state=defaults();state.history=[{date:new Date(2026,11,13,23).toISOString(),type:'walk',seconds:10,feel:'Příjemně',finished:true},{date:new Date(2026,11,14,9).toISOString(),type:'mat',seconds:0,feel:'Nepohodlí',finished:false},{date:new Date(2026,11,14,22).toISOString(),type:'strength',seconds:10,feel:'Stejně',finished:true}];state.journal=[{day:'2026-12-14',mood:'good',sleep:'',note:''}];state.profile.coachChanges=[{key:'time',day:'2026-12-14'},{key:'rest',day:'2026-12-15'}]");
+  assert.equal(run("coachWeekSummary(state,new Date(2026,11,14,12)).history.map(h=>h.type).join(',')"),'mat');
+  assert.equal(run("coachWeekSummary(state,new Date(2026,11,14,12),-1).history.map(h=>h.type).join(',')"),'walk');
+  assert.equal(run("coachWeekSummary(state,new Date(2026,11,14,12)).changes.map(x=>x.key).join(',')"),'time');
+  assert.equal(run("coachRecentFeedback(state,new Date(2026,11,14,12)).tiredToday"),true);
+});
+check('legacy profiles still validate and new preferences participate in backup validation',()=>{
+  assert.equal(run("valid(defaults())"),true);
+  assert.equal(run("valid({...defaults(),profile:{...defaults().profile,coachRest:'rest',coachChanges:[{key:'experience',day:'2026-12-14'}]}})"),true);
+  assert.equal(run("valid({...defaults(),profile:{...defaults().profile,coachRest:'unexpected'}})"),false);
+  assert.equal(run("valid({...defaults(),profile:{...defaults().profile,coachChanges:[{key:'rest',day:'2026-02-31'}]}})"),false);
+});
 console.log(count+'/'+count+' checks passed');
