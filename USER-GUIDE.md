@@ -56,3 +56,6 @@ Na obrazovce Dnes nebo v Profilu otevři Můj trenér. Pět dobrovolných otáze
 
 ## Seznamovací aktivity 3.1.0
 V centru Můj trenér je dobrovolný přehled čtyř běžných druhů pohybu. Zaznamenává pouze vlastní dosavadní zkušenosti, nikoliv výkon, počet opakování nebo kondici. Každou položku lze vynechat. Záznamy se ukládají lokálně, jsou součástí záloh a lze je samostatně odstranit. Uložení nemění plán ani tréninkovou zátěž.
+
+## Osobní plán 3.2.0
+Po uložení dotazníku trenér zobrazí návrh opakujícího se týdenního rozpisu. Využívá pouze stávající dny, preference prostředí a pohybu, zkušenosti a časovou volbu. Nezvyšuje délku ani počet dnů. Při nepohodlí nebo zaznamenané bolesti nabízí odpočinek. Návrh lze upravit nebo odmítnout; změna plánu a případné zkrácení preferované délky nastanou jen po výslovném potvrzení. Nejde o zdravotní posouzení.
