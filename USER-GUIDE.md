@@ -1,0 +1,22 @@
+# Jak používat BANGER FIT – VĚRA
+
+Aplikace je dobrovolná pomůcka pro pohyb a pohodu, nikoliv lékařská služba.
+
+1. Otevři https://petrmalatnhl19.github.io/banger-fit-vera/ v prohlížeči.
+2. V Profilu zvol oslovení, délku aktivity a případné hlasové pokyny.
+3. V Plánu si vyber oblíbené aktivity nebo volno pro jednotlivé dny.
+4. V Tréninku vyber aktivitu podle pocitu. Časovač můžeš spustit, zastavit, přeskočit část nebo ukončit. Při bolesti či neobvyklých potížích necvič.
+5. Na obrazovce Dnes otevři Můj deník a návyky, pokud si chceš zaznamenat pocity.
+6. V Pokroku najdeš souhrny uložených záznamů.
+
+## Přidání na plochu
+
+V mobilním Chrome použij nabídku prohlížeče a možnost instalace aplikace nebo přidání na plochu (dostupnost závisí na zařízení). V Safari použij Sdílet → Přidat na plochu. První načtení vyžaduje internet. Pro aktualizaci zavři všechny otevřené instance a znovu aplikaci otevři s připojením.
+
+## Soukromí a záloha
+
+Záznamy jsou uloženy v prohlížeči, ne v GitHubu. Export z Profilu si ulož na bezpečné místo. Při vymazání dat prohlížeče zanikne hlavní záznam i místní kopie. Import nahrazuje existující záznamy až po potvrzení. Místní úložiště není šifrovaný trezor; na sdíleném zařízení může být dostupné dalším uživatelům.
+
+## Stav vydání
+
+1.0.0-rc.1 – kandidát stabilního vydání. Skutečné mobilní zařízení, instalaci, hlas a použitelnost je stále nutné ověřit. Cloudová synchronizace ani odborně ověřené animace nejsou zahrnuty.

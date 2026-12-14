@@ -1,0 +1,36 @@
+name: Banger Fit quality
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Static asset and syntax checks
+        run: node tests/static.cjs
+      - name: Regression tests
+        run: node tests/timer.cjs
+      - name: Install pinned browser test dependency
+        run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.66.0
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Browser and offline smoke tests
+        shell: bash
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > /tmp/banger-fit-http.log 2>&1 &
+          server=$!
+          trap 'kill "$server" 2>/dev/null || true' EXIT
+          for i in {1..15}; do
+            if curl -fsS http://127.0.0.1:8765/ >/dev/null; then break; fi
+            sleep 1
+          done
+          node tests/browser.cjs

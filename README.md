@@ -1,6 +1,6 @@
 # BANGER FIT – VĚRA
 
-Verze 0.9.0: samostatná česká mobilní wellness aplikace. Bez serveru, externích knihoven a sledování. Profil, plán, historie, 13 pohybových aktivit, časovač, dobrovolné hlasové pokyny a export/import. Nejde o zdravotnickou aplikaci. Cviky nejsou individuálně odborně posouzené. Ikony cviků jsou symboly, nikoli instruktážní animace.
+Verze 1.0.0-rc.1: samostatná česká mobilní wellness aplikace. Bez serveru, externích knihoven a sledování. Profil, plán, historie, 13 pohybových aktivit, časovač, dobrovolné hlasové pokyny a export/import. Nejde o zdravotnickou aplikaci. Cviky nejsou individuálně odborně posouzené. Ikony cviků jsou symboly, nikoli instruktážní animace.
 
 ## Spuštění
 `python -m http.server 8000` v adresáři projektu. Otevři http://localhost:8000. Pro PWA na telefonu je nutné HTTPS. Na GitHub Pages zvol Settings → Pages → Deploy from a branch → main → / (root). Po zveřejnění ověř instalaci na skutečném zařízení. Při aktualizaci změň název cache v sw.js. Data zůstávají v prohlížeči; používej export pro zálohu.
@@ -32,3 +32,6 @@ Při obnově z jediné čitelné kopie se tato kopie ponechá až do úspěšné
 
 ## 0.9.0
 Vlastní týdenní plán s volbou aktivity nebo volna pro každý den. Starší zálohy jsou kompatibilní a jejich rozložení se zachová. Volitelný český hlas s opakováním pokynu využívá pouze místní hlas, pokud ho zařízení nabízí; textový popis funguje vždy. Instruktážní animace nejsou součástí tohoto vydání.
+
+## 1.0.0-rc.1
+Kandidát stabilního vydání. Přidán [uživatelský návod](USER-GUIDE.md) a CI pro statické kontroly, regresní testy v Node.js a prohlížečové testy Chromium přes Playwright. GitHub Pages stále nasazuje z main nezávisle na CI. Úspěch skutečných CI běhů musí být ověřen; samotná přítomnost workflow neprokazuje funkčnost. Bez synchronizace a odborně ověřených animací.
