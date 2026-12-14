@@ -32,3 +32,6 @@ Náladu lze zaznamenat přímo na domovské obrazovce. Zrušení nálady neodstr
 
 ## Detaily domovské obrazovky (1.7.1)
 Klepnutím na den v kalendáři otevřeš přehled plánované aktivity a případných záznamů. Opakovaným klepnutím nebo křížkem jej zavřeš. Zobrazení nemění plán ani automaticky nespouští aktivitu.
+
+## Nová sekce Trénink (1.8.0)
+Přepínačem nahoře zvol Aktivity nebo Knihovnu. V Aktivitách je kontrola energie a bolesti, klepnutím na kartu otevřeš přípravu. Knihovna má vyhledávání, filtry a rozbalitelné karty s pomůckami. Zkratky z domovské obrazovky otevřou příslušnou kategorii přímo.
