@@ -23,4 +23,9 @@ check('calendar labels actual record and current day',()=>{const html=run("weekS
 check('feedback on discomfort recommends rest',()=>assert.ok(run("feedback('Nepohodlí')").includes('odlož')));
 check('feedback on fatigue permits rest',()=>assert.ok(run("feedback('Unaveně')").includes('odpočinek')));
 check('feedback does not automatically increase load',()=>assert.ok(run("feedback('Příjemně')").includes('nemusíš zvyšovat')));
+check('phase meter bounds',()=>{assert.equal(run('phaseRemaining(50,100)'),50);assert.equal(run('phaseRemaining(-2,100)'),0);assert.equal(run('phaseRemaining(120,100)'),100);assert.equal(run('phaseRemaining(10,0)'),0)});
+check('activity art for each activity',()=>assert.ok(run("Object.keys(activities).every(k=>activityArt(k).includes('<svg')&&activityArt(k).includes(activityPaths[k]))")));
+check('navigation icons present',()=>assert.ok(run("Object.keys(navPaths).length===5&&Object.keys(navPaths).every(k=>navIcon(k).includes('aria-hidden'))")));
+check('timer renders live indicator',()=>{run("state.check.pain=false;session=null;start('walk')");assert.ok(run("app.innerHTML.includes('phase-meter')"));assert.ok(run("app.innerHTML.includes('Časovač je pozastavený')"));});
+check('existing backup format remains valid',()=>assert.ok(run("valid(defaults())")));
 console.log(count+'/'+count+' checks passed');
