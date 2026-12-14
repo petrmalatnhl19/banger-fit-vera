@@ -1,6 +1,6 @@
 # BANGER FIT – VĚRA
 
-Verze 0.2.0: samostatná česká mobilní wellness aplikace. Bez serveru, externích knihoven a sledování. Profil, plán, historie, 13 pohybových aktivit, časovač, dobrovolné hlasové pokyny a export/import. Nejde o zdravotnickou aplikaci. Cviky nejsou individuálně odborně posouzené. Ikony cviků jsou symboly, nikoli instruktážní animace.
+Verze 0.3.0: samostatná česká mobilní wellness aplikace. Bez serveru, externích knihoven a sledování. Profil, plán, historie, 13 pohybových aktivit, časovač, dobrovolné hlasové pokyny a export/import. Nejde o zdravotnickou aplikaci. Cviky nejsou individuálně odborně posouzené. Ikony cviků jsou symboly, nikoli instruktážní animace.
 
 ## Spuštění
 `python -m http.server 8000` v adresáři projektu. Otevři http://localhost:8000. Pro PWA na telefonu je nutné HTTPS. Na GitHub Pages zvol Settings → Pages → Deploy from a branch → main → / (root). Po zveřejnění ověř instalaci na skutečném zařízení. Při aktualizaci změň název cache v sw.js. Data zůstávají v prohlížeči; používej export pro zálohu.
@@ -10,3 +10,6 @@ Verze 0.2.0: samostatná česká mobilní wellness aplikace. Bez serveru, extern
 
 ## 0.2.0
 Opravy časovače při hranicích fází, přeskakování a pozastavení; ochrana proti duplicitním intervalům; výchozí prázdné oslovení. Regresní test: `node tests/timer.cjs` (simulované hodiny, DOM a úložiště).
+
+## 0.3.0
+Kategorie knihovny, přehled před zahájením, následující část aktivity, ochrana před spuštěním neexistující nebo souběžné aktivity. Stále bez instruktážních animací a individuálního odborného posouzení.
