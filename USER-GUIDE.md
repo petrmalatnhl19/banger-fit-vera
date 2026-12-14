@@ -65,3 +65,6 @@ Dnešní doporučení využívá aktuální energii, záznam bolesti, dnešní n
 
 ## Trenérské centrum 3.4.0
 Na Dnes je trenér první kartou a nálada je její součástí. Dnešní doporučení používá stejná pravidla jako centrum trenéra. V centru jsou oddělené podsekce Přehled, Osobní plán, Preference a Zkušenosti. Návrh upřednostní oblíbenou aktivitu na jednom stávajícím dni a zachová další vhodné naplánované druhy pohybu. Nepřidává dny ani délku. Ilustrace návrhu reagují na výběr. Používá se nový grafický znak trenéra, nikoliv nový portrét.
+
+## Trenérské centrum 3.4.1
+Rozpracovaný návrh zůstává při přepínání podsekcí trenéra v paměti. Při změně vstupních údajů se neplatný návrh nepoužije. Tlačítko Obnovit původní návrh ruší rozpracované změny. Opuštění trenéra nebo obnovení stránky neuložené změny zruší. Uložení vyžaduje potvrzení.
