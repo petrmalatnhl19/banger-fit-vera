@@ -1,0 +1,38 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'cz.banger.fit.vera'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'cz.banger.fit.vera'
+        minSdk 28
+        targetSdk 35
+        versionCode 360
+        versionName '3.6.0-dev'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/webassets'))
+}
+dependencies { implementation 'androidx.webkit:webkit:1.12.1' }
+
+tasks.register('syncWebAssets', Sync) {
+    from(rootProject.projectDir.parentFile) {
+        include 'index.html', 'app.js', 'style.css', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'assets/exercises/*.webp', 'assets/coach/*.webp'
+        // Native assets are bundled; no PWA service worker is needed.
+        filesMatching('app.js') {
+            filter { line -> line.replace("if('serviceWorker' in navigator&&location.protocol!=='file:')", "if(false && 'serviceWorker' in navigator)") }
+        }
+    }
+    into(layout.buildDirectory.dir('generated/webassets/www'))
+    doLast {
+        def web = layout.buildDirectory.dir('generated/webassets/www').get().asFile
+        ['index.html','app.js','style.css'].each { name ->
+            if (!new File(web,name).isFile()) throw new GradleException("Missing bundled web asset: " + name)
+        }
+        if (fileTree(new File(web,'assets/exercises')).matching { include '*.webp' }.files.size() != 16) throw new GradleException('Expected 16 exercise images')
+        if (fileTree(new File(web,'assets/coach')).matching { include '*.webp' }.files.size() != 5) throw new GradleException('Expected 5 coach images')
+    }
+}
+tasks.named('preBuild').configure { dependsOn tasks.named('syncWebAssets') }
