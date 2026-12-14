@@ -15,4 +15,12 @@ check('preview is informative and pain blocks start button',()=>{run("state.chec
 check('unknown activity is rejected',()=>{run("state.check.pain=false;session=null;start('unknown')");assert.equal(run('session'),null)});
 check('concurrent start is rejected',()=>{run("start('walk');start('mat')");assert.equal(run('session.type'),'walk')});
 check('next phase label',()=>assert.equal(run("nextPhaseLabel([{key:'walk'}],0)"),'Závěrečné vyhodnocení'));
+check('week begins Monday and handles month boundary',()=>assert.equal(run("weekDay(0,new Date(2026,11,31,12)).getDate()"),28));
+check('week ends on Sunday across new year',()=>assert.equal(run("weekDay(6,new Date(2026,11,31,12)).getDate()"),3));
+check('weekly records exclude zero duration and next week',()=>{run("state.history=[{date:new Date(2026,11,28,12).toISOString(),type:'walk',seconds:120,feel:'Příjemně',finished:true},{date:new Date(2026,11,29,12).toISOString(),type:'walk',seconds:0,feel:'',finished:false},{date:new Date(2027,0,4,0).toISOString(),type:'walk',seconds:120,feel:'',finished:true}]");assert.equal(run("weekRecords(new Date(2026,11,31,12)).length"),1)});
+check('day record respects local date',()=>assert.equal(run("recordsForDay(0,new Date(2026,11,31,12)).length"),1));
+check('calendar labels actual record and current day',()=>{const html=run("weekStrip(new Date(2026,11,31,12))");assert.ok(html.includes('logged'));assert.ok(html.includes('aria-current="date"'))});
+check('feedback on discomfort recommends rest',()=>assert.ok(run("feedback('Nepohodlí')").includes('odlož')));
+check('feedback on fatigue permits rest',()=>assert.ok(run("feedback('Unaveně')").includes('odpočinek')));
+check('feedback does not automatically increase load',()=>assert.ok(run("feedback('Příjemně')").includes('nemusíš zvyšovat')));
 console.log(count+'/'+count+' checks passed');
