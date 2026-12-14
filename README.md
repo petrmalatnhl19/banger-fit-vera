@@ -1,6 +1,6 @@
 # BANGER FIT – VĚRA
 
-Verze 1.5.0: samostatná česká mobilní wellness aplikace. Bez serveru, externích knihoven a sledování. Profil, plán, historie, 16 položek knihovny pohybu, časovač, dobrovolné hlasové pokyny a export/import. Nejde o zdravotnickou aplikaci. Cviky nejsou individuálně odborně posouzené. Ikony cviků jsou symboly, nikoli instruktážní animace.
+Verze 1.6.0: samostatná česká mobilní wellness aplikace. Bez serveru, externích knihoven a sledování. Profil, plán, historie, 16 položek knihovny pohybu, časovač, dobrovolné hlasové pokyny a export/import. Nejde o zdravotnickou aplikaci. Cviky nejsou individuálně odborně posouzené. Ikony cviků jsou symboly, nikoli instruktážní animace.
 
 ## Spuštění
 `python -m http.server 8000` v adresáři projektu. Otevři http://localhost:8000. Pro PWA na telefonu je nutné HTTPS. Na GitHub Pages zvol Settings → Pages → Deploy from a branch → main → / (root). Po zveřejnění ověř instalaci na skutečném zařízení. Při aktualizaci změň název cache v sw.js. Data zůstávají v prohlížeči; používej export pro zálohu.
@@ -53,3 +53,6 @@ Sjednocený fialový vizuální systém, značka se SVG symbolem, datum na hlavn
 
 ## 1.5.0
 Přenosná heslem chráněná záloha: Web Crypto, AES-256-GCM, PBKDF2-SHA256 (600 000 iterací), náhodná sůl a IV. Heslo ani nešifrovaný obsah se nepřenášejí. Import vyžaduje platný formát, autentizované dešifrování, validaci dat a potvrzení. Místní data zůstávají nešifrovaná. Cloudová synchronizace zatím není nasazená; viz CLOUD-SECURITY.md. Testy skutečného šifrování jsou součástí nového Chromium CI, jeho výsledek je nutné ověřit.
+
+## 1.6.0
+Lokální trenérka: seznam pomůcek před aktivitou, dobrovolná kratší pětiminutová varianta (nemění uložený plán), pomůcky u aktuální části a možnost ručně zahajovat následující části. Bez navýšení zátěže. Supabase a automatická cloudová synchronizace nejsou součástí aktuálního směru projektu; šifrované ruční zálohy zůstávají. Formát dat beze změny.

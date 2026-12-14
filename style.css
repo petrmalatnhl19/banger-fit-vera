@@ -54,3 +54,6 @@ nav button{min-width:0;min-height:56px;border-radius:15px;position:relative}nav 
 
 /* 1.5.0 encrypted portable backup */
 .secure-card{border-color:#73558c}.secure-card form>.wide+.wide{margin-top:8px}.secure-card input[type=file]{font-size:13px;max-width:100%;overflow:hidden}.secure-card #encrypted-status:empty{display:none}
+
+/* 1.6.0 preparation and manual phases */
+.preparation{background:#21172e;border:1px solid #624b78;border-radius:16px;padding:14px;margin:12px 0}.preparation ul{padding-left:20px;margin:8px 0 12px;color:var(--text)}.preparation p:last-child{margin:0}.session-equipment{padding:10px 12px;background:#21172e;border-radius:12px;color:var(--muted);font-size:14px}.manual-phase{margin:16px 0 8px}

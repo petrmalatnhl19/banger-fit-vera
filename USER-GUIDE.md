@@ -23,3 +23,6 @@ Záznamy jsou uloženy v prohlížeči, ne v GitHubu. Export z Profilu si ulož 
 
 ## Šifrovaná přenosná záloha (1.5.0)
 V Profilu zvol samostatné heslo nejméně 14 znaků, bezpečně si ho ulož a vytvoř šifrovaný soubor. Pro obnovu vyber tento soubor, zadej stejné heslo a potvrď nahrazení místních údajů. Zapomenuté heslo nelze obnovit. Soubor si můžeš bezpečně uložit mimo prohlížeč; cloudový účet zatím není aktivní. Běžné místní úložiště zůstává nešifrované.
+
+## Pohodlnější trénink (1.6.0)
+Před aktivitou se zobrazí pomůcky a čas. Můžeš zvolit kratší variantu, aniž se změní profil. V časovači lze zapnout pauzu po každé části. Novou část spustíš až podle vlastního pocitu. Aplikace zůstává bez cloudového účtu a bez Supabase.

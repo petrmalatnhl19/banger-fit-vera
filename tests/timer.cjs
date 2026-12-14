@@ -90,4 +90,10 @@ check('journal uses shared card design',()=>assert.ok(run("habits().includes('jo
 check('encrypted passphrase length boundaries',()=>{assert.equal(run("validPassphrase('x'.repeat(13))"),false);assert.ok(run("validPassphrase('x'.repeat(14))"));assert.equal(run("validPassphrase('x'.repeat(257))"),false)});
 check('invalid encrypted envelope rejected',()=>{assert.equal(run("validEnvelope({format:ENC_FORMAT})"),false);assert.equal(run("validEnvelope(null)"),false)});
 check('encrypted panel does not claim cloud is active',()=>assert.ok(run("encryptedPanel().includes('Cloudová synchronizace není aktivní')")));
+check('equipment is deduplicated and unknown routine is empty',()=>{assert.equal(run("routineEquipment('unknown').length"),0);assert.ok(run("routineEquipment('mat').includes('Podložka')"));assert.equal(run("routineEquipment('mat').filter(x=>x==='Podložka').length"),1)});
+check('short option does not change preferred duration',()=>{run("pause();session=null;state=defaults();state.profile.duration=15;start('walk',true)");assert.equal(run("session.left"),300);assert.equal(run("state.profile.duration"),15)});
+check('short option still obeys pain guard',()=>{run("session=null;state.check.pain=true;start('walk',true)");assert.equal(run("session"),null);run("state.check.pain=false")});
+check('short option is hidden when already five minutes',()=>{run("state.profile.duration=5");assert.equal(run("activityPreview('walk').includes('startshort:walk')"),false)});
+check('manual phase stops after current phase',()=>{run("session=null;start('strength');session.autoContinue=false;resume()");now+=run('session.left')*1000;run('updateClock()');assert.equal(run('session.index'),1);assert.equal(run('session.running'),false);assert.equal(active.size,0)});
+check('manual phase can resume explicitly',()=>{run('resume()');assert.equal(run('session.running'),true);run('pause();session=null')});
 console.log(count+'/'+count+' checks passed');
