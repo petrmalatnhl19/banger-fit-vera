@@ -8,7 +8,7 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
@@ -22,7 +22,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.13'
-      - run: gradle -p android :app:assembleDebug :app:lintDebug --no-daemon
+      - run: gradle -p android :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug --no-daemon --max-workers=2
       - uses: actions/upload-artifact@v4
         with:
           name: banger-fit-android-dev
@@ -40,9 +40,11 @@ jobs:
           api-level: 35
           target: google_apis
           arch: x86_64
+          cores: 2
+          ram-size: 2048M
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
-          script: gradle -p android :app:connectedDebugAndroidTest --no-daemon
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          script: bash android/ci/emulator-test.sh
       - name: Upload instrumentation results
         if: always()
         uses: actions/upload-artifact@v4
@@ -51,5 +53,6 @@ jobs:
           path: |
             android/app/build/outputs/androidTest-results/connected/
             android/app/build/reports/androidTests/connected/
+            android/build/emulator-diagnostics/
           if-no-files-found: warn
           retention-days: 7
