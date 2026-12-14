@@ -53,3 +53,6 @@ Při neúspěšném zápisu profilu zůstává původní nastavení a aplikace z
 
 ## Trenér 3.0.0
 Na obrazovce Dnes nebo v Profilu otevři Můj trenér. Pět dobrovolných otázek lze zodpovědět nebo přeskočit. Odpovědi se uloží pouze po potvrzení, zůstávají místně a jsou součástí exportu. Lze je upravit či odstranit. Dotazník není posouzení kondice a nemění plán ani tréninkovou zátěž. Generování plánu a adaptace nejsou v této verzi součástí.
+
+## Seznamovací aktivity 3.1.0
+V centru Můj trenér je dobrovolný přehled čtyř běžných druhů pohybu. Zaznamenává pouze vlastní dosavadní zkušenosti, nikoliv výkon, počet opakování nebo kondici. Každou položku lze vynechat. Záznamy se ukládají lokálně, jsou součástí záloh a lze je samostatně odstranit. Uložení nemění plán ani tréninkovou zátěž.
