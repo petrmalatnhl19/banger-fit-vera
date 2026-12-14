@@ -111,4 +111,7 @@ check('training switches between compact routines and library',()=>{run("trainSe
 check('all four routines remain accessible',()=>assert.equal(run("routineCards().match(/data-act=\"preview:/g).length"),4));
 check('library cards contain category artwork and equipment',()=>{run("libraryFilter='all';libraryQuery=''");assert.ok(run("libraryView().includes('library-copy')&&libraryView().includes('Stabilní židle')"));assert.equal(run("Object.keys(exercise).every(k=>libraryItemArt(k).includes('<svg'))"),true)});
 check('energy panel retains pain guard and all options',()=>{run("state.check.pain=true");assert.ok(run("energyPanel().includes('Dnes aktivitu raději vynech')"));assert.equal(run("energyPanel().match(/data-act=\"energy:/g).length"),3);run("state.check.pain=false")});
+check('all sixteen exercises have distinct decorative symbols',()=>assert.equal(run("new Set(Object.keys(exercise).map(libraryItemArt)).size"),16));
+check('library live results contain count and independent favorite controls',()=>{run("libraryFilter='all';libraryQuery='chuze'");assert.equal(run("libraryResults().match(/data-exercise=/g).length"),1);assert.ok(run("libraryResults().includes('data-act=\"favorite:walk\"')"));assert.equal(run("libraryView().includes('type=\"submit\"')"),false);run("libraryQuery=''")});
+check('detail includes larger exercise artwork',()=>assert.ok(run("exerciseCard('chair').includes('exercise-detail-art')&&exerciseCard('chair').includes('Stabilní židle')")));
 console.log(count+'/'+count+' checks passed');

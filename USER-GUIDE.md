@@ -35,3 +35,6 @@ Klepnutím na den v kalendáři otevřeš přehled plánované aktivity a příp
 
 ## Nová sekce Trénink (1.8.0)
 Přepínačem nahoře zvol Aktivity nebo Knihovnu. V Aktivitách je kontrola energie a bolesti, klepnutím na kartu otevřeš přípravu. Knihovna má vyhledávání, filtry a rozbalitelné karty s pomůckami. Zkratky z domovské obrazovky otevřou příslušnou kategorii přímo.
+
+## Knihovna 1.8.1
+Výsledky se mění při psaní. Hvězdička vedle karty přidává nebo odebírá oblíbené, šipka rozbaluje popis. Kategorie mají vlastní jemné odstíny.

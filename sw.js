@@ -1,4 +1,4 @@
-const CACHE='banger-fit-vera-v20';
+const CACHE='banger-fit-vera-v21';
 const ASSETS=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 const SHELL=new Set(ASSETS.map(path=>new URL(path,self.registration.scope).href));
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS.map(path=>new Request(path,{cache:'reload'})))))});

@@ -65,3 +65,6 @@ Doladění domovské obrazovky podle snímků telefonu: ozubené kolečko, fialo
 
 ## 1.8.0
 Redesign Tréninku: oddělené přepínání Aktivity/Knihovna, kompaktní karty s rozbalením, grafické ukazatele energie, jednotné dekorativní ikony a stručný přehled pomůcek v knihovně. Zachované vyhledávání, filtry, oblíbené, ochrana při bolesti, časovač a místní data. Knihovna má stále 16 položek, bez změny délky či náročnosti aktivit.
+
+## 1.8.1
+Okamžité vyhledávání bez ztráty fokusu, 16 unikátních dekorativních SVG symbolů, jemné barvy kategorií, oblíbené přímo na kartě a větší symbol v detailu. Počet výsledků se zobrazuje pouze jednou v knihovně. Bez změny tréninkového plánu nebo dat. Symboly nejsou instruktážní ilustrace.
