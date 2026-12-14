@@ -44,3 +44,6 @@ Přehled sedmi dnů používá stejné ilustrace jako Trénink. Dnešní den je 
 
 ## Pokrok a deník 2.0.0
 Přehled obsahuje samostatné karty nálady, pocitu po spánku, posledních poznámek a historie pohybu s ilustracemi. Období lze přepnout na týden, měsíc nebo celou historii. Chybějící záznamy se nehodnotí. Záznamy jsou dobrovolné, žádná skóre ani cílové hodnoty nejsou přidány.
+
+## Profil 2.1.0
+Osobní karta a nastavení zůstávají na hlavní obrazovce Profilu. Běžné i šifrované zálohy a smazání místních dat najdeš v rozbalitelné sekci Soukromí a zálohy. Pokud aplikace nalezne obnovitelnou místní kopii, sekce se otevře automaticky. Exportované soubory musíš případně odstranit samostatně. Bez účtu a bez cloudové databáze.
