@@ -41,3 +41,6 @@ Výsledky se mění při psaní. Hvězdička vedle karty přidává nebo odebír
 
 ## Týdenní plán 1.9.0
 Přehled sedmi dnů používá stejné ilustrace jako Trénink. Dnešní den je zvýrazněný a případné záznamy jsou zobrazené odděleně od plánu. Chceš-li změnit opakující se týdenní rozpis, rozbal Upravit týdenní plán a potvrď Uložit plán. Délka se mění v Profilu. Odpočinek zůstává plnohodnotnou volbou.
+
+## Pokrok a deník 2.0.0
+Přehled obsahuje samostatné karty nálady, pocitu po spánku, posledních poznámek a historie pohybu s ilustracemi. Období lze přepnout na týden, měsíc nebo celou historii. Chybějící záznamy se nehodnotí. Záznamy jsou dobrovolné, žádná skóre ani cílové hodnoty nejsou přidány.
