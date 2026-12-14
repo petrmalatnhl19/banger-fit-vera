@@ -1,6 +1,6 @@
 # BANGER FIT – VĚRA
 
-Verze 1.0.0-rc.1: samostatná česká mobilní wellness aplikace. Bez serveru, externích knihoven a sledování. Profil, plán, historie, 13 pohybových aktivit, časovač, dobrovolné hlasové pokyny a export/import. Nejde o zdravotnickou aplikaci. Cviky nejsou individuálně odborně posouzené. Ikony cviků jsou symboly, nikoli instruktážní animace.
+Verze 1.0.0: samostatná česká mobilní wellness aplikace. Bez serveru, externích knihoven a sledování. Profil, plán, historie, 13 pohybových aktivit, časovač, dobrovolné hlasové pokyny a export/import. Nejde o zdravotnickou aplikaci. Cviky nejsou individuálně odborně posouzené. Ikony cviků jsou symboly, nikoli instruktážní animace.
 
 ## Spuštění
 `python -m http.server 8000` v adresáři projektu. Otevři http://localhost:8000. Pro PWA na telefonu je nutné HTTPS. Na GitHub Pages zvol Settings → Pages → Deploy from a branch → main → / (root). Po zveřejnění ověř instalaci na skutečném zařízení. Při aktualizaci změň název cache v sw.js. Data zůstávají v prohlížeči; používej export pro zálohu.
@@ -35,3 +35,6 @@ Vlastní týdenní plán s volbou aktivity nebo volna pro každý den. Starší 
 
 ## 1.0.0-rc.1
 Kandidát stabilního vydání. Přidán [uživatelský návod](USER-GUIDE.md) a CI pro statické kontroly, regresní testy v Node.js a prohlížečové testy Chromium přes Playwright. GitHub Pages stále nasazuje z main nezávisle na CI. Úspěch skutečných CI běhů musí být ověřen; samotná přítomnost workflow neprokazuje funkčnost. Bez synchronizace a odborně ověřených animací.
+
+## 1.0.0
+První webové vydání po ověření RC1. [CI RC1](https://github.com/petrmalatnhl19/banger-fit-vera/actions/runs/49253250401): statické kontroly PASS, 60/60 Node regresních kontrol, 9/9 Chromium kontrol včetně offline načtení. [Nasazení RC1](https://github.com/petrmalatnhl19/banger-fit-vera/actions/runs/49253246587): success. Vydání mění označení verze, cache a dokumentaci, nikoli funkční logiku. Nový CI běh a nasazení se ověřují samostatně. Fyzický telefon, instalace a skutečný český hlas dosud nebyly ověřeny; cloudová synchronizace ani odborně ověřené animace nejsou zahrnuty. GitHub Pages z main není blokován výsledkem CI.

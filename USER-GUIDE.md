@@ -19,4 +19,4 @@ Záznamy jsou uloženy v prohlížeči, ne v GitHubu. Export z Profilu si ulož 
 
 ## Stav vydání
 
-1.0.0-rc.1 – kandidát stabilního vydání. Skutečné mobilní zařízení, instalaci, hlas a použitelnost je stále nutné ověřit. Cloudová synchronizace ani odborně ověřené animace nejsou zahrnuty.
+1.0.0 – první webové vydání po úspěšných regresních a Chromium testech kandidáta RC1. Skutečné mobilní zařízení, instalaci, hlas a použitelnost je stále nutné ověřit. Cloudová synchronizace ani odborně ověřené animace nejsou zahrnuty.
