@@ -26,3 +26,6 @@ V Profilu zvol samostatné heslo nejméně 14 znaků, bezpečně si ho ulož a v
 
 ## Pohodlnější trénink (1.6.0)
 Před aktivitou se zobrazí pomůcky a čas. Můžeš zvolit kratší variantu, aniž se změní profil. V časovači lze zapnout pauzu po každé části. Novou část spustíš až podle vlastního pocitu. Aplikace zůstává bez cloudového účtu a bez Supabase.
+
+## Nová sekce Dnes (1.7.0)
+Náladu lze zaznamenat přímo na domovské obrazovce. Zrušení nálady neodstraní poznámku ani údaj o spánku. Rychlé odkazy vedou do deníku, oblíbených, relaxace a plánu. Preference najdeš v profilu přes ikonu nastavení.

@@ -96,4 +96,11 @@ check('short option still obeys pain guard',()=>{run("session=null;state.check.p
 check('short option is hidden when already five minutes',()=>{run("state.profile.duration=5");assert.equal(run("activityPreview('walk').includes('startshort:walk')"),false)});
 check('manual phase stops after current phase',()=>{run("session=null;start('strength');session.autoContinue=false;resume()");now+=run('session.left')*1000;run('updateClock()');assert.equal(run('session.index'),1);assert.equal(run('session.running'),false);assert.equal(active.size,0)});
 check('manual phase can resume explicitly',()=>{run('resume()');assert.equal(run('session.running'),true);run('pause();session=null')});
+check('home shortcuts provide four working action identifiers',()=>assert.ok(run("['page:habits','openlibrary:favorites','openlibrary:rest','page:plan'].every(x=>homeShortcuts().includes(x))")));
+check('home settings moves preference form to profile',()=>{assert.equal(run("today().includes('preferencesform')"),false);assert.ok(run("profile().includes('preferencesform')&&today().includes('Nastavení profilu')"))});
+check('home mood preserves existing sleep and note',()=>{store.clear();run("state=defaults();observedRaw=null;storageKind='new';session=null;setJournal({day:localDay(),mood:'neutral',sleep:'rested',note:'keep'})");assert.equal(run("setHomeMood('good')"),true);assert.equal(run("journalEntry().note"),'keep');assert.equal(run("journalEntry().sleep"),'rested');assert.equal(run("journalEntry().mood"),'good')});
+check('clearing home mood preserves remaining journal data',()=>{assert.equal(run("setHomeMood('')"),true);assert.equal(run("journalEntry().note"),'keep');assert.equal(run("journalEntry().mood"),'')});
+check('failed home mood save does not alter journal',()=>{failPrimary=true;assert.equal(run("setHomeMood('hard')"),false);failPrimary=false;assert.equal(run("journalEntry().mood"),'')});
+check('invalid home mood does not change data',()=>assert.equal(run("setHomeMood('unknown')"),false));
+check('home mood restores persisted selection',()=>{assert.equal(run("setHomeMood('neutral')"),true);assert.ok(run("homeMood().includes('data-act=\"homemood:neutral\" aria-pressed=\"true\"')"));assert.equal(run("decodeState(localStorage.getItem(KEY)).journal[0].mood"),'neutral')});
 console.log(count+'/'+count+' checks passed');

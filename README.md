@@ -1,6 +1,6 @@
 # BANGER FIT – VĚRA
 
-Verze 1.6.0: samostatná česká mobilní wellness aplikace. Bez serveru, externích knihoven a sledování. Profil, plán, historie, 16 položek knihovny pohybu, časovač, dobrovolné hlasové pokyny a export/import. Nejde o zdravotnickou aplikaci. Cviky nejsou individuálně odborně posouzené. Ikony cviků jsou symboly, nikoli instruktážní animace.
+Verze 1.7.0: samostatná česká mobilní wellness aplikace. Bez serveru, externích knihoven a sledování. Profil, plán, historie, 16 položek knihovny pohybu, časovač, dobrovolné hlasové pokyny a export/import. Nejde o zdravotnickou aplikaci. Cviky nejsou individuálně odborně posouzené. Ikony cviků jsou symboly, nikoli instruktážní animace.
 
 ## Spuštění
 `python -m http.server 8000` v adresáři projektu. Otevři http://localhost:8000. Pro PWA na telefonu je nutné HTTPS. Na GitHub Pages zvol Settings → Pages → Deploy from a branch → main → / (root). Po zveřejnění ověř instalaci na skutečném zařízení. Při aktualizaci změň název cache v sw.js. Data zůstávají v prohlížeči; používej export pro zálohu.
@@ -56,3 +56,6 @@ Přenosná heslem chráněná záloha: Web Crypto, AES-256-GCM, PBKDF2-SHA256 (6
 
 ## 1.6.0
 Lokální trenérka: seznam pomůcek před aktivitou, dobrovolná kratší pětiminutová varianta (nemění uložený plán), pomůcky u aktuální části a možnost ručně zahajovat následující části. Bez navýšení zátěže. Supabase a automatická cloudová synchronizace nejsou součástí aktuálního směru projektu; šifrované ruční zálohy zůstávají. Formát dat beze změny.
+
+## 1.7.0
+Přepracovaná domovská obrazovka podle snímků telefonu: kompaktní záhlaví, grafika hlavní karty, menší kalendář, rychlé odkazy a dobrovolný výběr nálady přímo do deníku. Tři volby odpovídají existujícímu datovému formátu; poznámky a spánek se zachovají. Preference jsou v profilu. Bez nové databáze nebo změny tréninkového plánu.
