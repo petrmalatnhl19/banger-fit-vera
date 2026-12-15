@@ -48,6 +48,25 @@ public class AndroidSmokeTest {
     private static void ready(ActivityScenario<MainActivity> scenario) throws Exception {
         waitTrue(scenario, "document.readyState==='complete' && document.querySelectorAll('#nav button').length===5 && typeof encryptBackup==='function'");
     }
+    @Test public void healthAvailabilityWithoutPermissions() throws Exception {
+        android.content.Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
+        android.content.pm.PackageInfo info = context.getPackageManager().getPackageInfo(
+            context.getPackageName(), android.content.pm.PackageManager.GET_PERMISSIONS);
+        if (info.requestedPermissions != null) {
+            for (String permission : info.requestedPermissions) {
+                assertFalse("Unexpected health permission: " + permission,
+                    permission.startsWith("android.permission.health."));
+                assertFalse("Unexpected internet permission", permission.equals("android.permission.INTERNET"));
+            }
+        }
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            ready(scenario);
+            js(scenario, "document.querySelector('[data-page=profile]').click()");
+            waitTrue(scenario, "!!document.querySelector('#health-status-check') && !document.querySelector('#health-status-check').disabled");
+            js(scenario, "document.querySelector('#health-status-check').click()");
+            waitTrue(scenario, "['Health Connect je dostupný. Import zatím není povolen.','Health Connect chybí nebo potřebuje aktualizaci.','Health Connect není v tomto zařízení dostupný.'].includes(document.querySelector('#health-status-result')?.textContent)");
+        }
+    }
     @Test public void offlineShellAndProfile() throws Exception {
         try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
             ready(scenario);
