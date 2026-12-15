@@ -28,7 +28,7 @@ jobs:
         run: |
           set -o pipefail
           for attempt in 1 2 3; do
-            if gradle -p android :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug --no-daemon --max-workers=2 2>&1 | tee /tmp/android-build.log; then
+            if gradle -p android :app:assembleDebug :app:assembleDebugAndroidTest :app:lintDebug :app:testDebugUnitTest --no-daemon --max-workers=2 2>&1 | tee /tmp/android-build.log; then
               exit 0
             fi
             if ! grep -Eq 'status code 429|Too Many Requests' /tmp/android-build.log || [ "$attempt" -eq 3 ]; then
@@ -36,6 +36,14 @@ jobs:
             fi
             sleep "$((attempt * 60))"
           done
+      - name: Upload local unit test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: banger-fit-android-unit-results
+          path: android/app/build/test-results/testDebugUnitTest/
+          if-no-files-found: warn
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: banger-fit-android-dev
