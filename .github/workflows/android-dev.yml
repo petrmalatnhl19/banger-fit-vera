@@ -1,7 +1,7 @@
 name: Android development build
 on:
   push:
-    branches: ['engineering/android-health-connect']
+    branches: ['engineering/android-health-connect', 'engineering/health-connect-availability']
     paths: ['android/**', '.github/workflows/android-dev.yml', 'app.js', 'style.css', 'index.html', 'assets/**']
   workflow_dispatch:
 permissions:
