@@ -22,6 +22,9 @@ run_case() {
 }
 run_case seedUpgradeFixture
 adb shell am force-stop "$pkg"
+# Require persistence across a cold launch before changing the APK.
+run_case verifyBeforeUpgradeFixture
+adb shell am force-stop "$pkg"
 # No uninstall, no clear-data, no downgrade or signature override.
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk | tee "$out/update-install.txt"
 grep -Fxq 'Success' "$out/update-install.txt"

@@ -170,16 +170,35 @@ public class AndroidSmokeTest {
             js(scenario, "localStorage.removeItem('__banger_android_test')");
         }
     }
+    private static void assertUpgradeFixture(ActivityScenario<MainActivity> scenario) throws Exception {
+        assertEquals("Primary storage is readable", "true", js(scenario, "storageKind==='primary'"));
+        assertEquals("Profile name retained", "true", js(scenario, "state.profile.name==='SYNTHETIC UPGRADE'"));
+        assertEquals("Profile duration retained", "true", js(scenario, "state.profile.duration===10"));
+        assertEquals("Favourites retained", "true", js(scenario, "state.profile.favorites.includes('breath')"));
+        assertEquals("Notes retained", "true", js(scenario, "state.notes==='synthetic upgrade fixture'"));
+        assertEquals("Primary and mirror retained", "true", js(scenario, "localStorage.getItem(KEY)!==null&&localStorage.getItem(KEY)===localStorage.getItem(BACKUP_KEY)"));
+    }
     @Test public void seedUpgradeFixture() throws Exception {
         try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
             ready(scenario);
             assertEquals("true", js(scenario, "(()=>{state.profile.name='SYNTHETIC UPGRADE';state.profile.duration=10;state.profile.favorites=['breath'];state.notes='synthetic upgrade fixture';return save()&&localStorage.getItem(KEY)===localStorage.getItem(BACKUP_KEY)})()"));
+            // WebView localStorage can buffer disk writes. Keep the process alive
+            // before stopping it, then require a separate cold-launch check.
+            Thread.sleep(8000);
+            assertUpgradeFixture(scenario);
+        }
+    }
+    @Test public void verifyBeforeUpgradeFixture() throws Exception {
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            ready(scenario);
+            assertUpgradeFixture(scenario);
+            assertEquals(400L, InstrumentationRegistry.getInstrumentation().getTargetContext().getPackageManager().getPackageInfo("cz.banger.fit.vera",0).getLongVersionCode());
         }
     }
     @Test public void verifyUpgradeFixture() throws Exception {
         try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
             ready(scenario);
-            assertEquals("true", js(scenario, "state.profile.name==='SYNTHETIC UPGRADE'&&state.profile.duration===10&&state.profile.favorites.includes('breath')&&state.notes==='synthetic upgrade fixture'&&storageKind==='primary'&&localStorage.getItem(KEY)===localStorage.getItem(BACKUP_KEY)"));
+            assertUpgradeFixture(scenario);
             assertEquals(401L, InstrumentationRegistry.getInstrumentation().getTargetContext().getPackageManager().getPackageInfo("cz.banger.fit.vera",0).getLongVersionCode());
             js(scenario, "document.querySelector('[data-page=profile]').click()");
             waitTrue(scenario, "document.querySelector('.profile-about .pill')?.textContent==='Verze 4.0.0-rc.2'");
