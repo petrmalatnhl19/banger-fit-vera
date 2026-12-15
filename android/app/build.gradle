@@ -1,7 +1,7 @@
 plugins { id 'com.android.application' }
 android {
     namespace 'cz.banger.fit.vera'
-    compileSdk 35
+    compileSdk 36
     defaultConfig {
         applicationId 'cz.banger.fit.vera'
         minSdk 28
