@@ -1,0 +1,49 @@
+name: Android signing rehearsal
+on:
+  push:
+    branches: ['engineering/health-connect-consent']
+    paths: ['android/ci/sign-release.sh', '.github/workflows/android-signing-rehearsal.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4.0.3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+          cache-read-only: false
+      - name: Build unsigned release
+        run: gradle -p android :app:assembleRelease --no-daemon --max-workers=2
+      - name: Rehearse with disposable certificate only
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          bash -n android/ci/sign-release.sh
+          temp="$(mktemp -d)"
+          trap 'rm -rf -- "$temp"' EXIT
+          export BANGER_STORE_PASSWORD="$(openssl rand -hex 24)"
+          export BANGER_KEY_PASSWORD="$BANGER_STORE_PASSWORD"
+          keytool -genkeypair -storetype PKCS12 -keystore "$temp/test.p12" -alias rehearsal -keyalg RSA -keysize 2048 -validity 2 -dname 'CN=BANGER disposable test' -storepass:env BANGER_STORE_PASSWORD -keypass:env BANGER_KEY_PASSWORD
+          expected="$(keytool -exportcert -keystore "$temp/test.p12" -alias rehearsal -storepass:env BANGER_STORE_PASSWORD | sha256sum | cut -d' ' -f1)"
+          apk=android/app/build/outputs/apk/release/app-release-unsigned.apk
+          bash android/ci/sign-release.sh "$apk" "$temp/test.apk" "$temp/test.p12" rehearsal "$expected"
+          if bash android/ci/sign-release.sh "$apk" "$temp/wrong.apk" "$temp/test.p12" rehearsal "$(printf '0%.0s' {1..64})"; then
+            echo 'Unexpected certificate accepted' >&2
+            exit 1
+          fi
+          test ! -e "$temp/wrong.apk"
+          echo 'REHEARSAL PASS: signed release verified; incorrect certificate rejected.'
