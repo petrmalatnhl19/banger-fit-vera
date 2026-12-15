@@ -37,3 +37,8 @@ d75e34ca5cba14271cb928f9297b1180539c883e23e5d5198906467d3bd15c64
 The archive and embedded APK passed ZIP CRC checks. APK checksum matches SHA256SUMS.txt. Source commit matches the tested candidate; versionCode 400, versionName 4.0.0-rc.1, applicationId cz.banger.fit.vera. All 16 exercise and five coach images are present. No v1 signature files or APK signing-block marker were found, consistent with the unsigned build and CI verification. Package metadata lists only READ_SLEEP, READ_EXERCISE and the app-specific dynamic receiver permission, without INTERNET. App label still includes "(vývoj)" and is intentionally not claimed as a final release label.
 
 Rechecked the debug archive digest and both unit-test XML files: 12 tests, no failures, errors or skips. Final signature and physical-device acceptance are still open. No release or production change is authorized by these automated checks.
+
+
+## Physical phone acceptance — owner report
+
+The tester reported successful installation and launch, Health Connect availability, the native preview screen with consent, category selection and permission/read buttons, and screenshot blocking on that screen. These are user-reported checks, not independent instrumentation results. The actual APK build identity on the phone has not been independently confirmed; the profile previously appeared to show 3.5.0. No personal health values were requested or collected. Actual Garmin-origin records, revocation behavior on the physical phone and physical backup transfer are not confirmed. The permanent release certificate and signed release remain pending. The owner has access to a phone only, so follow android-mobile-only-release.md. Preserve any existing local data and do not uninstall to resolve certificate conflicts.
