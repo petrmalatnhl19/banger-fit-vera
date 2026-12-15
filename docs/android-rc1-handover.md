@@ -24,3 +24,16 @@ Candidate source: e945db35315412703ec048bf27084b6156660d51.
 The separate unsigned-candidate workflow builds the exact tested source and publishes a checksum and commit identifier. Its artifact is not installable until signed. Follow android-release-signing.md for owner-controlled local signing. Use a securely backed-up stable key, not the debug or rehearsal key. No credentials in GitHub or chat. Final release requires repeat physical acceptance of the signed package. Keep application ID, storage schema/key and origin stable; increment versionCode for subsequent versions. Never overwrite or delete personal data to force an update.
 
 Web production remains unchanged. This is not a final release approval.
+
+
+## Unsigned candidate artifact — independently inspected
+
+Workflow 49566717685 succeeded. Artifact 16894480375, ZIP SHA-256:
+3f82e143dd267c66783f6bf793a74eb56e018e499a2e930b6d3a11c7be2aca87
+
+APK SHA-256:
+d75e34ca5cba14271cb928f9297b1180539c883e23e5d5198906467d3bd15c64
+
+The archive and embedded APK passed ZIP CRC checks. APK checksum matches SHA256SUMS.txt. Source commit matches the tested candidate; versionCode 400, versionName 4.0.0-rc.1, applicationId cz.banger.fit.vera. All 16 exercise and five coach images are present. No v1 signature files or APK signing-block marker were found, consistent with the unsigned build and CI verification. Package metadata lists only READ_SLEEP, READ_EXERCISE and the app-specific dynamic receiver permission, without INTERNET. App label still includes "(vývoj)" and is intentionally not claimed as a final release label.
+
+Rechecked the debug archive digest and both unit-test XML files: 12 tests, no failures, errors or skips. Final signature and physical-device acceptance are still open. No release or production change is authorized by these automated checks.
