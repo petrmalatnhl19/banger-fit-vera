@@ -48,7 +48,43 @@ public class AndroidSmokeTest {
     private static void ready(ActivityScenario<MainActivity> scenario) throws Exception {
         waitTrue(scenario, "document.readyState==='complete' && document.querySelectorAll('#nav button').length===5 && typeof encryptBackup==='function'");
     }
+    private static void verifyHealthSyncPolicy() {
+        var grants = new java.util.HashSet<String>();
+        grants.add(HealthSyncPolicy.READ_SLEEP);
+        var scope = HealthSyncPolicy.allowed(true, true, true, true, true, grants);
+        assertTrue(scope.sleep);
+        assertFalse(scope.exercise);
+        for (boolean[] gate : new boolean[][]{{false,true,true},{true,false,true},{true,true,false}}) {
+            scope = HealthSyncPolicy.allowed(gate[0], gate[1], gate[2], true, true, grants);
+            assertFalse(scope.sleep);
+            assertFalse(scope.exercise);
+        }
+        grants.clear();
+        scope = HealthSyncPolicy.allowed(true, true, true, true, true, grants);
+        assertFalse(scope.sleep);
+        assertFalse(scope.exercise);
+        grants.add(HealthSyncPolicy.READ_EXERCISE);
+        scope = HealthSyncPolicy.allowed(true, true, true, true, false, grants);
+        assertFalse(scope.exercise);
+        var end = java.time.Instant.parse("2026-01-08T00:00:00Z");
+        var start = HealthSyncPolicy.windowStart(end);
+        assertEquals(java.time.Instant.parse("2026-01-01T00:00:00Z"), start);
+        assertNull(HealthSyncPolicy.checkedDurationSeconds(null, start, end));
+        assertEquals(Long.valueOf(0), HealthSyncPolicy.checkedDurationSeconds(java.time.Duration.ZERO, start, end));
+        assertEquals(Long.valueOf(3600), HealthSyncPolicy.checkedDurationSeconds(java.time.Duration.ofHours(1), start, end));
+        for (var invalid : new java.time.Duration[]{java.time.Duration.ofSeconds(-1), java.time.Duration.ofDays(8)}) {
+            try {
+                HealthSyncPolicy.checkedDurationSeconds(invalid, start, end);
+                fail("Invalid aggregate accepted");
+            } catch (IllegalArgumentException expected) {}
+        }
+        try {
+            HealthSyncPolicy.checkedDurationSeconds(null, end, start);
+            fail("Invalid window accepted");
+        } catch (IllegalArgumentException expected) {}
+    }
     @Test public void healthAvailabilityWithoutPermissions() throws Exception {
+        verifyHealthSyncPolicy();
         android.content.Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         android.content.pm.PackageInfo info = context.getPackageManager().getPackageInfo(
             context.getPackageName(), android.content.pm.PackageManager.GET_PERMISSIONS);
