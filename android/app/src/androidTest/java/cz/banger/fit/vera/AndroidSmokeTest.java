@@ -170,6 +170,21 @@ public class AndroidSmokeTest {
             js(scenario, "localStorage.removeItem('__banger_android_test')");
         }
     }
+    @Test public void seedUpgradeFixture() throws Exception {
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            ready(scenario);
+            assertEquals("true", js(scenario, "(()=>{state.profile.name='SYNTHETIC UPGRADE';state.profile.duration=10;state.profile.favorites=['breath'];state.notes='synthetic upgrade fixture';return save()&&localStorage.getItem(KEY)===localStorage.getItem(BACKUP_KEY)})()"));
+        }
+    }
+    @Test public void verifyUpgradeFixture() throws Exception {
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            ready(scenario);
+            assertEquals("true", js(scenario, "state.profile.name==='SYNTHETIC UPGRADE'&&state.profile.duration===10&&state.profile.favorites.includes('breath')&&state.notes==='synthetic upgrade fixture'&&storageKind==='primary'&&localStorage.getItem(KEY)===localStorage.getItem(BACKUP_KEY)"));
+            assertEquals(390L, InstrumentationRegistry.getInstrumentation().getTargetContext().getPackageManager().getPackageInfo("cz.banger.fit.vera",0).getLongVersionCode());
+            js(scenario, "document.querySelector('[data-page=profile]').click()");
+            waitTrue(scenario, "document.querySelector('.profile-about .pill')?.textContent==='Verze 3.9.0-dev'");
+        }
+    }
     @Test public void malformedNativeRequestRejected() throws Exception {
         try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
             ready(scenario);
