@@ -5,7 +5,7 @@
     <queries>
         <package android:name="com.google.android.apps.healthdata" />
     </queries>
-    <application android:allowBackup="false" android:label="BANGER FIT – VĚRA (vývoj)" android:icon="@drawable/ic_banger" android:theme="@android:style/Theme.Material.NoActionBar" android:usesCleartextTraffic="false">
+    <application android:allowBackup="false" android:label="${appLabel}" android:icon="@drawable/ic_banger" android:theme="@android:style/Theme.Material.NoActionBar" android:usesCleartextTraffic="false">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
