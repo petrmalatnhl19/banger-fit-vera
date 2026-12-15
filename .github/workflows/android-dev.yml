@@ -58,22 +58,19 @@ jobs:
         include:
           - target: default
             test: plainLaunch
-            gpu: swiftshader
-          - target: default
-            test: plainLaunch
             gpu: lavapipe
           - target: default
             test: offlineShellAndProfile
-            gpu: swiftshader
+            gpu: lavapipe
           - target: default
             test: encryptedFormatRoundTripAndWrongPassword
-            gpu: swiftshader
+            gpu: lavapipe
           - target: default
             test: malformedNativeRequestRejected
-            gpu: swiftshader
+            gpu: lavapipe
           - target: default
             test: localStorageSurvivesActivityRecreation
-            gpu: swiftshader
+            gpu: lavapipe
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
