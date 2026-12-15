@@ -1,7 +1,7 @@
 name: Banger Fit quality
 on:
   push:
-    branches: [main]
+    branches: [main, 'engineering/health-connect-consent']
   pull_request:
   workflow_dispatch:
 permissions:
