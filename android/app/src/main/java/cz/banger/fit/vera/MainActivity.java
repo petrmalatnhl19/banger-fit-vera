@@ -93,8 +93,14 @@ public final class MainActivity extends Activity {
                 (view, message, origin, isMainFrame, reply) -> {
                     if (!isMainFrame || !"https".equals(origin.getScheme())
                         || !HOST.equals(origin.getHost())
-                        || (origin.getPort() != -1 && origin.getPort() != 443)
-                        || !"status".equals(message.getData())) return;
+                        || (origin.getPort() != -1 && origin.getPort() != 443)) return;
+                    if ("open".equals(message.getData())) {
+                        if (hasWindowFocus() && !isFinishing() && !isDestroyed()) {
+                            startActivity(new Intent(this, HealthPreviewActivity.class));
+                        }
+                        return;
+                    }
+                    if (!"status".equals(message.getData())) return;
                     String status = "unknown";
                     try {
                         int sdk = androidx.health.connect.client.HealthConnectClient.getSdkStatus(
