@@ -18,6 +18,20 @@ adb shell svc wifi disable
 adb shell svc data disable
 adb shell settings get global airplane_mode_on > "$out/airplane-mode.txt"
 adb shell am start -W -a android.intent.action.MAIN -c android.intent.category.HOME
+# Control: no Banger APK installation, no instrumentation and no WebView.
+if [ "${1:-}" = "systemControl" ]; then
+  adb logcat -v threadtime > "$out/logcat-live.txt" 2>&1 &
+  logpid=$!
+  trap 'kill "$logpid" 2>/dev/null || true; collect' EXIT
+  for i in $(seq 1 24); do
+    date -u
+    timeout 10s adb get-state | grep -Fx device
+    timeout 10s adb shell getprop sys.boot_completed | tr -d '\r' | grep -Fx 1
+    sleep 5
+  done | tee "$out/system-control.txt"
+  echo 'SYSTEM CONTROL PASS: 120 seconds without app or WebView'
+  exit 0
+fi
 # Bypass the Gradle UTP device layer: the two APKs are already compiled.
 # Capture logcat while the device is alive, not only after a disconnect.
 adb logcat -v threadtime > "$out/logcat-live.txt" 2>&1 &
