@@ -1,7 +1,7 @@
 name: Android development build
 on:
   push:
-    branches: ['engineering/android-health-connect', 'engineering/health-connect-availability']
+    branches: ['engineering/android-health-connect', 'engineering/health-connect-availability', 'engineering/health-connect-consent']
     paths: ['android/**', '.github/workflows/android-dev.yml', 'app.js', 'style.css', 'index.html', 'assets/**']
   workflow_dispatch:
 permissions:
@@ -80,7 +80,7 @@ jobs:
             test: localStorageSurvivesActivityRecreation
             gpu: lavapipe
           - target: default
-            test: healthAvailabilityWithoutPermissions
+            test: healthAvailabilityPermissionBoundary
             gpu: lavapipe
     runs-on: ubuntu-24.04
     timeout-minutes: 20
