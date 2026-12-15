@@ -87,6 +87,30 @@ public final class MainActivity extends Activity {
                     beginBackup(message.getData(), reply);
                 });
         }
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
+            WebViewCompat.addWebMessageListener(web, "BangerHealthStatus",
+                Collections.singleton("https://" + HOST),
+                (view, message, origin, isMainFrame, reply) -> {
+                    if (!isMainFrame || !"https".equals(origin.getScheme())
+                        || !HOST.equals(origin.getHost())
+                        || (origin.getPort() != -1 && origin.getPort() != 443)
+                        || !"status".equals(message.getData())) return;
+                    String status = "unknown";
+                    try {
+                        int sdk = androidx.health.connect.client.HealthConnectClient.getSdkStatus(
+                            this, "com.google.android.apps.healthdata");
+                        if (sdk == androidx.health.connect.client.HealthConnectClient.SDK_AVAILABLE)
+                            status = "available";
+                        else if (sdk == androidx.health.connect.client.HealthConnectClient.SDK_UNAVAILABLE_PROVIDER_UPDATE_REQUIRED)
+                            status = "provider_update";
+                        else if (sdk == androidx.health.connect.client.HealthConnectClient.SDK_UNAVAILABLE)
+                            status = "unavailable";
+                    } catch (Exception | LinkageError ignored) {
+                        // Availability is optional and must never block the offline app.
+                    }
+                    try { reply.postMessage(status); } catch (Exception ignored) {}
+                });
+        }
         root.addView(web,new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.MATCH_PARENT));
         setContentView(root);
         web.loadUrl("https://"+HOST+"/assets/www/index.html");
