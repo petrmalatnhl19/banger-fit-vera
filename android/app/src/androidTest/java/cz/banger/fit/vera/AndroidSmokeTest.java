@@ -185,6 +185,50 @@ public class AndroidSmokeTest {
             waitTrue(scenario, "document.querySelector('.profile-about .pill')?.textContent==='Verze 3.9.0-dev'");
         }
     }
+    @Test public void encryptedSystemDocumentRoundTrip() throws Exception {
+        var device = androidx.test.uiautomator.UiDevice.getInstance(InstrumentationRegistry.getInstrumentation());
+        final String appPackage = "cz.banger.fit.vera";
+        final String documentsPackage = "com.android.documentsui";
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+            ready(scenario);
+            // Create only synthetic data and retain the original app state untouched.
+            js(scenario, "window.__safOriginal=JSON.stringify(state);window.__safPhase='pending';(async()=>{try{const sample=defaults();sample.profile.name='SYNTHETIC SAF';sample.notes='synthetic backup fixture';window.__safEnvelope=await encryptBackup(sample,'synthetic-saf-password');window.__safPhase='ready'}catch{window.__safPhase='error'}})()");
+            waitTrue(scenario, "window.__safPhase==='ready'");
+            js(scenario, "window.__safPhase='pending';nativeBackupRequest('import').then(r=>window.__safPhase=r.status,()=>window.__safPhase='error')");
+            assertTrue("System picker did not open", device.wait(androidx.test.uiautomator.Until.hasObject(androidx.test.uiautomator.By.pkg(documentsPackage)), 15000));
+            assertTrue(device.pressBack());
+            assertTrue(device.wait(androidx.test.uiautomator.Until.hasObject(androidx.test.uiautomator.By.pkg(appPackage).depth(0)), 15000));
+            waitTrue(scenario, "window.__safPhase==='cancelled'");
+            assertEquals("true", js(scenario, "JSON.stringify(state)===window.__safOriginal"));
+
+            js(scenario, "window.__safPhase='pending';nativeBackupRequest('export',window.__safEnvelope).then(r=>window.__safPhase=r.status,()=>window.__safPhase='error')");
+            assertTrue("Create document picker did not open", device.wait(androidx.test.uiautomator.Until.hasObject(androidx.test.uiautomator.By.pkg(documentsPackage)), 15000));
+            var saveButton = device.wait(androidx.test.uiautomator.Until.findObject(androidx.test.uiautomator.By.text(java.util.regex.Pattern.compile("(?i)^save$"))), 15000);
+            assertNotNull("Save button not found", saveButton);
+            saveButton.click();
+            assertTrue(device.wait(androidx.test.uiautomator.Until.hasObject(androidx.test.uiautomator.By.pkg(appPackage).depth(0)), 15000));
+            waitTrue(scenario, "window.__safPhase==='ok'");
+
+            js(scenario, "window.__safPhase='pending';nativeBackupRequest('import').then(async r=>{try{if(r.status!=='ok')throw Error('not opened');const restored=await decryptBackup(r.envelope,'synthetic-saf-password');window.__safPhase=validEnvelope(r.envelope)&&r.envelope.data===window.__safEnvelope.data&&restored.profile.name==='SYNTHETIC SAF'&&restored.notes==='synthetic backup fixture'?'pass':'fail'}catch{window.__safPhase='error'}},()=>window.__safPhase='error')");
+            assertTrue("Open document picker did not open", device.wait(androidx.test.uiautomator.Until.hasObject(androidx.test.uiautomator.By.pkg(documentsPackage)), 15000));
+            var filename = androidx.test.uiautomator.By.text(java.util.regex.Pattern.compile("^banger-fit-vera-zaloha[.]banger([.]json)?$"));
+            var file = device.wait(androidx.test.uiautomator.Until.findObject(filename), 5000);
+            if (file == null) {
+                var drawer = device.findObject(androidx.test.uiautomator.By.desc("Show roots"));
+                assertNotNull("File not visible and picker roots not found", drawer);
+                drawer.click();
+                var downloads = device.wait(androidx.test.uiautomator.Until.findObject(androidx.test.uiautomator.By.text("Downloads")), 10000);
+                assertNotNull("Downloads root not found", downloads);
+                downloads.click();
+                file = device.wait(androidx.test.uiautomator.Until.findObject(filename), 10000);
+            }
+            assertNotNull("Exported encrypted document not found", file);
+            file.click();
+            assertTrue(device.wait(androidx.test.uiautomator.Until.hasObject(androidx.test.uiautomator.By.pkg(appPackage).depth(0)), 15000));
+            waitTrue(scenario, "window.__safPhase==='pass'");
+            assertEquals("true", js(scenario, "JSON.stringify(state)===window.__safOriginal"));
+        }
+    }
     @Test public void malformedNativeRequestRejected() throws Exception {
         try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
             ready(scenario);
