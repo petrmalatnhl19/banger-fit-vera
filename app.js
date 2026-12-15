@@ -401,15 +401,19 @@ function nativeBackupAvailable(){return nativeBackupShell()&&typeof globalThis.B
 function healthAvailabilityCard(){
   if(!nativeBackupShell())return '';
   const supported=typeof globalThis.BangerHealthStatus?.postMessage==='function';
-  return '<section class="card"><h2>Propojená zařízení</h2><p class="muted">Health Connect · zatím pouze kontrola dostupnosti. Žádné zdravotní údaje nečteme.</p><button id="health-status-check" class="wide" type="button" '+(supported?'':'disabled')+'>Ověřit dostupnost</button><p id="health-status-result" role="status">'+(supported?'Dosud neověřeno.':'Kontrola dostupnosti není v této verzi podporována.')+'</p></section>';
+  return '<section class="card"><h2>Propojená zařízení</h2><p class="muted">Health Connect · dobrovolný jednorázový náhled vlastních údajů. Nic se neukládá.</p><button id="health-status-check" class="wide" type="button" '+(supported?'':'disabled')+'>Ověřit dostupnost</button><button id="health-preview-open" class="wide" type="button" '+(supported?'':'disabled')+'>Otevřít nastavení a náhled</button><p id="health-status-result" role="status">'+(supported?'Dosud neověřeno.':'Kontrola dostupnosti není v této verzi podporována.')+'</p></section>';
 }
+document.addEventListener('click',event=>{
+  if(!event.target.closest('#health-preview-open')||!nativeBackupShell())return;
+  try{globalThis.BangerHealthStatus?.postMessage('open')}catch{}
+});
 let healthStatusPending=false;
 document.addEventListener('click',event=>{
   if(!event.target.closest('#health-status-check')||healthStatusPending||!nativeBackupShell())return;
   const bridge=globalThis.BangerHealthStatus, result=document.querySelector('#health-status-result');
   if(typeof bridge?.postMessage!=='function'||!result)return;
   healthStatusPending=true;
-  const labels={available:'Health Connect je dostupný. Import zatím není povolen.',provider_update:'Health Connect chybí nebo potřebuje aktualizaci.',unavailable:'Health Connect není v tomto zařízení dostupný.',unknown:'Dostupnost se nepodařilo ověřit.'};
+  const labels={available:'Health Connect je dostupný. Údaje se načtou pouze na tvůj pokyn.',provider_update:'Health Connect chybí nebo potřebuje aktualizaci.',unavailable:'Health Connect není v tomto zařízení dostupný.',unknown:'Dostupnost se nepodařilo ověřit.'};
   result.textContent='Ověřuji…';
   let timer;
   const finish=status=>{
