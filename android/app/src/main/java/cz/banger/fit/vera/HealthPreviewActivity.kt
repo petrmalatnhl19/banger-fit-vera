@@ -68,6 +68,7 @@ class HealthPreviewActivity : ComponentActivity() {
                 .also { column.addView(it) }
         text("Health Connect", 24f)
         text(HealthPrivacyActivity.POLICY)
+        text("Garmin Connect: sdílení s Health Connect podporuje Android 14 a novější. Dostupnost jednotlivých údajů závisí na zdroji a oprávnění. Chybějící záznam neznamená nulovou aktivitu nebo nulový spánek.")
         consent = check("Souhlasím s jednorázovým náhledem vlastních údajů.", "health-consent")
         sleep = check("Spánek", "health-sleep")
         activity = check("Zaznamenané aktivity", "health-activity")
@@ -149,7 +150,7 @@ class HealthPreviewActivity : ComponentActivity() {
                 fun line(label: String, observation: HealthAggregateReader.Observation?): String {
                     if (observation == null) return "$label: Nepovoleno nebo nevybráno."
                     val sec = observation.seconds ?: return "$label: Žádný dostupný záznam."
-                    return "$label: ${sec / 3600} h ${(sec % 3600) / 60} min."
+                    return "$label: ${sec / 3600} h ${(sec % 3600) / 60} min.\n" + HealthSourceLabel.describe(observation.sources)
                 }
                 summary.text = "Souhrn posledních 7 dní (není to cíl ani doporučení).\n" +
                     listOf(line("Spánek", snapshot.sleep), line("Aktivity", snapshot.activity)).joinToString("\n")
