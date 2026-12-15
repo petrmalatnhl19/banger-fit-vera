@@ -1,0 +1,26 @@
+# BANGER FIT – VĚRA: 4.0.0-rc.1 verification and handover
+
+Candidate source: e945db35315412703ec048bf27084b6156660d51.
+
+## Automated acceptance (15 December 2026)
+
+- Web quality run 49564695150: 129/129 regression, 37/37 browser checks.
+- Android run 49564695386: 8/8 jobs successful; 12/12 Health Connect JVM tests, XML failures/errors/skips all zero.
+- Upgrade run 49564695321: in-place 390 → 400, both instrumentation tests successful, synthetic profile, favourites and mirror retained.
+- Real Android system document picker round-trip using synthetic data passed.
+- Signing rehearsal run 49557816425: disposable test certificate verified and mismatched certificate rejected. No owner key generated.
+- Debug archive 16892433117 SHA-256: 12c6f3f8f2890e761bcba5d43b98cbe4b6da4c06e22ccf156c83d102a15a51bd.
+- Contained app-debug.apk SHA-256: a5b97a7d0f1623fd62e3a5ac02c4953f04a3d8453e89bd5f09cd28e11f66e7fc. Both ZIP CRC checks passed; 16 exercise and 5 coach images; correct candidate version shown.
+
+## Physical-device acceptance (not yet verified)
+
+1. Use the candidate on a compatible test phone, with synthetic profile data only. Do not remove an existing installation with personal data to resolve a signature conflict. A debug APK may not be updatable by an owner-signed APK.
+2. Check launch, offline operation, navigation, voluntary pause and local profile persistence. Test encrypted backup export/import with synthetic data.
+3. With the device owner's consent, check Health Connect availability and optionally Garmin Connect provenance in the native read-only preview. Verify cancellation and revocation. No need to share personal health values or screenshots containing them.
+4. Keep Health Connect data out of the coach and out of exports.
+
+## Signing and distribution
+
+The separate unsigned-candidate workflow builds the exact tested source and publishes a checksum and commit identifier. Its artifact is not installable until signed. Follow android-release-signing.md for owner-controlled local signing. Use a securely backed-up stable key, not the debug or rehearsal key. No credentials in GitHub or chat. Final release requires repeat physical acceptance of the signed package. Keep application ID, storage schema/key and origin stable; increment versionCode for subsequent versions. Never overwrite or delete personal data to force an update.
+
+Web production remains unchanged. This is not a final release approval.
