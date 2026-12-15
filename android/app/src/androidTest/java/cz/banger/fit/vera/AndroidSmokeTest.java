@@ -83,24 +83,48 @@ public class AndroidSmokeTest {
             fail("Invalid window accepted");
         } catch (IllegalArgumentException expected) {}
     }
-    @Test public void healthAvailabilityWithoutPermissions() throws Exception {
+    @Test public void healthAvailabilityPermissionBoundary() throws Exception {
         verifyHealthSyncPolicy();
         android.content.Context context = InstrumentationRegistry.getInstrumentation().getTargetContext();
         android.content.pm.PackageInfo info = context.getPackageManager().getPackageInfo(
             context.getPackageName(), android.content.pm.PackageManager.GET_PERMISSIONS);
+        java.util.Set<String> healthPermissions = new java.util.HashSet<>();
         if (info.requestedPermissions != null) {
             for (String permission : info.requestedPermissions) {
-                assertFalse("Unexpected health permission: " + permission,
-                    permission.startsWith("android.permission.health."));
+                if (permission.startsWith("android.permission.health.")) healthPermissions.add(permission);
                 assertFalse("Unexpected internet permission", permission.equals("android.permission.INTERNET"));
             }
+        }
+        assertEquals(new java.util.HashSet<>(java.util.Arrays.asList(
+            HealthSyncPolicy.READ_SLEEP, HealthSyncPolicy.READ_EXERCISE)), healthPermissions);
+        try (ActivityScenario<HealthPreviewActivity> preview = ActivityScenario.launch(HealthPreviewActivity.class)) {
+            preview.onActivity(activity -> {
+                android.view.View root = activity.findViewById(android.R.id.content);
+                android.widget.CheckBox consent = root.findViewWithTag("health-consent");
+                android.widget.CheckBox sleep = root.findViewWithTag("health-sleep");
+                android.widget.Button read = root.findViewWithTag("health-read");
+                android.widget.Button permissions = root.findViewWithTag("health-permissions");
+                android.widget.TextView summary = root.findViewWithTag("health-summary");
+                assertFalse(consent.isChecked());
+                assertFalse(read.isEnabled());
+                assertFalse(permissions.isEnabled());
+                sleep.setChecked(true);
+                assertFalse(read.isEnabled());
+                assertFalse(permissions.isEnabled());
+                assertEquals("", summary.getText().toString());
+                consent.setChecked(true);
+                consent.setChecked(false);
+                assertFalse(read.isEnabled());
+                assertFalse(permissions.isEnabled());
+                assertEquals("", summary.getText().toString());
+            });
         }
         try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
             ready(scenario);
             js(scenario, "document.querySelector('[data-page=profile]').click()");
             waitTrue(scenario, "!!document.querySelector('#health-status-check') && !document.querySelector('#health-status-check').disabled");
             js(scenario, "document.querySelector('#health-status-check').click()");
-            waitTrue(scenario, "['Health Connect je dostupný. Import zatím není povolen.','Health Connect chybí nebo potřebuje aktualizaci.','Health Connect není v tomto zařízení dostupný.'].includes(document.querySelector('#health-status-result')?.textContent)");
+            waitTrue(scenario, "['Health Connect je dostupný. Údaje se načtou pouze na tvůj pokyn.','Health Connect chybí nebo potřebuje aktualizaci.','Health Connect není v tomto zařízení dostupný.'].includes(document.querySelector('#health-status-result')?.textContent)");
         }
     }
     @Test public void offlineShellAndProfile() throws Exception {
