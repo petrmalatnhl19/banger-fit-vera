@@ -4,8 +4,8 @@ plugins {
 }
 kotlin { jvmToolchain(17) }
 // Keep the Android version independent of the stored data schema and web release.
-def bangerVersionCode = 401
-def bangerVersionName = '4.0.0-rc.2'
+def bangerVersionCode = 402
+def bangerVersionName = '4.0.0'
 android {
     namespace 'cz.banger.fit.vera'
     compileSdk 36

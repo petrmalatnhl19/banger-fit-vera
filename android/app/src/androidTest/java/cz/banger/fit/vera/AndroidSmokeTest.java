@@ -192,16 +192,16 @@ public class AndroidSmokeTest {
         try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
             ready(scenario);
             assertUpgradeFixture(scenario);
-            assertEquals(400L, InstrumentationRegistry.getInstrumentation().getTargetContext().getPackageManager().getPackageInfo("cz.banger.fit.vera",0).getLongVersionCode());
+            assertEquals(401L, InstrumentationRegistry.getInstrumentation().getTargetContext().getPackageManager().getPackageInfo("cz.banger.fit.vera",0).getLongVersionCode());
         }
     }
     @Test public void verifyUpgradeFixture() throws Exception {
         try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
             ready(scenario);
             assertUpgradeFixture(scenario);
-            assertEquals(401L, InstrumentationRegistry.getInstrumentation().getTargetContext().getPackageManager().getPackageInfo("cz.banger.fit.vera",0).getLongVersionCode());
+            assertEquals(402L, InstrumentationRegistry.getInstrumentation().getTargetContext().getPackageManager().getPackageInfo("cz.banger.fit.vera",0).getLongVersionCode());
             js(scenario, "document.querySelector('[data-page=profile]').click()");
-            waitTrue(scenario, "document.querySelector('.profile-about .pill')?.textContent==='Verze 4.0.0-rc.2'");
+            waitTrue(scenario, "document.querySelector('.profile-about .pill')?.textContent==='Verze 4.0.0'");
         }
     }
     @Test public void encryptedSystemDocumentRoundTrip() throws Exception {
