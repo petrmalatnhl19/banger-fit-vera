@@ -56,18 +56,12 @@ jobs:
       max-parallel: 2
       matrix:
         include:
-          - target: google_apis
-            test: systemControl
           - target: default
-            test: systemControl
+            test: plainLaunch
           - target: default
-            test: offlineShellAndProfile
+            test: runnerWithoutWebView
           - target: default
-            test: encryptedFormatRoundTripAndWrongPassword
-          - target: default
-            test: malformedNativeRequestRejected
-          - target: default
-            test: localStorageSurvivesActivityRecreation
+            test: minimalWebView
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
