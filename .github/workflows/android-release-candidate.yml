@@ -1,0 +1,58 @@
+name: Android release candidate unsigned
+on:
+  push:
+    branches: ['engineering/health-connect-consent']
+    paths: ['.github/workflows/android-release-candidate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unsigned-candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e945db35315412703ec048bf27084b6156660d51
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4.0.3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+          cache-read-only: false
+      - name: Assemble verified source as unsigned release candidate
+        run: gradle -p android :app:assembleRelease --no-daemon --max-workers=2
+      - name: Verify package identity, version and absence of signing
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          tools="$sdk/build-tools/35.0.0"
+          apk=android/app/build/outputs/apk/release/app-release-unsigned.apk
+          out=android/build/unsigned-candidate
+          mkdir -p "$out"
+          "$tools/aapt" dump badging "$apk" > "$out/package-info.txt"
+          grep -Fq "package: name='cz.banger.fit.vera' versionCode='400' versionName='4.0.0-rc.1'" "$out/package-info.txt"
+          if grep -q '^application-debuggable' "$out/package-info.txt"; then
+            echo 'Refusing debuggable release' >&2
+            exit 1
+          fi
+          if "$tools/apksigner" verify "$apk" >/dev/null 2>&1; then
+            echo 'Expected unsigned APK; refusing to publish signed artifact' >&2
+            exit 1
+          fi
+          cp "$apk" "$out/BANGER-FIT-VERA-4.0.0-rc.1-UNSIGNED.apk"
+          git rev-parse HEAD > "$out/source-commit.txt"
+          (cd "$out"; sha256sum BANGER-FIT-VERA-4.0.0-rc.1-UNSIGNED.apk > SHA256SUMS.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BANGER-FIT-VERA-4.0.0-rc.1-UNSIGNED
+          path: android/build/unsigned-candidate/
+          if-no-files-found: error
+          retention-days: 7
