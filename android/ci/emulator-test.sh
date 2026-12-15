@@ -58,7 +58,7 @@ test_class=cz.banger.fit.vera.AndroidSmokeTest
 expected=4
 if [ "$#" -gt 0 ]; then
   case "$1" in
-    offlineShellAndProfile|encryptedFormatRoundTripAndWrongPassword|localStorageSurvivesActivityRecreation|malformedNativeRequestRejected|healthAvailabilityPermissionBoundary) ;;
+    offlineShellAndProfile|encryptedFormatRoundTripAndWrongPassword|localStorageSurvivesActivityRecreation|malformedNativeRequestRejected|healthAvailabilityPermissionBoundary|encryptedSystemDocumentRoundTrip) ;;
     runnerWithoutWebView|minimalWebView) test_class=cz.banger.fit.vera.AndroidDiagnosticTest ;;
     *) echo "Unknown test case"; exit 2 ;;
   esac
