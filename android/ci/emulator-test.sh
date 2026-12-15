@@ -27,9 +27,20 @@ adb install -r android/app/build/outputs/apk/debug/app-debug.apk
 adb install -r -t android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 adb shell pm list instrumentation | tee "$out/instrumentation.txt"
 grep -Fq 'cz.banger.fit.vera.test/androidx.test.runner.AndroidJUnitRunner' "$out/instrumentation.txt"
-# Strictly require all four tests, no failures or truncated instrumentation output.
-timeout 240s adb shell am instrument -w -r -e class cz.banger.fit.vera.AndroidSmokeTest cz.banger.fit.vera.test/androidx.test.runner.AndroidJUnitRunner | tee "$out/instrumentation-result.txt"
-grep -Eq '^OK \(4 tests\)[[:space:]]*$' "$out/instrumentation-result.txt"
+# Strictly require all selected tests, no failures or truncated output.
+test_class=cz.banger.fit.vera.AndroidSmokeTest
+expected=4
+if [ "$#" -gt 0 ]; then
+  case "$1" in
+    offlineShellAndProfile|encryptedFormatRoundTripAndWrongPassword|localStorageSurvivesActivityRecreation|malformedNativeRequestRejected) ;;
+    *) echo "Unknown test case"; exit 2 ;;
+  esac
+  test_class="$test_class#$1"
+  expected=1
+fi
+printf 'Running %s; expected %s test(s)\n' "$test_class" "$expected"
+timeout 180s adb shell am instrument -w -r -e class "$test_class" cz.banger.fit.vera.test/androidx.test.runner.AndroidJUnitRunner | tee "$out/instrumentation-result.txt"
+grep -Eq "^OK \\($expected tests?\\)[[:space:]]*\$" "$out/instrumentation-result.txt"
 grep -Eq '^INSTRUMENTATION_CODE: -1[[:space:]]*$' "$out/instrumentation-result.txt"
 if grep -Eq 'INSTRUMENTATION_STATUS_CODE: -[1234]|INSTRUMENTATION_FAILED|FAILURES!!!|Process crashed' "$out/instrumentation-result.txt"; then
   exit 1
