@@ -9,7 +9,7 @@ adb shell svc wifi disable
 adb shell svc data disable
 adb install previous/android/app/build/outputs/apk/debug/app-debug.apk
 adb shell dumpsys package "$pkg" > "$out/before.txt"
-grep -Eq 'versionCode=360([[:space:]]|$)' "$out/before.txt"
+grep -Eq 'versionCode=390([[:space:]]|$)' "$out/before.txt"
 adb install -t android/app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
 run_case() {
   local name="$1"
@@ -26,7 +26,7 @@ adb shell am force-stop "$pkg"
 adb install -r android/app/build/outputs/apk/debug/app-debug.apk | tee "$out/update-install.txt"
 grep -Fxq 'Success' "$out/update-install.txt"
 adb shell dumpsys package "$pkg" > "$out/after.txt"
-grep -Eq 'versionCode=390([[:space:]]|$)' "$out/after.txt"
+grep -Eq 'versionCode=400([[:space:]]|$)' "$out/after.txt"
 run_case verifyUpgradeFixture
 adb get-state | grep -Fx device
 echo 'UPGRADE PASS: real previous APK updated in place; synthetic profile and mirror retained.'
