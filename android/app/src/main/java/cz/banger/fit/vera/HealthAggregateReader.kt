@@ -13,7 +13,27 @@ import java.time.Instant
  * Read-only SDK adapter. Not wired to an Activity, bridge, permission request,
  * storage or coach yet. No real data is accessed by the availability prototype.
  */
-internal class HealthAggregateReader(private val client: HealthConnectClient) {
+internal class HealthAggregateReader(
+    private val grants: suspend () -> Set<String>,
+    private val aggregate: suspend (Kind, Instant, Instant) -> RawObservation
+) {
+    enum class Kind { SLEEP, ACTIVITY }
+    data class RawObservation(val duration: Duration?, val sources: Set<String>)
+
+    constructor(client: HealthConnectClient) : this(
+        { client.permissionController.getGrantedPermissions() },
+        { kind, start, end ->
+            val metric: AggregateMetric<Duration> = when (kind) {
+                Kind.SLEEP -> SleepSessionRecord.SLEEP_DURATION_TOTAL
+                Kind.ACTIVITY -> ExerciseSessionRecord.EXERCISE_DURATION_TOTAL
+            }
+            val result = client.aggregate(AggregateRequest(
+                metrics = setOf(metric),
+                timeRangeFilter = TimeRangeFilter.between(start, end)
+            ))
+            RawObservation(result[metric], result.dataOrigins.map { it.packageName }.toSet())
+        }
+    )
     data class Choice(
         val manualRequest: Boolean,
         val foreground: Boolean,
@@ -31,25 +51,17 @@ internal class HealthAggregateReader(private val client: HealthConnectClient) {
     )
 
     private suspend fun currentScope(choice: () -> Choice): HealthSyncPolicy.Scope {
-        val grants = client.permissionController.getGrantedPermissions()
+        val grants = grants()
         val c = choice()
         return HealthSyncPolicy.allowed(
             c.manualRequest, c.foreground, c.ownerConsent, c.sleep, c.activity, grants
         )
     }
 
-    private suspend fun observe(
-        metric: AggregateMetric<Duration>,
-        start: Instant,
-        end: Instant
-    ): Observation {
-        val result = client.aggregate(AggregateRequest(
-            metrics = setOf(metric),
-            timeRangeFilter = TimeRangeFilter.between(start, end)
-        ))
-        val value = HealthSyncPolicy.checkedDurationSeconds(result[metric], start, end)
-        return Observation(value, if (value == null) emptySet()
-            else result.dataOrigins.map { it.packageName }.toSet())
+    private suspend fun observe(kind: Kind, start: Instant, end: Instant): Observation {
+        val result = aggregate(kind, start, end)
+        val value = HealthSyncPolicy.checkedDurationSeconds(result.duration, start, end)
+        return Observation(value, if (value == null) emptySet() else result.sources.toSet())
     }
 
     // Call only from a foreground, owner-initiated operation. The supplied
@@ -58,9 +70,9 @@ internal class HealthAggregateReader(private val client: HealthConnectClient) {
         val start = HealthSyncPolicy.windowStart(now)
         val initial = currentScope(choice)
         val sleep = if (initial.sleep && currentScope(choice).sleep)
-            observe(SleepSessionRecord.SLEEP_DURATION_TOTAL, start, now) else null
+            observe(Kind.SLEEP, start, now) else null
         val activity = if (initial.exercise && currentScope(choice).exercise)
-            observe(ExerciseSessionRecord.EXERCISE_DURATION_TOTAL, start, now) else null
+            observe(Kind.ACTIVITY, start, now) else null
         val final = currentScope(choice)
         // Do not return observations whose permission or consent was withdrawn.
         return Snapshot(start, now, sleep.takeIf { final.sleep }, activity.takeIf { final.exercise })
