@@ -3,6 +3,9 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 kotlin { jvmToolchain(17) }
+// Keep the Android version independent of the stored data schema and web release.
+def bangerVersionCode = 390
+def bangerVersionName = '3.9.0-dev'
 android {
     namespace 'cz.banger.fit.vera'
     compileSdk 36
@@ -10,8 +13,8 @@ android {
         applicationId 'cz.banger.fit.vera'
         minSdk 28
         targetSdk 35
-        versionCode 360
-        versionName '3.6.0-dev'
+        versionCode bangerVersionCode
+        versionName bangerVersionName
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
     compileOptions {
@@ -33,11 +36,12 @@ dependencies {
 }
 
 tasks.register('syncWebAssets', Sync) {
+    inputs.property('bangerNativeVersion', bangerVersionName)
     from(rootProject.projectDir.parentFile) {
         include 'index.html', 'app.js', 'style.css', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'assets/exercises/*.webp', 'assets/coach/*.webp'
         // Native assets are bundled; no PWA service worker is needed.
         filesMatching('app.js') {
-            filter { line -> line.replace("if('serviceWorker' in navigator&&location.protocol!=='file:')", "if(false && 'serviceWorker' in navigator)") }
+            filter { line -> line.replace("if('serviceWorker' in navigator&&location.protocol!=='file:')", "if(false && 'serviceWorker' in navigator)").replace('Verze 3.5.0', "Verze ${bangerVersionName}") }
         }
     }
     into(layout.buildDirectory.dir('generated/webassets/www'))
