@@ -1,0 +1,57 @@
+name: Android in-place upgrade
+on:
+  push:
+    branches: ['engineering/health-connect-consent']
+    paths: ['android/**', 'app.js', '.github/workflows/android-upgrade.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  upgrade:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 0eb0b7a68ad932bf352f4c608f69cd405018fba6
+          path: previous
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v4.0.3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;35.0.0'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+          cache-read-only: false
+      - name: Build predecessor and current APK with the same ephemeral debug key
+        run: |
+          gradle -p previous/android :app:assembleDebug --no-daemon --max-workers=2
+          gradle -p android :app:assembleDebug :app:assembleDebugAndroidTest --no-daemon --max-workers=2
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Verify upgrade without uninstalling
+        uses: reactivecircus/android-emulator-runner@v2.35.0
+        with:
+          api-level: 34
+          target: default
+          arch: x86_64
+          cores: 2
+          ram-size: 4096M
+          disable-animations: true
+          emulator-options: -no-window -gpu lavapipe -feature -Vulkan -noaudio -no-boot-anim -no-snapshot
+          script: bash android/ci/upgrade-test.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: android-upgrade-results
+          path: android/build/upgrade-diagnostics/
+          if-no-files-found: warn
+          retention-days: 7
