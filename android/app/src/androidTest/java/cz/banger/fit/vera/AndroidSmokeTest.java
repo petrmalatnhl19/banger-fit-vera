@@ -132,6 +132,22 @@ public class AndroidSmokeTest {
             ready(scenario);
             assertEquals("true", js(scenario, "location.origin==='https://appassets.androidplatform.net' && isSecureContext && encryptionAvailable()"));
             assertEquals("true", js(scenario, "nativeBackupAvailable()"));
+            // The pause is a voluntary recommendation override, not a stored plan change.
+            js(scenario, "window.__beforeCoachPause=JSON.stringify(state);window.__beforePauseStorage=JSON.stringify(Object.entries(localStorage).sort());");
+            waitTrue(scenario, "!!document.querySelector('[data-act=coachpause]')");
+            js(scenario, "document.querySelector('[data-act=coachpause]').click()");
+            waitTrue(scenario, "coachPauseDay===localDay() && !!document.querySelector('[data-act=coachunpause]') && !document.querySelector('[data-act=preparecoach]')");
+            assertEquals("true", js(scenario, "JSON.stringify(state)===window.__beforeCoachPause && JSON.stringify(Object.entries(localStorage).sort())===window.__beforePauseStorage"));
+            js(scenario, "document.querySelector('[data-act=\\\"page:coach\\\"]').click()");
+            waitTrue(scenario, "page==='coach' && !!document.querySelector('[data-act=coachunpause]')");
+            assertEquals("true", js(scenario, "!document.querySelector('[data-act=preparecoach]')"));
+            js(scenario, "document.querySelector('[data-act=coachunpause]').click()");
+            waitTrue(scenario, "coachPauseDay===null && !!document.querySelector('[data-act=coachpause]')");
+            assertEquals("true", js(scenario, "JSON.stringify(state)===window.__beforeCoachPause && JSON.stringify(Object.entries(localStorage).sort())===window.__beforePauseStorage"));
+            js(scenario, "document.querySelector('[data-act=coachpause]').click()");
+            scenario.recreate();
+            ready(scenario);
+            waitTrue(scenario, "coachPauseDay===null && !!document.querySelector('[data-act=coachpause]')");
             js(scenario, "document.querySelector('[data-page=profile]').click()");
             waitTrue(scenario, "!!document.querySelector('#encryptedform') && !document.querySelector('#importfile')");
             assertEquals("true", js(scenario, "document.documentElement.scrollWidth <= innerWidth+2"));
