@@ -50,7 +50,7 @@ jobs:
           retention-days: 7
   emulator:
     needs: build
-    name: Android 14 / ${{ matrix.target }} / ${{ matrix.test }}
+    name: Android 14 / ${{ matrix.gpu }} / ${{ matrix.test }}
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -58,10 +58,22 @@ jobs:
         include:
           - target: default
             test: plainLaunch
+            gpu: swiftshader
           - target: default
-            test: runnerWithoutWebView
+            test: plainLaunch
+            gpu: lavapipe
           - target: default
-            test: minimalWebView
+            test: offlineShellAndProfile
+            gpu: swiftshader
+          - target: default
+            test: encryptedFormatRoundTripAndWrongPassword
+            gpu: swiftshader
+          - target: default
+            test: malformedNativeRequestRejected
+            gpu: swiftshader
+          - target: default
+            test: localStorageSurvivesActivityRecreation
+            gpu: swiftshader
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -89,13 +101,13 @@ jobs:
           cores: 2
           ram-size: 4096M
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          emulator-options: -no-window -gpu ${{ matrix.gpu }} -feature -Vulkan -noaudio -no-boot-anim -no-snapshot
           script: bash android/ci/emulator-test.sh "${{ matrix.test }}"
       - name: Upload instrumentation results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: banger-fit-android-test-results-${{ matrix.target }}-${{ matrix.test }}
+          name: banger-fit-android-test-results-${{ matrix.gpu }}-${{ matrix.test }}
           path: |
             android/app/build/outputs/androidTest-results/connected/
             android/app/build/reports/androidTests/connected/
