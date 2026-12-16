@@ -3,6 +3,158 @@ const KEY='banger-fit-vera-v1', BACKUP_KEY=KEY+'-mirror';
 const days=['Po','Út','St','Čt','Pá','So','Ne'];
 const activities={strength:{name:'První krok',desc:'Jemný pohyb celého těla',icon:'✦',ex:['march','chair','wall','calf','shoulder','breath']},walk:{name:'Procházka',desc:'Pohyb v příjemném tempu',icon:'↗',ex:['walk']},mat:{name:'Pohyb na podložce',desc:'Stabilita a pohyblivost',icon:'◇',ex:['breath','bridge','cat','bird','heel','breath']},mobility:{name:'Klidná mobilita',desc:'Jemné uvolnění a protažení',icon:'☾',ex:['shoulder','ankle','cat','reach','breath']}};
 const exercise={march:['Pochod na místě','Stůj vzpřímeně a střídavě zvedej chodidla.','Zpomal nebo se přidrž stabilní opory.'],chair:['Vstávání ze židle','Ze stabilní židle vstávej a pomalu se vracej.','Použij ruce jako oporu.'],wall:['Kliky o stěnu','Dlaně opři o stěnu, pomalu ohni lokty a vrať se.','Postav se blíže ke stěně.'],calf:['Výpony na špičky','S oporou zvedni paty a pomalu je polož.','Zvedej paty jen trochu.'],shoulder:['Kroužení ramen','Pomalu pohybuj rameny v malých kruzích.','Zmenši rozsah.'],breath:['Klidné dýchání','V pohodlné poloze dýchej přirozeně a uvolni ramena.','Zůstaň sedět, pokud je to pohodlnější.'],walk:['Klidná chůze','Jdi tempem, při kterém můžeš pohodlně mluvit.','Zkrať aktivitu nebo si odpočiň.'],bridge:['Zvedání pánve','Vleže na zádech s pokrčenými koleny jemně zvedni pánev a polož ji.','Zvedni ji jen kousek nebo cvik vynech.'],cat:['Kočičí hřbet','Na všech čtyřech jemně zakulať a uvolni záda.','Použij malý, příjemný rozsah.'],bird:['Stabilita na čtyřech','Na všech čtyřech pomalu posuň jednu končetinu a vrať ji.','Pouze přesuň váhu bez zvedání končetin.'],heel:['Posun paty','Vleže na zádech pomalu posuň patu po podložce a vrať ji.','Použij kratší pohyb.'],ankle:['Pohyby kotníků','Vsedě pomalu pohybuj chodidly nahoru a dolů.','Pohybuj jedním chodidlem po druhém.'],reach:['Jemné protažení do stran','Vsedě nebo vestoje se jemně nakloň do strany, pak vystřídej.','Drž ruce podél těla a zmenši rozsah.'],hands:['Otevírání dlaní','Vsedě volně otevři a zase uvolni dlaně.','Pohybuj jen prsty v pohodlném rozsahu.'],wrists:['Jemné pohyby zápěstí','S uvolněným předloktím jemně pohybuj zápěstím v pohodlném rozsahu.','Nech ruce odpočívat, pokud pohyb není příjemný.'],forearms:['Otáčení předloktí','Vsedě s lokty pohodlně u těla pomalu otoč dlaně nahoru a zpět.','Použij menší rozsah nebo pohyb vynech.']};
+// Library metadata is additive; existing exercise IDs, routines and schema remain unchanged.
+const exerciseCategories={"mobility":"Mobilita","stability":"Stabilita","balance":"Rovnováha","upper":"Horní část těla","lower":"Dolní část těla","core":"Střed těla","conditioning":"Nenáročná kondice","stretching":"Protažení","breathing":"Dechová cvičení","recovery":"Regenerace"};
+const exerciseLevels={all:'Všechny',gentle:'Velmi jemná',easy:'Základní'};
+const exerciseGear={all:'Všechny',none:'Bez zvláštních pomůcek',chair:'Židle',wall:'Stěna',support:'Pevná opora',mat:'Podložka'};
+const exerciseMeta={
+  "march": {
+    "category": "conditioning",
+    "level": "easy",
+    "gear": [
+      "none",
+      "support"
+    ],
+    "mistakes": "Příliš rychlé tempo nebo vysoké zvedání kolen.",
+    "safety": "Při nejistotě používej pevnou oporu."
+  },
+  "chair": {
+    "category": "lower",
+    "level": "easy",
+    "gear": [
+      "chair"
+    ],
+    "mistakes": "Nestabilní židle nebo rychlé dosednutí.",
+    "safety": "Použij pevnou židli bez koleček."
+  },
+  "wall": {
+    "category": "upper",
+    "level": "easy",
+    "gear": [
+      "wall"
+    ],
+    "mistakes": "Příliš vzdálená chodidla nebo zadržování dechu.",
+    "safety": "Dlaně opři o pevnou stěnu, nikoli dveře."
+  },
+  "calf": {
+    "category": "balance",
+    "level": "easy",
+    "gear": [
+      "support"
+    ],
+    "mistakes": "Pohupování nebo spěch.",
+    "safety": "Po celou dobu měj k dispozici pevnou oporu."
+  },
+  "shoulder": {
+    "category": "mobility",
+    "level": "gentle",
+    "gear": [
+      "none"
+    ],
+    "mistakes": "Křečovité zvedání ramen.",
+    "safety": "Pohybuj se jen v příjemném rozsahu."
+  },
+  "breath": {
+    "category": "breathing",
+    "level": "gentle",
+    "gear": [
+      "none"
+    ],
+    "mistakes": "Nucené hluboké nádechy nebo zadržování dechu.",
+    "safety": "Při závrati se vrať k běžnému dýchání a odpočiň si."
+  },
+  "walk": {
+    "category": "conditioning",
+    "level": "easy",
+    "gear": [
+      "none"
+    ],
+    "mistakes": "Tempo, při kterém už není příjemné mluvit.",
+    "safety": "Vyber bezpečnou trasu a přeruš chůzi při nepohodlí."
+  },
+  "bridge": {
+    "category": "lower",
+    "level": "easy",
+    "gear": [
+      "mat"
+    ],
+    "mistakes": "Přílišné prohýbání zad.",
+    "safety": "Při bolesti zad cvik vynech."
+  },
+  "cat": {
+    "category": "mobility",
+    "level": "gentle",
+    "gear": [
+      "mat"
+    ],
+    "mistakes": "Tlačení zad do krajních poloh.",
+    "safety": "Při nepohodlí v zápěstí zvol jiný pohyb."
+  },
+  "bird": {
+    "category": "stability",
+    "level": "easy",
+    "gear": [
+      "mat"
+    ],
+    "mistakes": "Zadržování dechu nebo otáčení trupu.",
+    "safety": "Zůstaň u jednoduchého přenášení váhy, pokud je pohyb nejistý."
+  },
+  "heel": {
+    "category": "core",
+    "level": "gentle",
+    "gear": [
+      "mat"
+    ],
+    "mistakes": "Pohyb přes nepříjemný rozsah.",
+    "safety": "Zmenši rozsah nebo pohyb vynech."
+  },
+  "ankle": {
+    "category": "mobility",
+    "level": "gentle",
+    "gear": [
+      "chair"
+    ],
+    "mistakes": "Rychlé švihání chodidlem.",
+    "safety": "Neprováděj pohyb přes bolest."
+  },
+  "reach": {
+    "category": "stretching",
+    "level": "gentle",
+    "gear": [
+      "none",
+      "chair"
+    ],
+    "mistakes": "Násilný úklon nebo zadržování dechu.",
+    "safety": "Zvol stabilní polohu vsedě, pokud je stoj nejistý."
+  },
+  "hands": {
+    "category": "recovery",
+    "level": "gentle",
+    "gear": [
+      "none"
+    ],
+    "mistakes": "Silové svírání dlaní.",
+    "safety": "Nech prsty odpočinout při nepohodlí."
+  },
+  "wrists": {
+    "category": "mobility",
+    "level": "gentle",
+    "gear": [
+      "none"
+    ],
+    "mistakes": "Tlačení zápěstí do krajní polohy.",
+    "safety": "Při bolesti nebo brnění pohyb ukonči."
+  },
+  "forearms": {
+    "category": "upper",
+    "level": "gentle",
+    "gear": [
+      "none"
+    ],
+    "mistakes": "Vytáčení paží silou.",
+    "safety": "Pohyb prováděj bez zátěže a jen v pohodlném rozsahu."
+  }
+};
 const moodOptions={'':'Neuvedeno',good:'Příjemně',neutral:'Neutrálně',hard:'Náročný den'};
 const sleepOptions={'':'Neuvedeno',rested:'Odpočatě',mixed:'Proměnlivě',tired:'Unaveně'};
 function localDay(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
@@ -78,7 +230,7 @@ function storageMessage(){
   if(!mirrorOK)return 'Hlavní záznam je uložený, ale místní záložní kopie se nepodařila vytvořit.';
   return '';
 }
-const app=document.querySelector('#app'),nav=document.querySelector('#nav');let page='today',session=null,tick=null,selected='strength',libraryFilter='all',libraryQuery='',preview=null,trainSection='routines';
+const app=document.querySelector('#app'),nav=document.querySelector('#nav');let page='today',session=null,tick=null,selected='strength',libraryFilter='all',libraryQuery='',libraryGear='all',libraryLevel='all',preview=null,trainSection='routines';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function todayIndex(){return(new Date().getDay()+6)%7}function typeFor(i){return (state.profile.schedule??scheduleFromDays(state.profile.days))[i]??null}
 function weekStart(now=new Date()){const d=new Date(now);d.setHours(0,0,0,0);d.setDate(d.getDate()-(d.getDay()+6)%7);return d.getTime()}
@@ -340,15 +492,15 @@ function today(){
 }
 
 function searchText(value){return String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('cs-CZ')}
-function libraryItems(filter=libraryFilter,query=libraryQuery){const words=searchText(query).trim().split(/\s+/).filter(Boolean);return Object.entries(exercise).filter(([k,x])=>(filter==='all'||(filter==='favorites'?(state.profile.favorites??[]).includes(k):filter==='home'?libraryTags[k]!=='outdoor':libraryTags[k]===filter))&&words.every(w=>searchText([x[0],x[1],libraryGroups[libraryTags[k]],equipment[k]].join(' ')).includes(w)))}
+function libraryItems(filter=libraryFilter,query=libraryQuery,gear=libraryGear,level=libraryLevel){const words=searchText(query).trim().split(/\s+/).filter(Boolean);return Object.entries(exercise).filter(([k,x])=>{const m=exerciseMeta[k];return (filter==='all'||(filter==='favorites'?(state.profile.favorites??[]).includes(k):filter==='home'?libraryTags[k]!=='outdoor':libraryTags[k]===filter||'category-'+m.category===filter))&&(gear==='all'||m.gear.includes(gear))&&(level==='all'||m.level===level)&&words.every(w=>searchText([x[0],x[1],libraryGroups[libraryTags[k]],exerciseCategories[m.category],equipment[k]].join(' ')).includes(w))})}
 function toggleFavorite(k){if(!Object.hasOwn(exercise,k))return false;const previous=state.profile;const old=previous.favorites??[];state.profile={...previous,favorites:old.includes(k)?old.filter(x=>x!==k):[...old,k]};if(save())return true;state.profile=previous;return false}
 function favoriteButton(k){const active=(state.profile.favorites??[]).includes(k);return `<button type="button" class="favorite-toggle" data-act="favorite:${k}" aria-pressed="${active}" aria-label="${active?'Odebrat z oblíbených: ':'Přidat do oblíbených: '}${esc(exercise[k][0])}"><svg viewBox="0 0 24 24" fill="${active?'currentColor':'none'}" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9Z"/></svg></button>`}
-const libraryGroups={all:'Vše',standing:'Ve stoje',mat:'Na podložce',seated:'Vsedě',outdoor:'Chůze',rest:'Relaxace',home:'Doma',favorites:'Oblíbené'};
+const libraryGroups={all:'Vše',standing:'Ve stoje',mat:'Na podložce',seated:'Vsedě',outdoor:'Chůze',rest:'Relaxace',home:'Doma',favorites:'Oblíbené',...Object.fromEntries(Object.entries(exerciseCategories).map(([k,v])=>['category-'+k,v]))};
 const libraryTags={march:'standing',chair:'seated',wall:'standing',calf:'standing',shoulder:'standing',breath:'rest',walk:'outdoor',bridge:'mat',cat:'mat',bird:'mat',heel:'mat',ankle:'seated',reach:'seated',hands:'seated',wrists:'seated',forearms:'seated'};
 const equipment={march:'Volný prostor; případně stabilní opora',chair:'Stabilní židle',wall:'Pevná stěna',calf:'Stabilní opora',shoulder:'Bez pomůcek',breath:'Pohodlné místo',walk:'Bezpečná trasa',bridge:'Podložka',cat:'Podložka',bird:'Podložka',heel:'Podložka',ankle:'Židle',reach:'Židle nebo volný prostor',hands:'Pohodlné místo k sezení',wrists:'Pohodlné místo k sezení',forearms:'Pohodlné místo k sezení'};
-function exerciseCard(k){const x=exercise[k];if(!x)return '';return `<div class="exercise-info"><div class="exercise-detail-art">${exerciseArt(k)}<span class="pill">${esc(libraryGroups[libraryTags[k]])}</span></div><p><strong>Prostředí a pomůcky:</strong> ${esc(equipment[k])}</p><p>${esc(x[1])}</p><p class="muted">Lehčí možnost: ${esc(x[2])}</p><small>Ilustrace zachycuje typ pohybu. Technika na obrázku nebyla odborně ověřena.</small></div>`}
-function libraryResults(){const items=libraryItems();return `<p class="muted result-count" role="status">${items.length} položek</p>${items.length?items.map(([k,x])=>`<div class="library-entry"><details class="listitem" data-exercise="${k}"><summary>${exerciseArt(k)}<span class="library-copy"><strong>${esc(x[0])}</strong><small>${esc(libraryGroups[libraryTags[k]])} · ${esc(equipment[k])}</small></span><svg class="library-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>${exerciseCard(k)}</details>${favoriteButton(k)}</div>`).join(''):`<p class="notice">${libraryFilter==='favorites'&&!libraryQuery?'Zatím nemáš žádné oblíbené položky. Přidáš je v kategorii Vše.':'Nic nenalezeno. Zkus jiné slovo nebo kategorii Vše.'}</p>`}`}
-function libraryView(){return `<section class="card" id="movement-library"><h2>Knihovna pohybu</h2><p class="muted">Orientační popisy pohybu a pomůcek.</p><form id="libraryform"><label class="field">Najít pohyb<div class="library-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><input name="query" type="search" maxlength="80" value="${esc(libraryQuery)}" placeholder="Například podložka nebo chůze"></div></label><button type="button" class="search-clear" data-act="clearsearch">Zrušit hledání a filtry</button></form><div class="row filters" aria-label="Kategorie aktivit">${Object.entries(libraryGroups).map(([k,v])=>`<button data-act="filter:${k}" aria-pressed="${libraryFilter===k}">${v}</button>`).join('')}</div><p id="favorite-status" role="status"></p><div id="library-results">${libraryResults()}</div></section>`}
+function exerciseCard(k){const x=exercise[k];if(!x)return '';return `<div class="exercise-info"><div class="exercise-detail-art">${exerciseArt(k)}<span class="pill">${esc(libraryGroups[libraryTags[k]])}</span></div><p><strong>Prostředí a pomůcky:</strong> ${esc(equipment[k])}</p><p><strong>Kategorie:</strong> ${esc(exerciseCategories[exerciseMeta[k].category])} · ${esc(exerciseLevels[exerciseMeta[k].level])}</p><p><strong>Provedení:</strong> ${esc(x[1])}</p><p><strong>Časté chyby:</strong> ${esc(exerciseMeta[k].mistakes)}</p><p class="muted">Lehčí možnost: ${esc(x[2])}</p><p><strong>Bezpečnost:</strong> ${esc(exerciseMeta[k].safety)} Při bolesti nebo neobvyklých potížích pohyb přeruš.</p><small>Ilustrace zachycuje typ pohybu. Technika na obrázku nebyla odborně ověřena.</small></div>`}
+function libraryResults(){const items=libraryItems();return `<p class="muted result-count" role="status">${items.length} položek</p>${items.length?items.map(([k,x])=>`<div class="library-entry"><details class="listitem" data-exercise="${k}"><summary>${exerciseArt(k)}<span class="library-copy"><strong>${esc(x[0])}</strong><small>${esc(libraryGroups[libraryTags[k]])} · ${esc(equipment[k])}</small></span><svg class="library-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></summary>${exerciseCard(k)}</details>${favoriteButton(k)}</div>`).join(''):`<p class="notice">${libraryFilter==='favorites'&&!libraryQuery?'Zatím nemáš žádné oblíbené položky. Přidáš je v kategorii Vše.':'Nic nenalezeno. Zkus jiné slovo nebo zruš filtry.'}</p>`}`}
+function libraryView(){return `<section class="card" id="movement-library"><h2>Knihovna pohybu</h2><p class="muted">Vyber pohyb podle toho, co je ti příjemné. Odpočinek je stejně platná volba.</p><form id="libraryform"><label class="field">Najít pohyb<div class="library-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><input name="query" type="search" maxlength="80" value="${esc(libraryQuery)}" placeholder="Například podložka nebo chůze"></div></label><label class="field">Pomůcky<select name="library-gear">${Object.entries(exerciseGear).map(([k,v])=>`<option value="${k}" ${libraryGear===k?'selected':''}>${esc(v)}</option>`).join('')}</select></label><label class="field">Náročnost<select name="library-level">${Object.entries(exerciseLevels).map(([k,v])=>`<option value="${k}" ${libraryLevel===k?'selected':''}>${esc(v)}</option>`).join('')}</select></label><button type="button" class="search-clear" data-act="clearsearch">Zrušit hledání a filtry</button></form><div class="row filters" aria-label="Kategorie aktivit">${Object.entries(libraryGroups).map(([k,v])=>`<button data-act="filter:${k}" aria-pressed="${libraryFilter===k}">${v}</button>`).join('')}</div><p id="favorite-status" role="status"></p><div id="library-results">${libraryResults()}</div></section>`}
 function refreshLibraryResults(){const el=app.querySelector('#library-results');if(el)el.innerHTML=libraryResults()}
 function routineEquipment(k){return Object.hasOwn(activities,k)?[...new Set(activities[k].ex.map(x=>equipment[x]))]:[]}
 function plannedDuration(short=false,key=null){return short||state.check.energy==='low'?5:key&&key===coachPrepared?coachTimeCap(state.profile):state.profile.duration}
@@ -499,7 +651,7 @@ function submitCoachEdit(event,form){
     if(status){status.tabIndex=-1;status.focus({preventScroll:true})}
   }
 }
-app.addEventListener('change',e=>{if(e.target.closest?.('#coachplanform')&&e.target.matches('select')){const proposal=coachPlanProposal(state.profile,state.check,state);if(proposal){const form=e.target.closest('#coachplanform'),f=new FormData(form);const values=Array.from({length:7},(_,i)=>String(f.get('day'+i)??'')||null);coachPlanDraft={key:coachPlanDraftKey(proposal),values};const img=e.target.closest('.coach-plan-day')?.querySelector('img');if(img)img.src='./assets/exercises/'+(activityCovers[e.target.value]??'breath')+'.webp';if(!app.querySelector('[data-act="coachplanreset"]'))form.insertAdjacentHTML('afterend',button('Obnovit původní návrh','coachplanreset','wide'));}}if(e.target.id==='pain'){state.check.pain=e.target.checked;save();render()}if(e.target.id==='importfile')importPlain(e.target)});
+app.addEventListener('change',e=>{if(e.target.matches?.('#libraryform select[name="library-gear"]')&&Object.hasOwn(exerciseGear,e.target.value)){libraryGear=e.target.value;refreshLibraryResults();return}if(e.target.matches?.('#libraryform select[name="library-level"]')&&Object.hasOwn(exerciseLevels,e.target.value)){libraryLevel=e.target.value;refreshLibraryResults();return}if(e.target.closest?.('#coachplanform')&&e.target.matches('select')){const proposal=coachPlanProposal(state.profile,state.check,state);if(proposal){const form=e.target.closest('#coachplanform'),f=new FormData(form);const values=Array.from({length:7},(_,i)=>String(f.get('day'+i)??'')||null);coachPlanDraft={key:coachPlanDraftKey(proposal),values};const img=e.target.closest('.coach-plan-day')?.querySelector('img');if(img)img.src='./assets/exercises/'+(activityCovers[e.target.value]??'breath')+'.webp';if(!app.querySelector('[data-act="coachplanreset"]'))form.insertAdjacentHTML('afterend',button('Obnovit původní návrh','coachplanreset','wide'));}}if(e.target.id==='pain'){state.check.pain=e.target.checked;save();render()}if(e.target.id==='importfile')importPlain(e.target)});
 app.addEventListener('input',e=>{if(e.target.matches?.('#libraryform input[name="query"]')){libraryQuery=String(e.target.value).slice(0,80);refreshLibraryResults()}});
 app.addEventListener('submit',e=>{if(e.target.matches('form[data-coach-edit]')){submitCoachEdit(e,e.target);return}if(e.target.id==='coachplanform'){e.preventDefault();if(page!=='coach'||session)return;const f=new FormData(e.target);const values=Array.from({length:7},(_,i)=>String(f.get('day'+i)??'')||null);if(!confirm('Uložit tento návrh jako svůj týdenní plán a preferovanou délku?')){const status=app.querySelector('#coach-plan-status');if(status)status.textContent='Původní plán zůstává beze změny.';return}const ok=applyCoachPlan(values);if(ok){coachPlanDraft=null;render();}const status=app.querySelector('#coach-plan-status');if(status)status.textContent=ok?'Osobní plán uložen.':'Návrh se nepodařilo uložit. Původní plán zůstává zachován.';return}if(e.target.id==='discoveryform'){e.preventDefault();if(page!=='coach'||session)return;const f=new FormData(e.target);const values=Object.fromEntries(Object.keys(discoveryItems).map(k=>[k,String(f.get(k)??'')]));const ok=setDiscovery(values);if(ok)render();const status=app.querySelector('#discovery-status');if(status)status.textContent=ok?'Zkušenosti uloženy. Plán zůstává beze změny.':'Zkušenosti se nepodařilo uložit.';return}if(e.target.id==='encryptedform'){e.preventDefault();handleEncrypted(e.target,e.submitter?.value);return}if(e.target.id==='preferencesform'){e.preventDefault();const f=new FormData(e.target);const ok=setPreferences(String(f.get('environment')??''));render();const status=document.querySelector('#preferences-status');if(status)status.textContent=ok?'Preference uloženy.':'Preference se nepodařilo uložit.';return}if(e.target.id==='libraryform'){e.preventDefault();const f=new FormData(e.target);libraryQuery=String(f.get('query')??'').slice(0,80);refreshLibraryResults();return}if(e.target.id==='scheduleform'){e.preventDefault();const f=new FormData(e.target);const values=Array.from({length:7},(_,i)=>String(f.get('day'+i)??'')||null);const ok=setSchedule(values);render();const editor=document.querySelector('#plan-editor');if(editor)editor.open=true;const status=document.querySelector('#schedule-status');if(status)status.textContent=ok?'Plán uložen.':'Plán se nepodařilo uložit. Původní nastavení zůstalo zachováno.';return}if(e.target.id==='journalform'){e.preventDefault();const f=new FormData(e.target);const ok=setJournal({day:localDay(),mood:String(f.get('mood')??''),sleep:String(f.get('sleep')??''),note:String(f.get('note')??'')});if(ok)render();const status=document.querySelector('#journal-status');if(status)status.textContent=ok?(storageOK?'Záznam uložen.':'Záznam je pouze v paměti. Exportuj zálohu.'):'Záznam se nepodařilo uložit. Zkontroluj údaje nebo kapacitu deníku.';return}if(e.target.id!=='profileform')return;e.preventDefault();const f=new FormData(e.target);const ok=setProfile(String(f.get('name')??''),Number(f.get('duration')),f.has('voice'));if(ok){go('today')}else{render();const status=document.querySelector('#profile-status');if(status)status.textContent='Profil se nepodařilo uložit. Původní nastavení zůstalo zachováno.'}});
 function handleCoachClick(act,arg){
@@ -583,6 +735,6 @@ function prepareCoachActivity(){
   go('train','routines',true);
   app.querySelector('#activity-preview')?.scrollIntoView({block:'nearest'});
 }
-document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.page){go(b.dataset.page);return}const [act,arg]=String(b.dataset.act||'').split(':');if(act==='page'&&['today','train','plan','progress','profile','habits','coach'].includes(arg))go(arg);handleCoachClick(act,arg);if(act==='homeday'&&page==='today'&&!session&&/^[0-6]$/.test(arg)){homeDay=homeDay===Number(arg)?null:Number(arg);render();app.querySelector('[data-act="homeday:'+arg+'"]')?.focus({preventScroll:true})}if(act==='closeday'&&page==='today'){const oldDay=homeDay;homeDay=null;render();app.querySelector('[data-act="homeday:'+oldDay+'"]')?.focus({preventScroll:true})}if(act==='homemood'&&page==='today'&&!session&&Object.hasOwn(moodOptions,arg)){const ok=setHomeMood(arg);render();const status=document.querySelector('#home-mood-status');if(status)status.textContent=ok?(arg?'Nálada uložena do deníku.':'Záznam nálady odstraněn.'):'Změnu se nepodařilo uložit.';app.querySelector('[data-act="homemood:'+arg+'"]')?.focus({preventScroll:true})}if(act==='period'&&Object.hasOwn(periodLabels,arg)){progressPeriod=arg;historyLimit=20;render();app.querySelector(`[data-act="period:${arg}"]`)?.focus()}if(act==='morehistory'&&page==='progress'){historyLimit+=20;render()}if(act==='journaldelete'&&validDay(arg)&&state.journal.some(x=>x.day===arg)&&confirm('Smazat tento záznam?')){state.journal=state.journal.filter(x=>x.day!==arg);save();render();}if((act==='coachpause'||act==='coachunpause')&&!session&&['today','coach'].includes(page)){coachPauseDay=act==='coachpause'?localDay():null;coachPrepared=null;render();app.querySelector('[data-act="'+(coachPauseDay?'coachunpause':'coachpause')+'"]')?.focus({preventScroll:true})}if(act==='preparecoach')prepareCoachActivity();if(act==='prepare'&&Object.hasOwn(activities,arg)){selected=arg;preview=arg;go('train');app.querySelector('#activity-preview')?.scrollIntoView({block:'nearest'})}if(act==='preview'&&Object.hasOwn(activities,arg)){coachPrepared=null;preview=arg;render();app.querySelector('#activity-preview')?.scrollIntoView({block:'nearest'})}if(act==='closepreview'){preview=null;coachPrepared=null;render()}if(act==='favorite'&&Object.hasOwn(exercise,arg)&&!session){const open=app.querySelector(`[data-exercise="${arg}"]`)?.open;const ok=toggleFavorite(arg);refreshLibraryResults();const item=app.querySelector(`[data-exercise="${arg}"]`);if(item){item.open=!!open;app.querySelector(`[data-act="favorite:${arg}"]`)?.focus({preventScroll:true})}else app.querySelector('[data-act="filter:favorites"]')?.focus();const status=document.querySelector('#favorite-status');if(status)status.textContent=ok?'Oblíbené položky uloženy.':'Změnu se nepodařilo uložit.'}if(act==='openlibrary'&&Object.hasOwn(libraryGroups,arg)&&!session){libraryFilter=arg;libraryQuery='';go('train','library');app.querySelector('#movement-library')?.scrollIntoView({block:'start'});app.querySelector('[data-act="filter:'+arg+'"]')?.focus({preventScroll:true})}if(act==='trainsection'&&page==='train'&&!session&&['routines','library'].includes(arg)){trainSection=arg;render();app.querySelector('[data-act="trainsection:'+arg+'"]')?.focus({preventScroll:true})}if(act==='clearsearch'){libraryQuery='';libraryFilter='all';render();app.querySelector('#libraryform input')?.focus()}if(act==='filter'&&Object.hasOwn(libraryGroups,arg)){libraryFilter=arg;render();app.querySelector(`[data-act="filter:${arg}"]`)?.focus()}if(act==='energy'){if(['low','normal','good'].includes(arg)){state.check.energy=arg;save();render()}}if(act==='start')start(arg);if(act==='startshort')start(arg,true);if(act==='manualphase'&&session&&!session.done){session.autoContinue=session.autoContinue===false;render();app.querySelector('[data-act="manualphase"]')?.focus()}if(act==='repeatvoice'&&session&&!session.done){const ok=repeatInstruction();const status=document.querySelector('#voice-status');if(status)status.textContent=ok?'Přehrávám pokyn.':'Místní český hlas není dostupný. Použij textový popis.'}if(act==='toggle'&&session){if(session.running){updateClock(false);pause();stopVoice();render()}else resume()}if(act==='skip'&&session&&!session.done){const index=session.index;session.skipped=true;if(session.running)updateClock(false);if(!session.done&&session.index===index)advance();}if(act==='end'&&session){if(session.running)updateClock(false);pause();stopVoice();session.done=true;session.finished=false;render()}if(act==='feel'&&session?.done&&['Příjemně','Stejně','Unaveně','Nepohodlí'].includes(arg)){session.feel=arg;render()}if(act==='record'&&session?.done){state.history.push({date:new Date().toISOString(),type:session.type,seconds:session.elapsed,finished:session.finished,feel:session.feel});save();session=null;page='progress';render()}if(act==='discard'){pause();stopVoice();session=null;page='today';render()}if(act==='export'){const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='banger-fit-vera-zaloha.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}if(act==='import')document.querySelector('#importfile').click();if(act==='recover'&&storageKind==='recovered'&&confirm('Potvrdit obnovení z místní kopie?')){const ok=restoreFromMirror();render();const status=document.querySelector('#status');if(status)status.textContent=ok?'Obnova uložena.':'Obnova se nepodařila.'}if(act==='reset'&&confirm('Opravdu smazat všechny místní záznamy, nastavení i místní kopii?')){const ok=resetLocal();render();const status=document.querySelector('#status');if(status)status.textContent=ok?'Místní data smazána.':'Smazání se nepodařilo dokončit.'}});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.page){go(b.dataset.page);return}const [act,arg]=String(b.dataset.act||'').split(':');if(act==='page'&&['today','train','plan','progress','profile','habits','coach'].includes(arg))go(arg);handleCoachClick(act,arg);if(act==='homeday'&&page==='today'&&!session&&/^[0-6]$/.test(arg)){homeDay=homeDay===Number(arg)?null:Number(arg);render();app.querySelector('[data-act="homeday:'+arg+'"]')?.focus({preventScroll:true})}if(act==='closeday'&&page==='today'){const oldDay=homeDay;homeDay=null;render();app.querySelector('[data-act="homeday:'+oldDay+'"]')?.focus({preventScroll:true})}if(act==='homemood'&&page==='today'&&!session&&Object.hasOwn(moodOptions,arg)){const ok=setHomeMood(arg);render();const status=document.querySelector('#home-mood-status');if(status)status.textContent=ok?(arg?'Nálada uložena do deníku.':'Záznam nálady odstraněn.'):'Změnu se nepodařilo uložit.';app.querySelector('[data-act="homemood:'+arg+'"]')?.focus({preventScroll:true})}if(act==='period'&&Object.hasOwn(periodLabels,arg)){progressPeriod=arg;historyLimit=20;render();app.querySelector(`[data-act="period:${arg}"]`)?.focus()}if(act==='morehistory'&&page==='progress'){historyLimit+=20;render()}if(act==='journaldelete'&&validDay(arg)&&state.journal.some(x=>x.day===arg)&&confirm('Smazat tento záznam?')){state.journal=state.journal.filter(x=>x.day!==arg);save();render();}if((act==='coachpause'||act==='coachunpause')&&!session&&['today','coach'].includes(page)){coachPauseDay=act==='coachpause'?localDay():null;coachPrepared=null;render();app.querySelector('[data-act="'+(coachPauseDay?'coachunpause':'coachpause')+'"]')?.focus({preventScroll:true})}if(act==='preparecoach')prepareCoachActivity();if(act==='prepare'&&Object.hasOwn(activities,arg)){selected=arg;preview=arg;go('train');app.querySelector('#activity-preview')?.scrollIntoView({block:'nearest'})}if(act==='preview'&&Object.hasOwn(activities,arg)){coachPrepared=null;preview=arg;render();app.querySelector('#activity-preview')?.scrollIntoView({block:'nearest'})}if(act==='closepreview'){preview=null;coachPrepared=null;render()}if(act==='favorite'&&Object.hasOwn(exercise,arg)&&!session){const open=app.querySelector(`[data-exercise="${arg}"]`)?.open;const ok=toggleFavorite(arg);refreshLibraryResults();const item=app.querySelector(`[data-exercise="${arg}"]`);if(item){item.open=!!open;app.querySelector(`[data-act="favorite:${arg}"]`)?.focus({preventScroll:true})}else app.querySelector('[data-act="filter:favorites"]')?.focus();const status=document.querySelector('#favorite-status');if(status)status.textContent=ok?'Oblíbené položky uloženy.':'Změnu se nepodařilo uložit.'}if(act==='openlibrary'&&Object.hasOwn(libraryGroups,arg)&&!session){libraryFilter=arg;libraryQuery='';libraryGear=libraryLevel='all';go('train','library');app.querySelector('#movement-library')?.scrollIntoView({block:'start'});app.querySelector('[data-act="filter:'+arg+'"]')?.focus({preventScroll:true})}if(act==='trainsection'&&page==='train'&&!session&&['routines','library'].includes(arg)){trainSection=arg;render();app.querySelector('[data-act="trainsection:'+arg+'"]')?.focus({preventScroll:true})}if(act==='clearsearch'){libraryQuery='';libraryFilter='all';libraryGear=libraryLevel='all';render();app.querySelector('#libraryform input')?.focus()}if(act==='filter'&&Object.hasOwn(libraryGroups,arg)){libraryFilter=arg;render();app.querySelector(`[data-act="filter:${arg}"]`)?.focus()}if(act==='energy'){if(['low','normal','good'].includes(arg)){state.check.energy=arg;save();render()}}if(act==='start')start(arg);if(act==='startshort')start(arg,true);if(act==='manualphase'&&session&&!session.done){session.autoContinue=session.autoContinue===false;render();app.querySelector('[data-act="manualphase"]')?.focus()}if(act==='repeatvoice'&&session&&!session.done){const ok=repeatInstruction();const status=document.querySelector('#voice-status');if(status)status.textContent=ok?'Přehrávám pokyn.':'Místní český hlas není dostupný. Použij textový popis.'}if(act==='toggle'&&session){if(session.running){updateClock(false);pause();stopVoice();render()}else resume()}if(act==='skip'&&session&&!session.done){const index=session.index;session.skipped=true;if(session.running)updateClock(false);if(!session.done&&session.index===index)advance();}if(act==='end'&&session){if(session.running)updateClock(false);pause();stopVoice();session.done=true;session.finished=false;render()}if(act==='feel'&&session?.done&&['Příjemně','Stejně','Unaveně','Nepohodlí'].includes(arg)){session.feel=arg;render()}if(act==='record'&&session?.done){state.history.push({date:new Date().toISOString(),type:session.type,seconds:session.elapsed,finished:session.finished,feel:session.feel});save();session=null;page='progress';render()}if(act==='discard'){pause();stopVoice();session=null;page='today';render()}if(act==='export'){const url=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='banger-fit-vera-zaloha.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}if(act==='import')document.querySelector('#importfile').click();if(act==='recover'&&storageKind==='recovered'&&confirm('Potvrdit obnovení z místní kopie?')){const ok=restoreFromMirror();render();const status=document.querySelector('#status');if(status)status.textContent=ok?'Obnova uložena.':'Obnova se nepodařila.'}if(act==='reset'&&confirm('Opravdu smazat všechny místní záznamy, nastavení i místní kopii?')){const ok=resetLocal();render();const status=document.querySelector('#status');if(status)status.textContent=ok?'Místní data smazána.':'Smazání se nepodařilo dokončit.'}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&session?.running){updateClock(false);pause();stopVoice();render()}});
 render();if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js').catch(()=>{});
