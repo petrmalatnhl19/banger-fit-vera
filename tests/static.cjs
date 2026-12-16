@@ -19,3 +19,21 @@ for(const key of coachImages){
   assert.equal(bytes.toString('ascii',8,12),'WEBP');
   assert.ok(bytes.length<30_000,'coach image budget '+key);
 }
+
+const reviewCatalog=JSON.parse(fs.readFileSync('docs/exercise-library-4.1-candidates.json','utf8'));
+assert.equal(reviewCatalog.status,'draft-not-runtime');
+assert.equal(reviewCatalog.entries.length,24);
+const candidateIds=new Set();
+for(const e of reviewCatalog.entries){
+  assert.match(e.id,/^[a-z]+(?:-[a-z]+)*$/);
+  assert.ok(!candidateIds.has(e.id),'duplicate candidate ID');
+  candidateIds.add(e.id);
+  for(const field of ['name','description','instructions','mistakes','easier','safety','category','level']) assert.ok(typeof e[field]==='string'&&e[field].trim(),e.id+' '+field);
+  assert.ok(Array.isArray(e.gear)&&e.gear.length,e.id+' gear');
+  assert.equal(e.artwork.path,'assets/exercises/'+e.id+'.webp');
+  assert.equal(e.artwork.status,'missing-unreviewed');
+  assert.ok(!fs.existsSync(e.artwork.path),'unreviewed candidate in runtime directory: '+e.id);
+}
+assert.equal(fs.readdirSync('assets/exercises').filter(x=>x.endsWith('.webp')).length,16);
+console.log('PASS: 24 review-only candidates isolated from the 16 runtime exercises');
+execFileSync('python3',['-B','tests/artwork_gate.py'],{stdio:'inherit'});

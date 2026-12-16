@@ -1,0 +1,438 @@
+{
+  "status": "draft-not-runtime",
+  "note": "Proposed 24 additional movements; not available in app. Instructions and pose-specific artwork require review before promotion. No exercise dose or automatic progression.",
+  "entries": [
+    {
+      "id": "neck-turn",
+      "name": "Jemné otočení hlavy",
+      "category": "mobility",
+      "level": "gentle",
+      "gear": [
+        "chair"
+      ],
+      "description": "Pomalý pohyb hlavy do stran.",
+      "instructions": "Vsedě s uvolněnými rameny se podívej trochu na jednu stranu a vrať se doprostřed. Vystřídej.",
+      "mistakes": "Otáčení silou nebo zaklánění.",
+      "easier": "Jen malý pohyb očí a hlavy.",
+      "safety": "Při závrati, bolesti nebo brnění pohyb ukonči.",
+      "artwork": {
+        "path": "assets/exercises/neck-turn.webp",
+        "status": "missing-unreviewed"
+      }
+    },
+    {
+      "id": "thoracic-turn",
+      "name": "Otáčení hrudníku vsedě",
+      "category": "mobility",
+      "level": "gentle",
+      "gear": [
+        "chair"
+      ],
+      "description": "Jemný pohyb horní části zad.",
+      "instructions": "Vsedě s chodidly na zemi se mírně otoč trupem, vrať se a vystřídej.",
+      "mistakes": "Násilné přetáčení nebo pohyb kolen.",
+      "easier": "Otoč se jen nepatrně.",
+      "safety": "Nechoď přes bolest zad.",
+      "artwork": {
+        "path": "assets/exercises/thoracic-turn.webp",
+        "status": "missing-unreviewed"
+      }
+    },
+    {
+      "id": "toe-spread",
+      "name": "Rozevírání prstů chodidel",
+      "category": "mobility",
+      "level": "gentle",
+      "gear": [
+        "chair"
+      ],
+      "description": "Přirozený pohyb prstů nohou.",
+      "instructions": "Vsedě nech chodidla na podlaze, jemně roztáhni prsty a uvolni je.",
+      "mistakes": "Křečovité tlačení do podlahy.",
+      "easier": "Jen volně pohybuj prsty.",
+      "safety": "Při křeči pohyb přeruš.",
+      "artwork": {
+        "path": "assets/exercises/toe-spread.webp",
+        "status": "missing-unreviewed"
+      }
+    },
+    {
+      "id": "weight-shift",
+      "name": "Přenášení váhy ve stoje",
+      "category": "stability",
+      "level": "gentle",
+      "gear": [
+        "support"
+      ],
+      "description": "Vnímání opory obou chodidel.",
+      "instructions": "S rukama na pevné opoře přenes část váhy na jedno chodidlo a vrať se. Vystřídej.",
+      "mistakes": "Zvedání chodidel nebo rychlé naklánění.",
+      "easier": "Přenášej jen malou část váhy.",
+      "safety": "Při nejistotě zůstaň sedět.",
+      "artwork": {
+        "path": "assets/exercises/weight-shift.webp",
+        "status": "missing-unreviewed"
+      }
+    },
+    {
+      "id": "seated-weight-shift",
+      "name": "Přenášení váhy vsedě",
+      "category": "stability",
+      "level": "gentle",
+      "gear": [
+        "chair"
+      ],
+      "description": "Jemné vnímání stability v sedu.",
+      "instructions": "Na pevné židli přenes trochu váhy na jednu stranu a zpět.",
+      "mistakes": "Posouvání k okraji sedáku.",
+      "easier": "Zůstaň u malého pohybu.",
+      "safety": "Použij židli bez koleček a chodidla nech na podlaze.",
+      "artwork": {
+        "path": "assets/exercises/seated-weight-shift.webp",
+        "status": "missing-unreviewed"
+      }
+    },
+    {
+      "id": "wall-posture",
+      "name": "Vzpřímený stoj s oporou",
+      "category": "stability",
+      "level": "gentle",
+      "gear": [
+        "wall"
+      ],
+      "description": "Pohodlné uvědomění polohy těla.",
+      "instructions": "Stůj u pevné stěny, uvolni ramena a vnímej chodidla na zemi.",
+      "mistakes": "Nucené přitlačování zad nebo hlavy ke stěně.",
+      "easier": "Zkus stejnou polohu vsedě.",
+      "safety": "Při nepohodlí polohu změň.",
+      "artwork": {
+        "path": "assets/exercises/wall-posture.webp",
+        "status": "missing-unreviewed"
+      }
+    },
+    {
+      "id": "supported-stagger",
+      "name": "Stoj s chodidly mírně za sebou",
+      "category": "balance",
+      "level": "easy",
+      "gear": [
+        "support"
+      ],
+      "description": "Rovnováha s dostupnou pevnou oporou.",
+      "instructions": "S oběma rukama na pevné opoře posuň jedno chodidlo mírně vpřed. Vrať a vystřídej.",
+      "mistakes": "Příliš úzké postavení nebo pouštění opory.",
+      "easier": "Nech chodidla vedle sebe.",
+      "safety": "Nevykonávej při nejistotě nebo závrati.",
+      "artwork": {
+        "path": "assets/exercises/supported-stagger.webp",
+        "status": "missing-unreviewed"
+      }
+    },
+    {
+      "id": "seated-heel-toe",
+      "name": "Střídání pat a špiček vsedě",
+      "category": "balance",
+      "level": "gentle",
+      "gear": [
+        "chair"
+      ],
+      "description": "Vnímání kontaktu chodidel s podlahou.",
+      "instructions": "Vsedě pomalu zvedni špičky a polož je, poté zvedni paty a polož je.",
+      "mistakes": "Rychlé poklepávání nebo křečovité napínání.",
+      "easier": "Pohybuj jedním chodidlem.",
+      "safety": "Neprováděj při bolesti kotníků.",
+      "artwork": {
+        "path": "assets/exercises/seated-heel-toe.webp",
+        "status": "missing-unreviewed"
+      }
+    },
+    {
+      "id": "elbow-bend",
+      "name": "Ohýbání loktů bez zátěže",
+      "category": "upper",
+      "level": "gentle",
+      "gear": [
+        "none"
+      ],
+      "description": "Volný pohyb paží.",
+      "instructions": "Vsedě nebo vestoje s lokty u těla pomalu ohni předloktí a spusť.",
+      "mistakes": "Švihání pažemi nebo zvedání ramen.",
+      "easier": "Pohybuj jednou paží.",
+      "safety": "Bez přidané zátěže; při bolesti pohyb vynech.",
+      "artwork": {
+        "path": "assets/exercises/elbow-bend.webp",
+        "status": "missing-unreviewed"
+      }
+    },
+    {
+      "id": "scapula-release",
+      "name": "Jemné přiblížení lopatek",
+      "category": "upper",
+      "level": "gentle",
+      "gear": [
+        "chair"
+      ],
+      "description": "Klidný pohyb ramenního pletence.",
+      "instructions": "Vsedě uvolni ramena, mírně přibliž lopatky a zase uvolni.",
+      "mistakes": "Silové stahování ramen a zadržování dechu.",
+      "easier": "Jen uvolni ramena.",
+      "safety": "Při bolesti ramen nebo zad pohyb ukonči.",
+      "artwork": {
+        "path": "assets/exercises/scapula-release.webp",
+        "status": "missing-unreviewed"
+      }
+    },
+    {
+      "id": "arm-reach-forward",
+      "name": "Dosah pažemi vpřed",
+      "category": "upper",
+      "level": "gentle",
+      "gear": [
+        "chair"
+      ],
+      "description": "Nenáročný pohyb ramen a paží.",
+      "instructions": "Vsedě pomalu posuň ruce vpřed do pohodlné výšky a vrať je.",
+      "mistakes": "Zvedání ramen k uším nebo příliš velký dosah.",
+      "easier": "Posuň jen jednu ruku.",
+      "safety": "Nepřekračuj příjemný rozsah.",
+      "artwork": {
+        "path": "assets/exercises/arm-reach-forward.webp",
+        "status": "missing-unreviewed"
+      }
+    },
+    {
+      "id": "seated-knee-extension",
+      "name": "Narovnání kolena vsedě",
+      "category": "lower",
+      "level": "easy",
+      "gear": [
+        "chair"
+      ],
+      "description": "Pomalý pohyb jedné dolní končetiny.",
+      "instructions": "Vsedě mírně narovnej jednu nohu a pomalu vrať chodidlo na zem.",
+      "mistakes": "Švihání nebo silné propínání kolena.",
+      "easier": "Narovnej koleno jen částečně.",
+      "safety": "Při bolesti kolene pohyb přeruš.",
+      "artwork": {
+        "path": "assets/exercises/seated-knee-extension.webp",
+        "status": "missing-unreviewed"
+      }
+    },
+    {
+      "id": "supported-side-tap",
+      "name": "Dotyk chodidlem do strany",
+      "category": "lower",
+      "level": "easy",
+      "gear": [
+        "support"
+      ],
+      "description": "Jemný pohyb do stran s oporou.",
+      "instructions": "S pevnou oporou posuň chodidlo kousek do strany, dotkni se země a vrať.",
+      "mistakes": "Široké kroky nebo naklánění těla.",
+      "easier": "Pouze posuň špičku po zemi.",
+      "safety": "Při nejistotě vynech stoj.",
+      "artwork": {
+        "path": "assets/exercises/supported-side-tap.webp",
+        "status": "missing-unreviewed"
+      }
+    },
+    {
+      "id": "seated-hip-march",
+      "name": "Jemné zvedání chodidla vsedě",
+      "category": "lower",
+      "level": "gentle",
+      "gear": [
+        "chair"
+      ],
+      "description": "Přirozený pohyb kyčle vsedě.",
+      "instructions": "Vsedě zvedni jedno chodidlo kousek nad zem a pomalu polož.",
+      "mistakes": "Záklon nebo spěch.",
+      "easier": "Zvedni jen patu.",
+      "safety": "Při nepohodlí v kyčli cvik vynech.",
+      "artwork": {
+        "path": "assets/exercises/seated-hip-march.webp",
+        "status": "missing-unreviewed"
+      }
+    },
+    {
+      "id": "pelvic-rock",
+      "name": "Jemné naklopení pánve vleže",
+      "category": "core",
+      "level": "gentle",
+      "gear": [
+        "mat"
+      ],
+      "description": "Vnímání klidného pohybu trupu.",
+      "instructions": "Vleže s pokrčenými koleny jemně změň polohu pánve a vrať ji do pohodlné polohy.",
+      "mistakes": "Silové tlačení zad do podložky.",
+      "easier": "Zůstaň v pohodlné poloze a volně dýchej.",
+      "safety": "Při bolesti zad pohyb vynech.",
+      "artwork": {
+        "path": "assets/exercises/pelvic-rock.webp",
+        "status": "missing-unreviewed"
+      }
+    },
+    {
+      "id": "seated-trunk-awareness",
+      "name": "Klidné napřímení trupu vsedě",
+      "category": "core",
+      "level": "gentle",
+      "gear": [
+        "chair"
+      ],
+      "description": "Vnímání pohodlného držení trupu.",
+      "instructions": "Vsedě najdi pohodlný vzpřímený sed, uvolni ramena a volně dýchej.",
+      "mistakes": "Zadržování dechu nebo strnulé držení.",
+      "easier": "Opři se o opěradlo.",
+      "safety": "Nemusíš udržovat polohu při únavě.",
+      "artwork": {
+        "path": "assets/exercises/seated-trunk-awareness.webp",
+        "status": "missing-unreviewed"
+      }
+    },
+    {
+      "id": "seated-step",
+      "name": "Pomalé střídání kroků vsedě",
+      "category": "conditioning",
+      "level": "gentle",
+      "gear": [
+        "chair"
+      ],
+      "description": "Nenáročný rytmický pohyb nohou.",
+      "instructions": "Vsedě střídavě posouvej chodidla kousek vpřed a zpět.",
+      "mistakes": "Rychlé tempo nebo pohyb přes únavu.",
+      "easier": "Pohybuj jednou nohou.",
+      "safety": "Kdykoli si dopřej odpočinek.",
+      "artwork": {
+        "path": "assets/exercises/seated-step.webp",
+        "status": "missing-unreviewed"
+      }
+    },
+    {
+      "id": "side-step",
+      "name": "Klidný krok do strany",
+      "category": "conditioning",
+      "level": "easy",
+      "gear": [
+        "support"
+      ],
+      "description": "Nenáročný pohyb v bezpečném prostoru.",
+      "instructions": "U pevné opory udělej malý krok stranou a vrať se.",
+      "mistakes": "Křížení chodidel nebo rychlý pohyb.",
+      "easier": "Místo kroku jen posuň chodidlo.",
+      "safety": "Zajisti neklouzavý povrch a pevnou oporu.",
+      "artwork": {
+        "path": "assets/exercises/side-step.webp",
+        "status": "missing-unreviewed"
+      }
+    },
+    {
+      "id": "chest-opening",
+      "name": "Jemné otevření hrudníku vsedě",
+      "category": "stretching",
+      "level": "gentle",
+      "gear": [
+        "chair"
+      ],
+      "description": "Pohodlné uvolnění přední části ramen.",
+      "instructions": "Vsedě nech ruce podél těla, jemně otevři hrudník a uvolni se.",
+      "mistakes": "Zaklánění zad nebo tahání paží silou.",
+      "easier": "Pouze uvolni ramena.",
+      "safety": "Protažení nemá bolet.",
+      "artwork": {
+        "path": "assets/exercises/chest-opening.webp",
+        "status": "missing-unreviewed"
+      }
+    },
+    {
+      "id": "seated-calf-release",
+      "name": "Jemné protažení lýtka vsedě",
+      "category": "stretching",
+      "level": "gentle",
+      "gear": [
+        "chair"
+      ],
+      "description": "Příjemný pohyb zadní části bérce.",
+      "instructions": "Vsedě posuň jednu patu trochu vpřed, špičku jemně přitáhni a zase uvolni.",
+      "mistakes": "Pružení nebo silné přitahování špičky.",
+      "easier": "Pouze posuň patu vpřed.",
+      "safety": "Při bolesti či křeči přestaň.",
+      "artwork": {
+        "path": "assets/exercises/seated-calf-release.webp",
+        "status": "missing-unreviewed"
+      }
+    },
+    {
+      "id": "seated-hand-breath",
+      "name": "Klidný dech s uvolněnými dlaněmi",
+      "category": "breathing",
+      "level": "gentle",
+      "gear": [
+        "chair"
+      ],
+      "description": "Pozornost k běžnému dechu a uvolnění rukou.",
+      "instructions": "Vsedě nech dlaně volně na stehnech a vnímej přirozený dech.",
+      "mistakes": "Nucení dechu nebo zadržování.",
+      "easier": "Dýchej jako obvykle bez soustředění.",
+      "safety": "Při závrati se vrať k běžnému dýchání.",
+      "artwork": {
+        "path": "assets/exercises/seated-hand-breath.webp",
+        "status": "missing-unreviewed"
+      }
+    },
+    {
+      "id": "resting-breath",
+      "name": "Klidné dýchání vleže",
+      "category": "breathing",
+      "level": "gentle",
+      "gear": [
+        "mat"
+      ],
+      "description": "Pohodlná odpočinková poloha.",
+      "instructions": "Ulož se do příjemné polohy a nech dech plynout přirozeně.",
+      "mistakes": "Nucené hluboké nádechy nebo nepohodlná poloha.",
+      "easier": "Zvol pohodlný sed.",
+      "safety": "Pokud se vleže hůře dýchá, posaď se.",
+      "artwork": {
+        "path": "assets/exercises/resting-breath.webp",
+        "status": "missing-unreviewed"
+      }
+    },
+    {
+      "id": "seated-rest",
+      "name": "Pohodlný odpočinek vsedě",
+      "category": "recovery",
+      "level": "gentle",
+      "gear": [
+        "chair"
+      ],
+      "description": "Dobrovolná pauza bez výkonového cíle.",
+      "instructions": "Opři se o stabilní židli, nech chodidla na zemi a odpočívej.",
+      "mistakes": "Nucené setrvávání v nepohodlné poloze.",
+      "easier": "Změň polohu podle potřeby.",
+      "safety": "Odpočinek kdykoli ukonči nebo prodluž podle pocitu.",
+      "artwork": {
+        "path": "assets/exercises/seated-rest.webp",
+        "status": "missing-unreviewed"
+      }
+    },
+    {
+      "id": "mat-rest",
+      "name": "Odpočinek na podložce",
+      "category": "recovery",
+      "level": "gentle",
+      "gear": [
+        "mat"
+      ],
+      "description": "Klidná pauza v příjemné poloze.",
+      "instructions": "Najdi pohodlnou polohu na podložce, uvolni ruce a dýchej přirozeně.",
+      "mistakes": "Nucené napínání nebo setrvání přes bolest.",
+      "easier": "Odpočívej vsedě.",
+      "safety": "Pokud se ti špatně vstává ze země, zvol židli.",
+      "artwork": {
+        "path": "assets/exercises/mat-rest.webp",
+        "status": "missing-unreviewed"
+      }
+    }
+  ]
+}
