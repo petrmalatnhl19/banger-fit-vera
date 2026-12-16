@@ -19,3 +19,10 @@ Additive metadata and ten purpose categories, equipment/difficulty filters, exer
 - Garmin and ETA real data transfer remain unverified and out of scope for this increment.
 
 Production web, main, Android application ID, storage origin, signing certificate and schema remain unchanged.
+
+## Artwork review — 16 December 2026
+Inspected original chair.webp, wall.webp and bridge.webp using GitHub binary-content reads. Their actual style is an adult model in lavender short-sleeve crew-neck top, dark plum loose-fitting trousers, lavender shoes, dark hair in a low bun; matte purple studio, soft illumination, no neon graphics. The first generated series used a noticeably different top, dark leggings, and a light wave and is not accepted. A second 2×2 source was closer to the originals; four crops were resized and encoded locally as 720×480 WebP, each around 12 KB. All are review-only. Neck-turn and thoracic-turn are visual candidates; toe-spread needs a more legible demonstration and weight-shift needs both feet grounded. A separate incorrect generated poster was rejected in full.
+
+The review archive has not been uploaded to GitHub: the local image output is not directly accessible to the GitHub binary-write connector. No new runtime artwork is claimed. The archive validator at tools/check-exercise-artwork.py accepts a review ZIP and verifies candidate IDs, sizes, headers, dimensions, hashes and identical-file duplicates without modifying assets. Use --require-all to require all 24. Header validation is not full image decoding, near-duplicate detection, visual or professional movement review. Do not enable new exercises until all required checks pass.
+
+The prior catalog-only CI 49750388018 completed successfully. New tooling changes need separate verification. Main and the stable Android branch remain untouched.
