@@ -1,0 +1,129 @@
+{
+  "status": "local-review-only-not-in-repository",
+  "archive": "BANGER-FIT-4.1-artwork-review-v3.zip",
+  "totalCandidates": 24,
+  "images": [
+    {
+      "id": "neck-turn",
+      "sha256": "d51eeba777de80b54218b3980fe4954791b3601db4f161b89ae32f707cfc696f",
+      "bytes": 11822,
+      "width": 720,
+      "height": 480,
+      "visualReview": "candidate",
+      "approved": false
+    },
+    {
+      "id": "thoracic-turn",
+      "sha256": "03156d7ae8190114cb1d20c4746ed87b8b744f7cbc5f1ec622a8018097e08f03",
+      "bytes": 11684,
+      "width": 720,
+      "height": 480,
+      "visualReview": "candidate",
+      "approved": false
+    },
+    {
+      "id": "toe-spread",
+      "sha256": "0893bfdb92c1a2daadfd2a4d83a09536ba0c9c34c298521c4a92caec62a65bb6",
+      "bytes": 11886,
+      "width": 720,
+      "height": 480,
+      "visualReview": "revise",
+      "approved": false
+    },
+    {
+      "id": "weight-shift",
+      "sha256": "9b627bd7796c7beaf2afa35276f5e5c38afc0bc834a90d5579213edcd805da2a",
+      "bytes": 11468,
+      "width": 720,
+      "height": 480,
+      "visualReview": "revise",
+      "approved": false
+    },
+    {
+      "id": "seated-weight-shift",
+      "sha256": "ec98c074ec7b987707ff9bee010cccd8f316f824827fe847d80dfca4f3a861b2",
+      "bytes": 10134,
+      "width": 720,
+      "height": 480,
+      "visualReview": "candidate",
+      "approved": false
+    },
+    {
+      "id": "wall-posture",
+      "sha256": "2cfa70a37e849e17469e59adb2342d7a71e5083435d65700df9d78c245e2a776",
+      "bytes": 6940,
+      "width": 720,
+      "height": 480,
+      "visualReview": "revise",
+      "approved": false
+    },
+    {
+      "id": "supported-stagger",
+      "sha256": "ef15002bb011f2bbe6a04b36be258cb8b396b37e031065bfb232ac57d8356c42",
+      "bytes": 8996,
+      "width": 720,
+      "height": 480,
+      "visualReview": "revise",
+      "approved": false
+    },
+    {
+      "id": "seated-heel-toe",
+      "sha256": "1a462bdff96aad6d4395c892a63d2d627ebf4317b1a02af5cc1eb14e485a42f3",
+      "bytes": 10290,
+      "width": 720,
+      "height": 480,
+      "visualReview": "candidate",
+      "approved": false
+    },
+    {
+      "id": "elbow-bend",
+      "sha256": "8eb37d715c03cc12537132ccf00c5e78a146b9daa4706d322ef51b5ae25df02d",
+      "bytes": 11696,
+      "width": 720,
+      "height": 480,
+      "visualReview": "candidate",
+      "approved": false
+    },
+    {
+      "id": "scapula-release",
+      "sha256": "d34d2fb29893331897cc866c92f80df08a7b327277269ca8873baf758e518108",
+      "bytes": 11922,
+      "width": 720,
+      "height": 480,
+      "visualReview": "revise",
+      "approved": false
+    },
+    {
+      "id": "arm-reach-forward",
+      "sha256": "a85b00e3051d2da62b99178be4da6927b22aa0178ae9a55179cb0494cb517e4e",
+      "bytes": 11376,
+      "width": 720,
+      "height": 480,
+      "visualReview": "candidate",
+      "approved": false
+    },
+    {
+      "id": "seated-knee-extension",
+      "sha256": "d9d2644fcc685e168edd8aee3659f3a7fceb052cd12adf0c649e2ea83e15078e",
+      "bytes": 12510,
+      "width": 720,
+      "height": 480,
+      "visualReview": "candidate",
+      "approved": false
+    }
+  ],
+  "missing": [
+    "supported-side-tap",
+    "seated-hip-march",
+    "pelvic-rock",
+    "seated-trunk-awareness",
+    "seated-step",
+    "side-step",
+    "chest-opening",
+    "seated-calf-release",
+    "seated-hand-breath",
+    "resting-breath",
+    "seated-rest",
+    "mat-rest"
+  ]
+}
